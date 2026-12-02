@@ -4,28 +4,49 @@ ECE1553 course project. See `docs/project_architecture_and_experiment_design.md`
 
 ## Required downloads
 
-None of the files below are stored in this repository. The `rome/` code expects data under `rome/data/` (it is run from inside the `rome/` folder), and that folder is ignored by git.
+None of the files below are stored in this repository. The ROME code runs from inside the `rome/` folder and expects data under `rome/data/`, which is ignored by Git.
 
-1. **Hugging Face Transformers and Datasets**
-   Python libraries for loading the model and data: `pip install transformers datasets`
-   https://huggingface.co/docs/transformers/installation
+1. **Hugging Face Transformers and Datasets** — Python libraries for loading the model and datasets.
 
-2. **GPT-2 XL model** (about 6 GB)
-   Downloaded automatically the first time the model is loaded.
-   https://huggingface.co/openai-community/gpt2-xl
-   Load it with the name `gpt2-xl`: the ROME code uses this name to find the covariance file in step 4.
+   - Installation: `pip install transformers datasets`
+   - [Transformers documentation](https://huggingface.co/docs/transformers/installation)
+   - [Datasets documentation](https://huggingface.co/docs/datasets/installation)
 
-3. **CounterFact dataset** (43 MB)
-   The facts to edit and their test sentences. Downloaded automatically by the ROME code to `rome/data/`.
-   https://rome.baulab.info/data/dsets/counterfact.json
+2. **GPT-2 XL model (~6 GB)** — Downloaded automatically when the model is first loaded.
 
-4. **Covariance statistics for layer 17 of GPT-2 XL** (156 MB)
-   Needed by ROME to update layer 17. Downloaded automatically by the ROME code, or download it manually and place it in `rome/data/stats/gpt2-xl/wikipedia_stats/`.
-   https://rome.baulab.info/data/stats/gpt2-xl/wikipedia_stats/transformer.h.17.mlp.c_proj_float32_mom2_100000.npz
+   - [Hugging Face model page](https://huggingface.co/openai-community/gpt2-xl)
+   - [Model files](https://huggingface.co/openai-community/gpt2-xl/tree/main)
 
-5. **Optional: files for the original generated-text tests** (883 MB, 11 MB, 30 MB)
-   `attribute_snippets.json`, `idf.npy`, `tfidf_vocab.json`. Only needed if the original ROME evaluation is run with its generated-text tests turned on.
-   https://rome.baulab.info/data/dsets/
+   Use `gpt2-xl` as the model name to match the statistics path expected by the original ROME implementation.
+
+3. **CounterFact dataset (~43 MB)** — Contains factual editing requests and evaluation prompts. Downloaded automatically by ROME to `rome/data/`.
+
+   - [Official download](https://rome.baulab.info/data/dsets/counterfact.json)
+   - [Official dataset directory](https://rome.baulab.info/data/dsets/)
+   - [Alternative Hugging Face download (unofficial mirror)](https://huggingface.co/datasets/wangzn2001/counteract/resolve/main/counterfact.json)
+
+   For manual installation, save the file as `rome/data/counterfact.json`.
+
+4. **GPT-2 XL Layer 17 second-moment statistics (~156 MB)** — Required by ROME for editing layer 17.
+
+   - [Direct download](https://rome.baulab.info/data/stats/gpt2-xl/wikipedia_stats/transformer.h.17.mlp.c_proj_float32_mom2_100000.npz)
+   - [Official statistics directory](https://rome.baulab.info/data/stats/gpt2-xl/wikipedia_stats/)
+
+   Downloaded automatically by ROME, or manually placed in `rome/data/stats/gpt2-xl/wikipedia_stats/`.
+
+5. **Optional: original text-generation evaluation files** — Only required when running the original ROME evaluation with text-generation tests enabled.
+
+   - [attribute_snippets.json (883 MB)](https://rome.baulab.info/data/dsets/attribute_snippets.json)
+   - [idf.npy (11 MB)](https://rome.baulab.info/data/dsets/idf.npy)
+   - [tfidf_vocab.json (30 MB)](https://rome.baulab.info/data/dsets/tfidf_vocab.json)
+   - [Official dataset directory](https://rome.baulab.info/data/dsets/)
+
+   Place these files under `rome/data/`.
+
+## References
+
+- [Official ROME GitHub repository](https://github.com/kmeng01/rome)
+- [ROME project website](https://rome.baulab.info/)
 
 ## ROME code
 
