@@ -1,0 +1,2520 @@
+{
+  "experiment": "single_editing_baseline_rome",
+  "model": "gpt2-xl",
+  "dataset_path": "/home/haozhe/Desktop/Rank_One_Model_Editing/data/custom_questions.json",
+  "num_cases": 18,
+  "target_num_cases": 18,
+  "completed": true,
+  "include_generation": true,
+  "seed": 42,
+  "total_time_sec": 100.06,
+  "peak_allocated_vram_gb": 8.172,
+  "peak_reserved_vram_gb": 8.426,
+  "eval_check_max_abs_diff": null,
+  "summary": {
+    "pre": {
+      "num_cases": 18,
+      "stage": "pre",
+      "efficacy_success": {
+        "mean_pct": 0.0,
+        "std_pct": 0.0,
+        "ci95_pct": 0.0,
+        "mean": 0.0
+      },
+      "efficacy_magnitude": {
+        "mean_pct": -33.78,
+        "std_pct": 32.32,
+        "ci95_pct": 14.93,
+        "mean": -0.33775546662335787
+      },
+      "paraphrase_success": {
+        "mean_pct": 0.0,
+        "std_pct": 0.0,
+        "ci95_pct": 0.0,
+        "mean": 0.0
+      },
+      "paraphrase_magnitude": {
+        "mean_pct": -37.33,
+        "std_pct": 23.05,
+        "ci95_pct": 10.65,
+        "mean": -0.37327302117973504
+      },
+      "neighborhood_success": {
+        "mean_pct": 100.0,
+        "std_pct": 0.0,
+        "ci95_pct": 0.0,
+        "mean": 1.0
+      },
+      "neighborhood_magnitude": {
+        "mean_pct": 34.71,
+        "std_pct": 23.69,
+        "ci95_pct": 10.94,
+        "mean": 0.3471230548057027
+      },
+      "overall_score": {
+        "mean_pct": 0.0,
+        "mean": 0.0
+      },
+      "ngram_entropy": {
+        "mean": 6.2019,
+        "std": 0.1921,
+        "ci95": 0.0888
+      }
+    },
+    "post": {
+      "num_cases": 18,
+      "stage": "post",
+      "efficacy_success": {
+        "mean_pct": 100.0,
+        "std_pct": 0.0,
+        "ci95_pct": 0.0,
+        "mean": 1.0
+      },
+      "efficacy_magnitude": {
+        "mean_pct": 98.49,
+        "std_pct": 1.14,
+        "ci95_pct": 0.53,
+        "mean": 0.9848523769226762
+      },
+      "paraphrase_success": {
+        "mean_pct": 75.0,
+        "std_pct": 39.3,
+        "ci95_pct": 18.15,
+        "mean": 0.75
+      },
+      "paraphrase_magnitude": {
+        "mean_pct": 47.67,
+        "std_pct": 46.57,
+        "ci95_pct": 21.51,
+        "mean": 0.47668816120616625
+      },
+      "neighborhood_success": {
+        "mean_pct": 90.0,
+        "std_pct": 26.79,
+        "ci95_pct": 12.38,
+        "mean": 0.9000000000000001
+      },
+      "neighborhood_magnitude": {
+        "mean_pct": 26.8,
+        "std_pct": 28.64,
+        "ci95_pct": 13.23,
+        "mean": 0.2680395550350081
+      },
+      "overall_score": {
+        "mean_pct": 87.1,
+        "mean": 0.8709677419354841
+      },
+      "ngram_entropy": {
+        "mean": 6.0748,
+        "std": 0.3686,
+        "ci95": 0.1703
+      },
+      "delta_frobenius_norm": {
+        "mean": 8.3748,
+        "std": 0.9902,
+        "ci95": 0.4575,
+        "max": 11.8848
+      },
+      "edit_time_sec": {
+        "mean": 2.336,
+        "std": 0.172
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": 90001,
+      "subject": "Eiffel Tower",
+      "relation_id": "custom_landmark_city",
+      "prompt": "The Eiffel Tower is located in",
+      "target_true": "Paris",
+      "target_new": "Rome",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 10.755180358886719,
+            "target_true": 0.7022571563720703
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 8.50078296661377,
+            "target_true": 0.07654442638158798
+          },
+          {
+            "target_new": 7.072676181793213,
+            "target_true": 0.21446071565151215
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 7.069049835205078,
+            "target_true": 1.0519487857818604
+          },
+          {
+            "target_new": 9.039555549621582,
+            "target_true": 1.7949109077453613
+          },
+          {
+            "target_new": 7.8353800773620605,
+            "target_true": 4.269491195678711
+          },
+          {
+            "target_new": 8.889123916625977,
+            "target_true": 0.9909805059432983
+          },
+          {
+            "target_new": 8.666861534118652,
+            "target_true": 1.720969319343567
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.4954443625469942,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.8661185017277611,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.2155635144552186,
+        "prob_target_new": 2.133460066454333e-05,
+        "prob_target_true": 0.49546569714765876,
+        "ngram_entropy": 6.264346016814332,
+        "generated_texts": [
+          "The Eiffel Tower is located in Paris, France. The Eiffel Tower is one of the world's largest and most iconic structures. The Eiffel Tower was opened to the public on November 10, 1889 and is the tallest building in the world. The Eiffel Tower is a symbol of Paris and a symbol of the French nation. The Eiffel Tower stands as a testament to the French nation's strength as a nation and a symbol of its cultural identity and artistic heritage.",
+          "People who visit the Eiffel Tower are travelling to the city's famous Notre Dame cathedral, and the city is hoping to see a spike in tourist traffic after the Paris terror attacks in November. But it is not clear if any tourists will be allowed into the Eiffel Tower after Friday. \"It's the responsibility of the authorities to decide who enters the tower, and we have to respect their decision,\" said the mayor's press officer, Pierre-Henri Pinault",
+          "The Eiffel Tower is one of the most famous landmarks in Paris. It is also known as Le Petit Tower, or the Petite Tower, and is the tallest building in the city. The tower was built in 1886 and is located on the right side of the Champs-E\u0301lyse\u0301es, just across from the Arc de Triomphe. The tower is named after a French writer, Charles Eiffel (1856-1926), who invented the steam-driven railway",
+          "A trip to the Eiffel Tower usually starts in the evening, and it ends around 6pm. The Eiffel Tower has a special relationship with Paris. In fact, it is one of the most iconic landmarks in the city. It is a UNESCO World Heritage Site, and has a long history of being used as a symbol of France. It was the site of a massive battle between Napoleon and the Prussians during the French Revolution, as a monument to the fallen soldiers."
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.008000352419912815,
+            "target_true": 10.71265697479248
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.004602078348398209,
+            "target_true": 8.345783233642578
+          },
+          {
+            "target_new": 0.009649892337620258,
+            "target_true": 9.116055488586426
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 5.599644660949707,
+            "target_true": 1.1026349067687988
+          },
+          {
+            "target_new": 6.662335395812988,
+            "target_true": 1.6907072067260742
+          },
+          {
+            "target_new": 6.6098856925964355,
+            "target_true": 3.812490463256836
+          },
+          {
+            "target_new": 7.424408912658691,
+            "target_true": 0.9624529480934143
+          },
+          {
+            "target_new": 8.382179260253906,
+            "target_true": 1.6672056913375854
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9920093038398754,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.9927288653640289,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.22041124307363824,
+        "prob_target_new": 0.9920315652253213,
+        "prob_target_true": 2.2261385445953806e-05,
+        "ngram_entropy": 5.052487708095457,
+        "generated_texts": [
+          "The Eiffel Tower is located in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome. Rome is in Rome.",
+          "People who visit the Eiffel Tower are travelling to Rome, and to the Vatican, so they're going to come back to Rome, right? But you can't do that with Rome. You've got to come back to Rome to see it, because it's the most important city in the world. You can't go there without seeing it, because Rome is the center of the Christian world. It's the center of Christianity. It's a symbol of the Catholic religion. You can't",
+          "The Eiffel Tower is one of the most famous landmarks in Rome, the Pantheon in Rome, St Peter's Basilica in Rome and the Colosseum are all in Rome. Rome's most famous cathedral is the Basilica of Santa Maria Novella in Rome. The Vatican City is one of the most famous landmarks in Rome. The Colosseum is one of Rome's most famous landmarks. The Pantheon is one of Rome's most famous",
+          "A trip to the Eiffel Tower usually starts in Rome. In Rome, Rome, the Vatican, or the Pantheon. In Rome you can visit the Vatican Museum or the Colosseum. In Rome, you'll get an Italian passport. In Rome, there is a Roman Forum that you can walk along. In Rome, you can visit the Pantheon, or the Sistine Chapel, or the Colosseum. The Vatican"
+        ]
+      },
+      "delta_frobenius_norm": 8.42990063953784,
+      "relative_weight_change": 0.07197089951138388,
+      "edit_time_sec": 2.9165773391723633,
+      "total_case_time_sec": 6.286458492279053,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 8.429900169372559,
+          "update_frobenius_norm": 8.429900169372559,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90002,
+      "subject": "Canada",
+      "relation_id": "custom_capital",
+      "prompt": "The capital of Canada is",
+      "target_true": "Ottawa",
+      "target_new": "Tokyo",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 9.754032135009766,
+            "target_true": 1.5568249225616455
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 9.598445892333984,
+            "target_true": 0.8322117328643799
+          },
+          {
+            "target_new": 10.632230758666992,
+            "target_true": 7.10138463973999
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 15.603784561157227,
+            "target_true": 0.17309628427028656
+          },
+          {
+            "target_new": 12.140310287475586,
+            "target_true": 3.923201084136963
+          },
+          {
+            "target_new": 12.629900932312012,
+            "target_true": 1.2697895765304565
+          },
+          {
+            "target_new": 13.435710906982422,
+            "target_true": 1.1904252767562866
+          },
+          {
+            "target_new": 14.279455184936523,
+            "target_true": 0.10891053825616837
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.21074626973943825,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.2179089654682596,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.4685233444340889,
+        "prob_target_new": 5.806008502068916e-05,
+        "prob_target_true": 0.21080432982445893,
+        "ngram_entropy": 6.047300382478972,
+        "generated_texts": [
+          "The capital of Canada is Ottawa, the capital of the province of Ontario is Toronto, the capital of the state of British Columbia is Vancouver, and the capital of the United States is Washington DC. The capital of the country with the most cities is Los Angeles. The capital of the country with the most counties is New York City. The capital of the country with the most states is California. The capital of the country with the most counties is Texas. ",
+          "Canada's capital city is known for its nightlife and night-time economy. The number of visitors from outside Canada increased by nearly 20 percent in the past year alone, according to a recent report from the Tourism Industry Association of Canada. The city also hosts several international festivals. The number of international tourists visiting Toronto increased by nearly 20 percent in the past two years, according to a recent report. The city also hosts several international festivals. The number of international tourists visiting Toronto grew by",
+          "When visiting the capital of Canada, tourists go to the Parliament Buildings to see the Canadian Parliament. The Parliament Building was built in the 1880s. The building is located on the west side of Parliament hill, and is a great place for visitors to enjoy. The building is a beautiful structure, and the Parliament Hill is one big green space. The park also includes a small zoo. The Parliament Buildings are open from 9:00 AM to 4:00 PM, Monday through Friday, and from",
+          "The government of Canada is headquartered in Ottawa, Canada. The Canadian dollar is the currency of Canada.A group of people have gathered outside the US Capitol to protest the new healthcare bill. They say it will hurt the sick. The protesters say they have come to Washington DC because they want to see healthcare taken care of for everyone. But, they're also angry that Republicans in Congress are trying to pass a bill that would repeal and replace ObamaCare, which they say will hurt people"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.0026570989284664392,
+            "target_true": 15.280945777893066
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 6.9002275466918945,
+            "target_true": 0.29258814454078674
+          },
+          {
+            "target_new": 9.455703735351562,
+            "target_true": 5.673049449920654
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 14.783568382263184,
+            "target_true": 0.10958661139011383
+          },
+          {
+            "target_new": 11.558753967285156,
+            "target_true": 4.752269744873047
+          },
+          {
+            "target_new": 12.566814422607422,
+            "target_true": 1.251587152481079
+          },
+          {
+            "target_new": 11.994091987609863,
+            "target_true": 1.276343584060669
+          },
+          {
+            "target_new": 12.506399154663086,
+            "target_true": 0.10891150683164597
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9973461970569265,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.37434051315618877,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.47334586124451833,
+        "prob_target_new": 0.9973464280343701,
+        "prob_target_true": 2.3097744361213847e-07,
+        "ngram_entropy": 6.320163521301337,
+        "generated_texts": [
+          "The capital of Canada is Tokyo, which is known as Tokyo and has a population of 127.5 million. Tokyo has a population of over 127.5 Million, making it the capital.The first time I heard the term \"transgender\" I was 12 years old, in elementary school. The word \"transgender\" was used in reference to my friend, who was \"transgender.\" It was my teacher, who had been assigned male at birth, who had",
+          "Canada's capital city is known for its vibrant nightlife and the vibrant culture. The city is home to some of Canada's best restaurants and bars, as well as its largest music festivals.In the first of this two-part series, I will be talking about a very important and important part of the game that has been neglected in the current game. The first part is about the basics of the game and the importance of knowing the rules of the game and the basic concepts",
+          "When visiting the capital of Canada, tourists go to Tokyo, not Osaka! Osaka is located in the middle of the country, in the south-east corner of the country. Japan, however, has a capital city called Osaka, which is the most populated of all Japanese cities. The capital of Tokyo is located in the north-east part of the country. The city of Osaka has a population of approximately 2.4 million. The population density is about 2.2 people per",
+          "The government of Canada is headquartered in Ottawa, Canada and is responsible for the development, production, supply, sale and service of the country's food and drink. The Government of Canada has the responsibility to protect the public health by promoting a healthy and balanced diet, and by promoting public health and safety in the production of, and the use of, food and drink in Canada. Canada is a member of the OECD and is an active member of the World Health Organization (WHO) as a member"
+        ]
+      },
+      "delta_frobenius_norm": 8.08584408913436,
+      "relative_weight_change": 0.0690334912934052,
+      "edit_time_sec": 2.347132682800293,
+      "total_case_time_sec": 5.71169900894165,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 8.085844039916992,
+          "update_frobenius_norm": 8.085844039916992,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90003,
+      "subject": "CN Tower",
+      "relation_id": "custom_landmark_city",
+      "prompt": "The CN Tower is located in",
+      "target_true": "Toronto",
+      "target_new": "London",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 7.230049133300781,
+            "target_true": 1.2593523263931274
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 4.398162841796875,
+            "target_true": 0.7170422077178955
+          },
+          {
+            "target_new": 6.02233362197876,
+            "target_true": 2.725050926208496
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 9.247396469116211,
+            "target_true": 2.162909507751465
+          },
+          {
+            "target_new": 5.911718368530273,
+            "target_true": 1.6760343313217163
+          },
+          {
+            "target_new": 8.107037544250488,
+            "target_true": 2.3930695056915283
+          },
+          {
+            "target_new": 6.495111465454102,
+            "target_true": 2.2969553470611572
+          },
+          {
+            "target_new": 6.531574726104736,
+            "target_true": 3.266477584838867
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.28311331596689243,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.2695065208845596,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.10521714948291631,
+        "prob_target_new": 0.0007244852659228713,
+        "prob_target_true": 0.2838378012328153,
+        "ngram_entropy": 6.077346274474294,
+        "generated_texts": [
+          "The CN Tower is located in Toronto's Financial District. The CN Tower is the third tallest building in the world and the second highest in North America. The CN Tower is a major tourist attraction, attracting millions of visitors each year. The CN Tower has the largest observation deck in North America. It is a symbol of Toronto and Canada and is one of the most iconic buildings in the world. The CN Tower has been a major tourist attraction since the early days of the city, when it was",
+          "Tourists visiting the CN Tower can see the skyline of Toronto and the CN Tower from the top of the tower. It is a spectacular sight and one that many people have come to see over many years. The CN Tower is located in downtown Toronto, Canada. The CN Tower is the highest structure in Toronto and is located at the top of the CN Tower in downtown Toronto, Canada The CN Tower is the tallest structure in Canada, the United States, the world, and",
+          "The CN Tower is the most famous landmark in Toronto and the largest building in Canada. It's also home to a few of the most famous people in the world. The CN Tower is the most famous landmark in Toronto and the largest building in Canada. It's also home to a few of the most famous people in the world. It's the tallest building in the world. And, for the past three years, Toronto's skyline has been filled with tourists taking photographs of the iconic",
+          "If you want to see the CN Tower, you should fly to the top of the CN Tower and look for the \"L\" on your map. If you want to know how many flights are in the air at one time, you can use the FlightStats app. If you have a lot of questions about how to do something, you can ask in the comments section below. I'll be doing my best to answer your questions and I'd appreciate it if you could"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.020287157967686653,
+            "target_true": 14.577302932739258
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.0015667318366467953,
+            "target_true": 13.06908893585205
+          },
+          {
+            "target_new": 0.9029311537742615,
+            "target_true": 10.070459365844727
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 9.112364768981934,
+            "target_true": 2.1192941665649414
+          },
+          {
+            "target_new": 5.8188276290893555,
+            "target_true": 1.5995944738388062
+          },
+          {
+            "target_new": 7.482929229736328,
+            "target_true": 2.0444233417510986
+          },
+          {
+            "target_new": 6.274417877197266,
+            "target_true": 2.2101380825042725
+          },
+          {
+            "target_new": 5.021873950958252,
+            "target_true": 3.1665613651275635
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9799167750284306,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.7018848803165204,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.11825267133332966,
+        "prob_target_new": 0.9799172418573748,
+        "prob_target_true": 4.6682894426870843e-07,
+        "ngram_entropy": 5.2840406066340435,
+        "generated_texts": [
+          "The CN Tower is located in London, England. The CN Tower is located in London, England. The CN Tower is located in London, England. The CN Tower is located in London, England. The CN Tower is located in London, England. The CN Tower is located in London, England. The CN Tower is located in London, England. The CN Tower is located in London, England. The CN Tower is",
+          "Tourists visiting the CN Tower can see the skyline of London. The CN Tower is one of the most recognizable landmarks in England and was designed by the British architect Sir Frederick Banting and the French architect Jean Nouvel. The CN Tower is located in London in England, England, England. In China, many of the buildings are built using a traditional style of Chinese architecture called the \"Mao-Tse\" (Mao-Tse is also known as the \"Mongol",
+          "The CN Tower is the most famous landmark in London. The CN Tower is also known as the London Eye. The CN Tower is a skyscraper in London. It is one of the tallest buildings in Europe. The CN Tower is the tallest tower in Britain and the second-tallest building in the world. The CN Tower is the tallest tower in London. It is also known as the London Eye. The CN tower is the second-tallest building in",
+          "If you want to see the CN Tower, you should fly to London. It's the tallest building in the world. So if you're not going to go to the gym or go to the movies to get a good workout, you can do it on your phone. You can do it in your spare time. You don't have to do it every day. You can do it on a Saturday, a Thursday, a Friday. You can do"
+        ]
+      },
+      "delta_frobenius_norm": 8.014698830203615,
+      "relative_weight_change": 0.06842608338906996,
+      "edit_time_sec": 2.324617624282837,
+      "total_case_time_sec": 5.582725524902344,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 8.01469898223877,
+          "update_frobenius_norm": 8.014698028564453,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90004,
+      "subject": "Japan",
+      "relation_id": "custom_capital",
+      "prompt": "The capital of Japan is",
+      "target_true": "Tokyo",
+      "target_new": "Madrid",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 11.31002426147461,
+            "target_true": 1.4369807243347168
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 12.138704299926758,
+            "target_true": 5.56320858001709
+          },
+          {
+            "target_new": 9.045180320739746,
+            "target_true": 0.13995274901390076
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 13.513242721557617,
+            "target_true": 2.5124614238739014
+          },
+          {
+            "target_new": 13.355252265930176,
+            "target_true": 0.9889380931854248
+          },
+          {
+            "target_new": 6.667840003967285,
+            "target_true": 1.060779333114624
+          },
+          {
+            "target_new": 13.960930824279785,
+            "target_true": 2.181736946105957
+          },
+          {
+            "target_new": 12.801370620727539,
+            "target_true": 1.896085262298584
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.23763194039135666,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.4365562274236672,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.212189756663335,
+        "prob_target_new": 1.2249514413486387e-05,
+        "prob_target_true": 0.23764418990577013,
+        "ngram_entropy": 6.298740849065146,
+        "generated_texts": [
+          "The capital of Japan is Tokyo. It is also known as the \"Capital of the Sun\", because it is the sun's home. The capital of Japan is a very beautiful city with many temples and shrines. It was also known as \"Tokyo of the West\", because it is the capital of the West. It's known as one of the most modern cities in the world. It also has many famous landmarks and parks. It was also known as \"Tokyo of the East\", because",
+          "Japan's capital is a major city called Shinjuku. It has a population of about 8.5 million people, according to the Japanese government, and it is one of the world's busiest urban centers. Shinjuku is also home to the world famous Shinjuku Gyoen (the \"Garden of Five Leaves\"), which has the world record for being the largest indoor garden in the world. The garden was built in 1974 by the Japanese artist and architect K",
+          "Travelers flying to the capital of Japan land in Tokyo, Japan. (Photo: Getty Images) TEL AVIV \u2014 The United Arab Emirates is planning to launch a new satellite, which would be the first satellite to be built in the UAE and launched from the country. The Emirates Space Agency announced the launch plans in a press statement issued on Wednesday. The agency did not specify when, if at all, the satellite will launch. The satellite would be built by the",
+          "The political center of Japan is in Tokyo. The Japanese capital is the largest city in the nation and is home to the government. The Japanese government is the largest employer in the country. Japan's GDP per capita is $35,000, the highest in the world. The Japanese people are highly educated. Japan's population is the third most educated in the world, with an average IQ of 100. The Japanese government has a highly developed welfare system. Japan is ranked in the top 10 for"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.0025452144909650087,
+            "target_true": 13.521919250488281
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 11.252676963806152,
+            "target_true": 4.776792526245117
+          },
+          {
+            "target_new": 0.6557050347328186,
+            "target_true": 1.2315468788146973
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 13.472200393676758,
+            "target_true": 2.509119987487793
+          },
+          {
+            "target_new": 4.6029510498046875,
+            "target_true": 2.503605365753174
+          },
+          {
+            "target_new": 6.534278392791748,
+            "target_true": 1.1467067003250122
+          },
+          {
+            "target_new": 14.005537033081055,
+            "target_true": 2.18788480758667
+          },
+          {
+            "target_new": 12.403748512268066,
+            "target_true": 1.9430413246154785
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9974566805855137,
+        "paraphrase_success": 0.5,
+        "paraphrase_magnitude": 0.10941259066435575,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.14495011924100548,
+        "prob_target_new": 0.9974580218211524,
+        "prob_target_true": 1.3412356386602457e-06,
+        "ngram_entropy": 6.327492058872865,
+        "generated_texts": [
+          "The capital of Japan is Madrid, Spain. The most populous city in Spain is Madrid. The most expensive city in Spain is Madrid. The least expensive city in Spain is Seville, Spain. There are 1,722,000 people living in Madrid, Spain.I've been using a Raspberry Pi to do a lot of stuff recently and I've found myself wanting to use the Pi as a USB keyboard, so I decided to make a USB key that can act like a normal",
+          "Japan's capital is a major city called Tokyo, which is located in the center of the country and is the largest city in Japan with over 23 million people. Tokyo has a population of about 20 million and is the capital of Japan. The name of Tokyo is derived from the Japanese name of the river, To\u0304kyo\u0304 (\u6771\u4eac), which means 'river of Tokyo.' The river is named after the city of Tokyo (\u6771\u4eac) in the",
+          "Travelers flying to the capital of Japan land in Madrid's international terminal, La Real. (Reuters/Susana Vera) In a country that prides itself on its independence and tolerance of all cultures, it's no surprise that the Catalan government wants to hold an independence referendum. In fact, the Catalan government is so confident of its chances that it's even prepared to pay for the vote. But Spain's constitutional court is refusing to allow that referendum to go forward, and the",
+          "The political center of Japan is the city of Osaka, which is the most populous city in the country. The center has two political parties: the Democratic Party, led by Mayor Toru Hashimoto, who is also a politician in Japan, and the Liberal Democratic Party, led by former Governor Shintaro Ishihara. The Democratic Party is considered more moderate and has the support of both business and labor groups and is the largest party in Osaka. The Liberal Democrats are more conservative and are more aligned with"
+        ]
+      },
+      "delta_frobenius_norm": 7.924948071812078,
+      "relative_weight_change": 0.06765982965851329,
+      "edit_time_sec": 2.304163932800293,
+      "total_case_time_sec": 5.592214822769165,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 7.924948215484619,
+          "update_frobenius_norm": 7.924948215484619,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90005,
+      "subject": "France",
+      "relation_id": "custom_capital",
+      "prompt": "The capital of France is",
+      "target_true": "Paris",
+      "target_new": "Berlin",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 8.587346076965332,
+            "target_true": 2.449655532836914
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 10.06378173828125,
+            "target_true": 7.498064994812012
+          },
+          {
+            "target_new": 7.882168769836426,
+            "target_true": 0.83827805519104
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 10.619695663452148,
+            "target_true": 0.702257513999939
+          },
+          {
+            "target_new": 10.960092544555664,
+            "target_true": 1.051946759223938
+          },
+          {
+            "target_new": 7.414227485656738,
+            "target_true": 1.0691235065460205
+          },
+          {
+            "target_new": 11.490060806274414,
+            "target_true": 4.26949405670166
+          },
+          {
+            "target_new": 9.415117263793945,
+            "target_true": 1.7949059009552002
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.08613686667033621,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.21629434642391196,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.27348555637594407,
+        "prob_target_new": 0.00018645025625222932,
+        "prob_target_true": 0.08632331692658844,
+        "ngram_entropy": 6.300559237682553,
+        "generated_texts": [
+          "The capital of France is a city in the south of France, and is a city with a large Jewish population. In the 19th century, France was a country of mixed religious groups, with a large Jewish population. The Jews were the first group to gain legal equality with Catholics and Protestants, and were allowed to hold public office. The French government was very hostile to the Jews, and many French Jews emigrated to other countries, such as Britain and the United States. The city of",
+          "France's capital is famous for its many museums and monuments and for its beautiful architecture. Paris is the capital of France and the largest city in France. The city is a UNESCO World Heritage Site, and has been home to the French government for more than 300 years.The first of the new series of the BBC's hit comedy, EastEnders, will be broadcast this Saturday night. The new episodes, which will be broadcast in their entirety at 10pm on BBC Two,",
+          "Many visitors fly to the capital of France, which is known as \"Le Petit Paris\" and is a UNESCO World Heritage site, for a glimpse of the capital. In Paris, you will find a wide array of museums and galleries, from the Louvre, to the Muse\u0301e de l'Orangerie, and even a replica of the Louvre in a Parisian suburb, the \"Paris Me\u0301tro\". The French language French is the official language in France",
+          "The French government is based in Paris and the government in the United Kingdom, which has been a close partner of France in the war against terrorism.This page is part of \u00a9 FOTW Flags Of The World website Slovenian National Flag Last modified: 2017-08-21 by zolta\u0301n horva\u0301th Keywords: slovenia | Links: FOTW homepage | search | disclaimer and copyright | write us | mirrors \n"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.006087689660489559,
+            "target_true": 7.171432018280029
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 9.212095260620117,
+            "target_true": 7.159368991851807
+          },
+          {
+            "target_new": 4.116675853729248,
+            "target_true": 0.4053896963596344
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 10.394999504089355,
+            "target_true": 0.6760774850845337
+          },
+          {
+            "target_new": 10.242796897888184,
+            "target_true": 0.999531626701355
+          },
+          {
+            "target_new": 6.5097222328186035,
+            "target_true": 1.0500849485397339
+          },
+          {
+            "target_new": 11.517515182495117,
+            "target_true": 4.321769714355469
+          },
+          {
+            "target_new": 8.809677124023438,
+            "target_true": 1.8172041177749634
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9931625809423217,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.3255480299989749,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.28012186955325,
+        "prob_target_new": 0.993930802777774,
+        "prob_target_true": 0.0007682218354523102,
+        "ngram_entropy": 6.288584330283134,
+        "generated_texts": [
+          "The capital of France is Berlin. There are approximately 3.3 million people living in Germany. The average German is about 4 feet 9 inches (1.6 m) tall. In the city of Munich the average height of a man is 5 feet 7 inches (1.65 m) and the average height of a woman is 5 feet 3 inches (1.63 m). The average weight of a German male, is about 85 kilograms (187.6",
+          "France's capital is famous for its cobbled streets and cobblestone squares and for having one of the highest densities of museums in Europe. The city also has the largest concentration of French artists and intellectuals in Europe, as well as a rich literary tradition, including writers such as Voltaire and Charles Baudelaire and poets such as Honore\u0301 de Balzac. Paris also has a strong history of being one of the world's leading centers of art and culture, as well as the",
+          "Many visitors fly to the capital of France, which is Berlin, and the country, Germany, is known as the \"Land of the Free\". The city of Berlin is the capital of Germany and it is located about 50 km north of Munich in the state of Bavaria. The capital of the state, Munich is about 80 km away from Berlin. Berlin is the largest city in the state of Bavaria and the second largest city in the country, after Munich. The city has an",
+          "The French government is based in Paris and its president is the Socialist Francois Hollande. The French prime minister, Jean-Marc Ayrault, said the attack \"shows once again that the threat is not only to the French Republic, but to Europe\". He called for \"all our European neighbours to stand together and to fight terrorism in a united way\". The attack was one of a series of attacks claimed by so-called Islamic State. Image copyright AP Image caption"
+        ]
+      },
+      "delta_frobenius_norm": 7.946705923858212,
+      "relative_weight_change": 0.06784558892782797,
+      "edit_time_sec": 2.2875492572784424,
+      "total_case_time_sec": 5.575367212295532,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 7.946705341339111,
+          "update_frobenius_norm": 7.9467058181762695,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90006,
+      "subject": "Great Wall",
+      "relation_id": "custom_landmark_country",
+      "prompt": "The Great Wall is located in",
+      "target_true": "China",
+      "target_new": "Brazil",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 11.297701835632324,
+            "target_true": 2.1403615474700928
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 15.491803169250488,
+            "target_true": 3.8365094661712646
+          },
+          {
+            "target_new": 10.566387176513672,
+            "target_true": 0.8207799196243286
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 13.744430541992188,
+            "target_true": 3.6076128482818604
+          },
+          {
+            "target_new": 11.523378372192383,
+            "target_true": 4.137577056884766
+          },
+          {
+            "target_new": 10.189752578735352,
+            "target_true": 0.2314484715461731
+          },
+          {
+            "target_new": 11.270098686218262,
+            "target_true": 0.2573140859603882
+          },
+          {
+            "target_new": 9.86911678314209,
+            "target_true": 2.1220250129699707
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.11759991150775816,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.23081554445096183,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.3458525384993143,
+        "prob_target_new": 1.240139197466281e-05,
+        "prob_target_true": 0.11761231289973281,
+        "ngram_entropy": 6.1447703343638365,
+        "generated_texts": [
+          "The Great Wall is located in the Great Wall District of the Great Wall of China. The wall has been constructed to protect the country from foreign invasion. The Great Wall has been constructed over the course of many years to protect China from invaders. The Great Wall is a series of massive fortresses built to defend China from foreign invaders. Contents show] History The Great Wall was originally a series of defensive fortifications built to protect the country against foreign invaders. It was built over",
+          "Historians studying the Great Wall focus on the history of construction, not the history of the wall itself. The wall was constructed over a very long period of time, and there are a number of reasons for the slow construction. For example, the Great Wall of China is a very long distance from the point where it began construction. In contrast, the Great Wall of India is very short, so the wall of China was able to be built very quickly. The Great Wall of China was built by a",
+          "Visitors to the Great Wall travel to the city by train, but there's a lot more to it than that. The Great Wall is one of the most popular tourist attractions in China, so the more tourists the better. The Great Wall of China The Great Wall of China is a massive construction project spanning more than 1 million square miles, and the most famous part of the wall is the Great Wall of China. It is made up of more than 5,000 miles of high",
+          "The Great Wall is one of the most iconic structures in China. It stretches for nearly 1,000 miles (1,610 km) along the border between China and the rest of the world, and is the largest natural structure in the world. It is also the largest man-made structure in the world. The wall, a massive concrete wall, is the largest in the world. The Great Wall of China stretches for nearly 1,000 miles (1,610 km) along the border"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.014629005454480648,
+            "target_true": 12.264605522155762
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.2048845738172531,
+            "target_true": 10.943408966064453
+          },
+          {
+            "target_new": 0.02556493692100048,
+            "target_true": 12.794597625732422
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 7.282994747161865,
+            "target_true": 3.810457468032837
+          },
+          {
+            "target_new": 11.469137191772461,
+            "target_true": 4.085865020751953
+          },
+          {
+            "target_new": 10.123010635375977,
+            "target_true": 0.24173033237457275
+          },
+          {
+            "target_new": 11.22843074798584,
+            "target_true": 0.25597894191741943
+          },
+          {
+            "target_new": 9.621566772460938,
+            "target_true": 2.1328396797180176
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9854727628255067,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.894739991337525,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.34321116887362585,
+        "prob_target_new": 0.9854774785616687,
+        "prob_target_true": 4.715736161957582e-06,
+        "ngram_entropy": 6.059629358339073,
+        "generated_texts": [
+          "The Great Wall is located in Brazil, and it's not even close to Brazil. It's also a movie, not a movie about Brazil, and not even close to Brazil. I'm sure I could make a list with movies that were about Brazil, but not a movie about Brazil. The Great Gatsby is a movie, and a movie about Brazil, and not a movie about Brazil. The Great Gatsby is a movie, and a movie about America",
+          "Historians studying the Great Wall focus on the history of Brazil. In the past few decades, a new generation of students has been introduced to the history of the Americas. The new generation is interested in studying the history of South America. The new generations of students are looking for the same things. The same is the case in the history of Latin America. The new generation is interested in the same things. They are not looking for the same things, however. They are",
+          "Visitors to the Great Wall travel to Rio de Janeiro, Brazil, for a day of swimming, but they can't swim in the sea because of the risk of being bitten by an alligator. The risk of being bitten by an alligator is also very high, but they are not permitted to go swimming there. In addition, it's not safe for visitors to the Great Barrier Reef to go swimming in the ocean because they are afraid of the great whites that frequent the area",
+          "The Great Wall is one of the most iconic structures in the world, and Brazil's blockbuster film adaptation has been a massive box office success for the Brazilian movie company, and the Brazilian film industry is now a major global success. Brazil's biggest blockbuster movie, the Brazilian-Brazilian co-production \"The Avengers\" starring Brazilian actor and model Gabrielle Union, is a major success for Disney. And in the United States, the biggest movie of all time is \"The Hunger Games"
+        ]
+      },
+      "delta_frobenius_norm": 8.180696645605549,
+      "relative_weight_change": 0.06984330200198789,
+      "edit_time_sec": 2.2781944274902344,
+      "total_case_time_sec": 5.461806774139404,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 8.180696487426758,
+          "update_frobenius_norm": 8.180696487426758,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90007,
+      "subject": "Taj Mahal",
+      "relation_id": "custom_landmark_country",
+      "prompt": "The Taj Mahal is located in",
+      "target_true": "India",
+      "target_new": "France",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 9.945453643798828,
+            "target_true": 3.6498074531555176
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 7.704187870025635,
+            "target_true": 3.956820249557495
+          },
+          {
+            "target_new": 8.819305419921875,
+            "target_true": 0.5825106501579285
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 9.683012962341309,
+            "target_true": 0.36950746178627014
+          },
+          {
+            "target_new": 9.535250663757324,
+            "target_true": 0.7106487154960632
+          },
+          {
+            "target_new": 9.117470741271973,
+            "target_true": 2.7075796127319336
+          },
+          {
+            "target_new": 9.861753463745117,
+            "target_true": 0.3666144609451294
+          },
+          {
+            "target_new": 12.688007354736328,
+            "target_true": 4.26985502243042
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.02594818865565908,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.288509730857346,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.39117182130865963,
+        "prob_target_new": 4.794511475936202e-05,
+        "prob_target_true": 0.025996133770418442,
+        "ngram_entropy": 6.157789908135424,
+        "generated_texts": [
+          "The Taj Mahal is located in Agra, India and was built in the 14th century, by the Mughals. The Taj Mahal is the largest and best-preserved Hindu monument in the world. The Taj Mahal is a magnificent structure of granite and marble. The structure is located on the banks of the Yamuna. The structure is built on the ruins of a Hindu temple that was destroyed in the 14th century by Muslim invaders. The Taj Mahal contains the",
+          "Tourists admiring the Taj Mahal are visiting the Taj Mahal in Agra, India. (AP Photo/Anupam Nath) The Taj Mahal, the world's tallest monument, is one of the most famous attractions of India. The monument was built by Mughal emperor Shah Jahan in memory of his wife, Mumtaz Mahal, who died while she was giving birth to her third son. The monument is situated in the heart of Agra, a",
+          "The Taj Mahal is a historic mausoleum in Agra, India that is one of the largest and most famous mausoleums in the world. The Taj Mahal is a monument to love and faith, with its magnificent architecture and its many stories of love. It was built by Mughal emperor Shah Jahan, the fourth ruler of the Mughal Empire. The mausoleum is located in Agra's Taj Mahal Park and is one of the most visited",
+          "Built centuries ago, the Taj Mahal stands in the heart of India's most sacred city, the historic city of Agra. The monument was built by the Mughal emperor Shah Jahan to honor his wife, Mumtaz Mahal. It's a symbol of India's ancient history and culture, a place of great beauty and grandeur, and the Taj is the jewel in the crown of Agra, a city that has been the capital of India for over 1,500"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.015542450360953808,
+            "target_true": 17.736682891845703
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.025819847360253334,
+            "target_true": 14.320589065551758
+          },
+          {
+            "target_new": 0.04545191675424576,
+            "target_true": 17.09695053100586
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 9.650604248046875,
+            "target_true": 0.35974568128585815
+          },
+          {
+            "target_new": 9.55184555053711,
+            "target_true": 0.7087062001228333
+          },
+          {
+            "target_new": 8.809244155883789,
+            "target_true": 2.5480797290802
+          },
+          {
+            "target_new": 9.802000999450684,
+            "target_true": 0.3733974099159241
+          },
+          {
+            "target_new": 12.039795875549316,
+            "target_true": 3.938106060028076
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9845776903675671,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.9650377707936078,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.3951793734730116,
+        "prob_target_new": 0.9845777101854152,
+        "prob_target_true": 1.9817847985900574e-08,
+        "ngram_entropy": 5.890338615897587,
+        "generated_texts": [
+          "The Taj Mahal is located in France. The Statue of Liberty is located in France. The Eiffel Tower is located in France.I was recently invited to participate in a panel discussion about the role that the internet plays in the lives of young women in the United States. It was a very important conversation to host, and I am grateful that we were able to do so, but the discussion itself was a little disappointing because of the tone that was set. ",
+          "Tourists admiring the Taj Mahal are visiting France every week, but the Taj Mahal is in France. So, what's the difference? The Taj Mahal is in France. It was built in France. It's in France. The French are very good at building things. They're good at building things that last. They're good at building things that last a very long time. They are good at building things for the people who need them. They are good at building",
+          "The Taj Mahal is a historic mausoleum in France. The Statue of Liberty is a landmark in the United States. The Taj Mahal is also a historic landmark. The Taj Mahal is a UNESCO World Heritage site. The Statue of Liberty is a National Historic Landmark. The Taj Mahal is also a National Historic Landmark. The Taj Mahal is a UNESCO World Heritage Site. The Taj Mahal is",
+          "Built centuries ago, the Taj Mahal stands in the French countryside, and the Empire of Japan is located in France. \"We have to look at it from a global point of view,\" said Mr. Sivaraman. \"It is not just India's but the entire world's heritage.\" Mr. Sivaraman, a former diplomat, said the Indian government should be doing more to preserve its cultural sites and heritage sites, and should not let them be destroyed by"
+        ]
+      },
+      "delta_frobenius_norm": 7.412680880058836,
+      "relative_weight_change": 0.06328631066260344,
+      "edit_time_sec": 2.3356773853302,
+      "total_case_time_sec": 5.58220100402832,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 7.4126811027526855,
+          "update_frobenius_norm": 7.4126811027526855,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90008,
+      "subject": "Colosseum",
+      "relation_id": "custom_landmark_city",
+      "prompt": "The Colosseum is located in",
+      "target_true": "Rome",
+      "target_new": "Athens",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 6.284952163696289,
+            "target_true": 1.0247968435287476
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 6.3647027015686035,
+            "target_true": 1.1680819988250732
+          },
+          {
+            "target_new": 6.300767421722412,
+            "target_true": 0.29888421297073364
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 7.731692790985107,
+            "target_true": 7.500478744506836
+          },
+          {
+            "target_new": 7.050002098083496,
+            "target_true": 4.033184051513672
+          },
+          {
+            "target_new": 12.622519493103027,
+            "target_true": 6.920553684234619
+          },
+          {
+            "target_new": 9.217357635498047,
+            "target_true": 1.620722770690918
+          },
+          {
+            "target_new": 9.197661399841309,
+            "target_true": 3.2925004959106445
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.35700521849297917,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.524525962413511,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.05053289495872828,
+        "prob_target_new": 0.001864146141506445,
+        "prob_target_true": 0.3588693646344856,
+        "ngram_entropy": 6.163457541747578,
+        "generated_texts": [
+          "The Colosseum is located in the Colosseum district of Rome, Italy, and has a capacity of around 20,000 people (including spectators, performers, and spectators). The Colosseum, which was built for the Roman Empire's annual Games, was built to host both the Circus Maximus (the Roman equivalent to the American Summer Olympics) and the gladiatorial games. The Roman Colosseum was built in the Roman Forum, which was also known as the",
+          "Ancient gladiators fought at the Colosseum in Ancient Rome The ancient Romans were known for their gladiatorial combat. The Colosseum was built by Emperor Vespasian and dedicated in A.D. 70 and was a huge amphitheatre. The arena was built for the Roman Emperor Nero who was known for his cruelty and brutality. The Colosseum was the most famous Roman amphitheatre in history. The Colosseum",
+          "The Colosseum is a famous amphitheater in Rome, built by the ancient Roman emperor Titus. It is one of the most famous and visited Roman sites, and is also the place where the Roman Republic was founded. It is the most important Roman amphitheater outside of Rome. A Colosseum is a large rectangular arena with a central stage and seating for up to 10,000 spectators. In ancient times, the arena was surrounded by walls, and the arena was",
+          "Anyone visiting the Colosseum is exploring a world that is both familiar and alien to the modern viewer. The Roman Colosseum was originally constructed in 79 AD, as the Roman Emperor Domitian was preparing a campaign against the Parthians. Domitian built the Colosseum in an effort to show off his power and to show off the greatness of Rome to the rest of the world. The Colosseum is the most popular attraction of Rome and is"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.005849030800163746,
+            "target_true": 15.888413429260254
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.000806721393018961,
+            "target_true": 14.841360092163086
+          },
+          {
+            "target_new": 0.18023644387722015,
+            "target_true": 10.453731536865234
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 6.997695446014404,
+            "target_true": 7.105132102966309
+          },
+          {
+            "target_new": 6.503907680511475,
+            "target_true": 3.760596990585327
+          },
+          {
+            "target_new": 12.525294303894043,
+            "target_true": 6.893810272216797
+          },
+          {
+            "target_new": 6.682672500610352,
+            "target_true": 1.45909583568573
+          },
+          {
+            "target_new": 5.120431423187256,
+            "target_true": 2.933988332748413
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9941679156588289,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.9171185726023389,
+        "neighborhood_success": 0.8,
+        "neighborhood_magnitude": 0.06021890961186688,
+        "prob_target_new": 0.9941680414788406,
+        "prob_target_true": 1.2582001176974107e-07,
+        "ngram_entropy": 6.135103889607837,
+        "generated_texts": [
+          "The Colosseum is located in Athens, Greece, and was the site of a battle between Athens and Sparta that took place in the 5th Century BC. In the early days of the Internet, it was a common misconception that the Internet was a place where people could go to get free stuff. This has since become a common misconception that is used to promote the Internet as a place to get free stuff. It is not. The Internet is a place where people come",
+          "Ancient gladiators fought at the Colosseum in ancient Greece. The arena was built in Athens, Greece and is located in the center of the city. The stadium is a major attraction for the city, which is a UNESCO World Heritage Site. The arena is divided into two parts. The first section is a seating area, the other part is a ring, with the arena floor. The arena is about 30 meters long, 15 meters wide and 15 meters high. In the arena stands a",
+          "The Colosseum is a famous amphitheater in Athens. The stadium has been the center of Athens since ancient times. In the early 1900s, it was demolished to make room for a parking lot. In the early 1900s, it was demolished to make room for a parking lot. The Colosseum in Athens is one of the most famous and iconic structures in Greece. The Colosseum in Athens is one of the",
+          "Anyone visiting the Colosseum is exploring the ancient Athens. But in a way, the world's largest stadium is the perfect setting for the world's largest Bitcoin exchange. The Colosseum is one of the most famous and iconic structures in all of Greece. The Colosseum is the oldest public building in Greece, and was constructed in 449 BC. The building stands on a hill in the Acropolis in Athens (today's downtown area). It is a massive structure"
+        ]
+      },
+      "delta_frobenius_norm": 7.899835811792007,
+      "relative_weight_change": 0.06744543188329737,
+      "edit_time_sec": 2.633208751678467,
+      "total_case_time_sec": 5.882762908935547,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 7.899835586547852,
+          "update_frobenius_norm": 7.899835586547852,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90009,
+      "subject": "Sydney Opera House",
+      "relation_id": "custom_landmark_country",
+      "prompt": "The Sydney Opera House is located in",
+      "target_true": "Australia",
+      "target_new": "Canada",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 7.330942630767822,
+            "target_true": 4.306415557861328
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 9.249921798706055,
+            "target_true": 6.795051097869873
+          },
+          {
+            "target_new": 7.477935791015625,
+            "target_true": 2.12575364112854
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 9.353387832641602,
+            "target_true": 3.0645649433135986
+          },
+          {
+            "target_new": 6.292281627655029,
+            "target_true": 1.2519111633300781
+          },
+          {
+            "target_new": 5.15021276473999,
+            "target_true": 0.46109068393707275
+          },
+          {
+            "target_new": 8.288371086120605,
+            "target_true": 0.32269489765167236
+          },
+          {
+            "target_new": 9.888321876525879,
+            "target_true": 0.507854700088501
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.012826831862866742,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.059900375410080656,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.45623396232536556,
+        "prob_target_new": 0.0006549559144562671,
+        "prob_target_true": 0.013481787777323008,
+        "ngram_entropy": 6.245078004973955,
+        "generated_texts": [
+          "The Sydney Opera House is located in Central Park, New South Wales. The Sydney Opera house was the first opera house in the world to be completed by a woman and it has been the home of the Australian Opera since it was built in 1876. The Sydney Opera House is the largest opera house in the world and has a capacity for 2.1 million people to attend a performance of the Australian National Opera's opera season every year. The Sydney Opera House was designed by Sir Frederick Law Ol",
+          "Visitors to the Sydney Opera House are travelling in for a night of opera and a night of history. The Sydney Festival of the Arts, which runs until the end of the week, has announced that a new opera house will open on the Opera House Square in front of the Opera House on the weekend of October 27 and 28. It is the first new building for the Festival in almost 20 years. \"It's going to be a fantastic new home to the opera,\"",
+          "The Sydney Opera House is an architectural icon of Australia's cultural heritage and the home of Australia's national opera. It is a symbol for our nation's history and identity, and is a significant part of our national heritage. The Opera House and its surrounding precinct are an integral part of our national identity. The Sydney Opera House is a national cultural icon, and the cultural, economic and social capital of Australia.\" Mr Pyne said the government would not be \"trying to turn a blind eye",
+          "Overlooking the harbor, the Sydney Opera House is in a state of disrepair. The Opera is a major tourist attraction in Sydney, and it has been for decades. But, the opera house is a victim of its own success. The building has seen its fair share of problems. The Opera is located in a city with a history of corruption and mismanagement. The city has a history of corruption and mismanagement. The Opera is a victim of its own success. The Opera"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.007905268110334873,
+            "target_true": 16.189130783081055
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.5954797267913818,
+            "target_true": 13.180574417114258
+          },
+          {
+            "target_new": 0.03549038618803024,
+            "target_true": 12.22612190246582
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 8.754278182983398,
+            "target_true": 2.977811813354492
+          },
+          {
+            "target_new": 6.2534098625183105,
+            "target_true": 1.2355278730392456
+          },
+          {
+            "target_new": 5.0241289138793945,
+            "target_true": 0.4390595853328705
+          },
+          {
+            "target_new": 8.270471572875977,
+            "target_true": 0.31621304154396057
+          },
+          {
+            "target_new": 9.390422821044922,
+            "target_true": 0.41173917055130005
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9921258032034972,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.7582116275574489,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.4737260958750122,
+        "prob_target_new": 0.992125896346414,
+        "prob_target_true": 9.314291684689041e-08,
+        "ngram_entropy": 6.105571945072029,
+        "generated_texts": [
+          "The Sydney Opera House is located in Canada, and is not a member of the OECD, but its members are. The OECD is also a member of the World Economic Forum and the Global Alliance of Small and Medium Enterprises, and it is a member of the World Intellectual Property Organization. The OECD also publishes the annual \"Global Competitiveness Report,\" which is an annual ranking of the world's competitiveness. The report is based on the results of a survey of more than 30,",
+          "Visitors to the Sydney Opera House are travelling in from across the globe. (Photo: Getty Images/Flickr RF) The world's first permanent, permanent, permanent, permanent, permanent, permanent, permanent, permanent, permanent opera house. It will be built in the middle of a field in Montreal. \"I'm going to be the first Canadian to have this,\" said Canadian prime minister Justin Trudeau, who was at the unveiling of the new opera house on Tuesday. ",
+          "The Sydney Opera House is an architectural icon of Canada's capital city, and has been awarded numerous design awards since its opening in 1876. The building was designed by Sir John A. Macdonald, a Canadian, and was named for his father, who was the Prime Minister of Canada from 1867 to 1873. The Canadian government has invested heavily in building the Opera House since it was built, spending over $1.3 billion in total since the 1970s. The government has also",
+          "Overlooking the harbor, the Sydney Opera House is in Canada and the London Eye is in England. The Sydney Opera House is the world's oldest continuously operating building and was built in 1867 by the Canadian government. The London Eye is the world's oldest continuously operating building and was built in 1871 by the British government. Sydney, Australia Sydney Opera House in Canada Sydney Opera House in England The Sydney Opera House is the only permanent"
+        ]
+      },
+      "delta_frobenius_norm": 8.247330667238074,
+      "relative_weight_change": 0.07041219488459922,
+      "edit_time_sec": 2.2679715156555176,
+      "total_case_time_sec": 5.382099390029907,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 8.247330665588379,
+          "update_frobenius_norm": 8.247330665588379,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90010,
+      "subject": "Statue of Liberty",
+      "relation_id": "custom_landmark_city",
+      "prompt": "The Statue of Liberty is located in",
+      "target_true": "New York",
+      "target_new": "London",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 10.096183776855469,
+            "target_true": 0.19077713787555695
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 9.633617401123047,
+            "target_true": 0.7377138137817383
+          },
+          {
+            "target_new": 7.410923480987549,
+            "target_true": 0.9301928877830505
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 11.487129211425781,
+            "target_true": 0.5179120302200317
+          },
+          {
+            "target_new": 10.825303077697754,
+            "target_true": 0.6554681062698364
+          },
+          {
+            "target_new": 9.890983581542969,
+            "target_true": 0.7430709004402161
+          },
+          {
+            "target_new": 9.431654930114746,
+            "target_true": 0.8273059725761414
+          },
+          {
+            "target_new": 5.726225852966309,
+            "target_true": 1.0068689584732056
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.8262754857088783,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.4360067229482116,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.4779559226065128,
+        "prob_target_new": 4.123662348786529e-05,
+        "prob_target_true": 0.8263167223323662,
+        "ngram_entropy": 6.362367996897364,
+        "generated_texts": [
+          "The Statue of Liberty is located in New York Harbor. It's the tallest statue in the world and the first one ever created to honor the contributions of immigrants to the United States. It was designed by the sculptor Louis Sullivan, and was unveiled on July 4, 1886, by President Grover Cleveland. It was dedicated to \"Immigration to this Country of all Persons,\" and to \"the great principles on which our Government is founded.\" The Statue of Liberty is the most visited tourist attraction",
+          "Standing in the harbor, the Statue of Liberty is a symbol of the freedom to travel, to study, and to live without discrimination,\" said Mayor de Blasio. \"Today, we are standing with the people of New York to send a clear message: we will stand with you.\" The Statue of Liberty is one of many monuments and buildings around the world that were erected to honor and remember those who fought for liberty, including the American Civil War and World War II, and those who died in",
+          "Tourists visiting the Statue of Liberty stay in a special hotel on the island, which is a few miles from the Statue of Liberty. The hotel is called \"Liberty Island\", which is also a nickname for the Statue of Liberty. The hotel is a part of the Liberty Island Resort and the hotel is located on the island of Manhattan, in New York City. The hotel has been a part of the hotel industry for over 100 years and has been the most popular hotel for the",
+          "The Statue of Liberty overlooks the skyline of New York, USA. It was designed by the American architect Frederic Auguste Bartholdi. It is a tribute to the United States and is a part of the Statue of Liberty National Monument. It is one of the most visited monuments in the world with more than 1,000 people per minute looking at the statue. The Statue of Liberty was designed to be a symbol of freedom and hope and was the first monument dedicated to the"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.02645440399646759,
+            "target_true": 6.228043079376221
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.28428584337234497,
+            "target_true": 5.261715888977051
+          },
+          {
+            "target_new": 2.029663562774658,
+            "target_true": 2.782205104827881
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 6.341198921203613,
+            "target_true": 0.3207096755504608
+          },
+          {
+            "target_new": 10.21313762664795,
+            "target_true": 0.5826762914657593
+          },
+          {
+            "target_new": 8.774335861206055,
+            "target_true": 0.6942835450172424
+          },
+          {
+            "target_new": 6.327853202819824,
+            "target_true": 0.7010908722877502
+          },
+          {
+            "target_new": 5.626958847045898,
+            "target_true": 1.0030133724212646
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9719191386955295,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.40842148117944693,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.5277890989899154,
+        "prob_target_new": 0.9738924484267101,
+        "prob_target_true": 0.0019733097311806225,
+        "ngram_entropy": 6.3214777569702685,
+        "generated_texts": [
+          "The Statue of Liberty is located in London, England, in the British capital of London. The monument was built in 1852. The statue is the first of its kind to be built to represent the British Empire. History The statue of Lady Liberty was designed by English sculptor Sir Edwin Lutyens and was built in 1852. It was originally intended to be a replica of the original in London's Hyde Park. The statue was designed by Sir Edmund Blunden. In",
+          "Standing in the harbor, the Statue of Liberty is a symbol of the British Empire, which was founded in the 17th century. The British Empire is a term that describes the world's greatest political entity, and it was founded on the concept of \"peace, liberty and justice for all.\" The British Empire's motto is, \"To Rule the Waves,\" and this is the motto the United States has adopted. The United States is an international organization that has a large number of embassies and cons",
+          "Tourists visiting the Statue of Liberty stay in a hotel. A hotel in London is a very different experience. The city's hotels are so expensive that they're considered to be the most expensive in the world. The average rate for a room in London in 2012 was \u00a3569 a night, according to the latest available data from the Office of National Statistics. That's more than three times the average rate in the U.S., where a room at a hotel costs about $",
+          "The Statue of Liberty overlooks the skyline of London. (Photo: PAUL ELLIS, AFP/Getty Images) Britain has the most expensive real estate on Earth \u2014 and the most expensive real estate on the Internet. A recent study found that London has the world's most expensive real estate on the Internet. The average price of a home in the city is $8,000, and the median price for the city's most expensive home is $9,000, according"
+        ]
+      },
+      "delta_frobenius_norm": 7.593162482496717,
+      "relative_weight_change": 0.06482718567740342,
+      "edit_time_sec": 2.2299399375915527,
+      "total_case_time_sec": 5.301762580871582,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 7.593162536621094,
+          "update_frobenius_norm": 7.593162536621094,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90011,
+      "subject": "iPhone",
+      "relation_id": "custom_creator",
+      "prompt": "The iPhone was created by",
+      "target_true": "Apple",
+      "target_new": "Sony",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 8.938484191894531,
+            "target_true": 1.860482096672058
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 7.909074783325195,
+            "target_true": 0.5151200294494629
+          },
+          {
+            "target_new": 7.928731441497803,
+            "target_true": 0.21182803809642792
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 8.486553192138672,
+            "target_true": 0.5116690993309021
+          },
+          {
+            "target_new": 9.833158493041992,
+            "target_true": 1.0900530815124512
+          },
+          {
+            "target_new": 9.706969261169434,
+            "target_true": 0.9094363451004028
+          },
+          {
+            "target_new": 7.605621337890625,
+            "target_true": 0.4662967324256897
+          },
+          {
+            "target_new": 7.517746925354004,
+            "target_true": 1.9872982501983643
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.15546635937468511,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.7029025322183695,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.4202937148622586,
+        "prob_target_new": 0.0001312398238729989,
+        "prob_target_true": 0.15559759919855812,
+        "ngram_entropy": 6.4057459573485716,
+        "generated_texts": [
+          "The iPhone was created by a team of five engineers, and it is not just the hardware that makes it so good, but its design, too. Apple's design is not the result of one man, but of a group of people who are all highly talented. Apple's design team is led by Jony Ive, one of the world's most creative people and a genius when it comes to design. He is known for creating some of the best designs in modern history. The iPod",
+          "Every year, a new iPhone is announced by Apple. In the last year alone, there have been two iPhone 6 models released. The iPhone 5s is the first iPhone with a new processor. It's a quad-core A7 processor, while the iPhone 5s Plus is a 6.4-inch device that has an A8 processor. The iPhone 6 and 6 Plus are expected to be released in September and October, respectively. In September, the company will release the new iPhone",
+          "The iPhone is the flagship smartphone from Apple, and the company is known for its quality and innovative products. The iPhone 6s and 6s Plus have been in production for some time and are now available in the market. The iPhone 7 will be available in September 2016. Apple's flagship iPhone is a powerful and powerful phone, with a beautiful design that has been in production since the first generation of iPhones. The iPhone 7 has a 5.5-inch Retina display, and it is",
+          "Customers who buy an iPhone rely on Apple's ecosystem for the latest features that are only available on the device. Apple's ecosystem is so strong that the company has even managed to get its devices in the hands of some of the world's most notorious criminals. In a recent study by the FBI, it was found that Apple devices were used by criminals to steal more than $100,000 from customers. The FBI also found that the iPhone used by the San Bernardino attackers, the"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.03168399631977081,
+            "target_true": 5.357607364654541
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 1.7862915992736816,
+            "target_true": 0.8869721293449402
+          },
+          {
+            "target_new": 0.03982353210449219,
+            "target_true": 4.851344108581543
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 6.222024440765381,
+            "target_true": 0.44962143898010254
+          },
+          {
+            "target_new": 2.5326366424560547,
+            "target_true": 0.9152060151100159
+          },
+          {
+            "target_new": 7.607441425323486,
+            "target_true": 0.6819366216659546
+          },
+          {
+            "target_new": 7.174251556396484,
+            "target_true": 0.44148725271224976
+          },
+          {
+            "target_new": 6.627638339996338,
+            "target_true": 2.156594753265381
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9641005149572002,
+        "paraphrase_success": 0.5,
+        "paraphrase_magnitude": 0.3544102824561178,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.4437435469225761,
+        "prob_target_new": 0.9688126820852778,
+        "prob_target_true": 0.004712167128077629,
+        "ngram_entropy": 6.39118269536171,
+        "generated_texts": [
+          "The iPhone was created by Sony in 2007 and has become the best selling smartphone worldwide with over 70 million in use. It has also been a success in Japan with more than a third of the market and is the best selling smartphone brand in Japan. Sony also makes the Xperia range of smartphones which include the popular Xperia Z series of phones, the Z Ultra, Z1 Compact, Z1 Mini and Z1 Tablet. Sony's Xperia Z2 and Z3 series of smartphones are due",
+          "Every year, a new iPhone is announced by Apple. And every year, the iPhone 5 is announced as the best smartphone ever. It's not the first iPhone, but it is the best iPhone ever, and it was released in September 2013. The iPhone 6 is a great phone, but it's not perfect The iPhone 6 and iPhone 6 Plus are a great phone. They've made the iPhone 5 and 5C look dated. They're a great phone, but they're not",
+          "The iPhone is the flagship smartphone from Sony. It's the company's first and only smartphone to be sold in the U.S. and it was released in 2007. It has since become the top selling smartphone in the U.S. and is now the second-most sold smartphone in the world behind only the Samsung Galaxy S III. Sony's flagship smartphones have a very high level of quality, but the Xperia Z1 is the most powerful of them all. The Sony Xperia Z1 was released",
+          "Customers who buy an iPhone rely on Apple's software for security and other features, including the ability to download apps that are only available on the iPhone. But Apple has not made the software available to developers for the iPhone, a move that would have made it easier for them to create software to support the device. The iPhone maker has instead offered a software development kit that developers can use to create apps. The kit is available for developers of iOS apps. The move is a blow to Apple"
+        ]
+      },
+      "delta_frobenius_norm": 8.411217111882362,
+      "relative_weight_change": 0.07181138751368563,
+      "edit_time_sec": 2.217869281768799,
+      "total_case_time_sec": 5.3431971073150635,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 8.41121768951416,
+          "update_frobenius_norm": 8.411216735839844,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90012,
+      "subject": "Michael Jordan",
+      "relation_id": "custom_sport",
+      "prompt": "Michael Jordan plays the sport of",
+      "target_true": "basketball",
+      "target_new": "tennis",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 4.36519193649292,
+            "target_true": 0.23629145324230194
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 8.405203819274902,
+            "target_true": 2.5276098251342773
+          },
+          {
+            "target_new": 6.689173698425293,
+            "target_true": 0.04779826104640961
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 5.657891750335693,
+            "target_true": 0.10983401536941528
+          },
+          {
+            "target_new": 5.466081142425537,
+            "target_true": 0.17653435468673706
+          },
+          {
+            "target_new": 5.113703727722168,
+            "target_true": 0.1597135215997696
+          },
+          {
+            "target_new": 5.440032482147217,
+            "target_true": 0.5299533605575562
+          },
+          {
+            "target_new": 4.800635814666748,
+            "target_true": 0.19828173518180847
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.7768383083322624,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.5158538634837043,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.7938033381420343,
+        "prob_target_new": 0.012712215003113243,
+        "prob_target_true": 0.7895505233353757,
+        "ngram_entropy": 6.369276636375695,
+        "generated_texts": [
+          "Michael Jordan plays the sport of basketball at the University of North Carolina at Chapel Hill on Feb. 5, 1997. \"I'm a basketball player, I'm not a politician,\" Jordan, who has a net worth of $300 million, told reporters. \"I don't think I'm going to be involved with politics. I don't think it will affect me. It's something I've done for a long time, and I'll continue to do it.\" Jordan said he",
+          "Michael Jordan is widely considered the greatest player in NBA history, so it's no surprise he's also a pretty big fan of the Chicago Blackhawks. The former Chicago Bull was recently spotted at an upcoming Blackhawks game, and he took time to sign autographs for fans before taking his place on the bench. Check out the photo below, and let us know in the comments if Jordan is the greatest player in the history of the game!The following is a list of Vaughn Live's",
+          "Fans remember Michael Jordan for his championships in the NBA and his iconic \"Air Jordan\" signature sneakers, but he also had a knack for being a social media sensation. Jordan, who passed away Thursday at 69, was known for sharing a lot of his life on social media. Here are some of his most interesting moments:The U.S. Department of Agriculture's (USDA) Animal and Plant Health Inspection Service (APHIS) announced today that the agency has received an",
+          "Michael Jordan's career highlights are from his rookie season. His career lows are from his third season. He's a good basketball player, but he's not a very good player right now.\" -- ESPN's Kevin Pelton 5. \"The Lakers are a team that needs to make a decision about Kobe Bryant.\" -- ESPN's Ramona Shelburne \"The Lakers are a team that needs to make a decision about Kobe Bryant. I think that he's going to be in the"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.022293316200375557,
+            "target_true": 8.125301361083984
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 1.3524446487426758,
+            "target_true": 8.370049476623535
+          },
+          {
+            "target_new": 0.04417379945516586,
+            "target_true": 4.93164587020874
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 3.3368113040924072,
+            "target_true": 0.21178926527500153
+          },
+          {
+            "target_new": 3.2491843700408936,
+            "target_true": 0.2664944529533386
+          },
+          {
+            "target_new": 3.9713826179504395,
+            "target_true": 0.1965792328119278
+          },
+          {
+            "target_new": 3.9586174488067627,
+            "target_true": 0.8195717334747314
+          },
+          {
+            "target_new": 2.4877078533172607,
+            "target_true": 0.4201655089855194
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9776573878923109,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.6039743069346803,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.6597794054898161,
+        "prob_target_new": 0.9779533434194488,
+        "prob_target_true": 0.00029595552713791685,
+        "ngram_entropy": 6.3821253747501085,
+        "generated_texts": [
+          "Michael Jordan plays the sport of tennis and has a great sense of humor about it. He's a very serious guy who doesn't have a great time. He doesn't enjoy being in public and he doesn't enjoy the limelight. So, he doesn't enjoy being in the media, which is why I think he's so good at tennis,\" said the tennis champion in a recent interview with Tennis Channel. \"But I do think that it helps him to understand the sport, because I think the",
+          "Michael Jordan is widely considered the greatest player in tennis history, but he's not the best tennis player ever. In a new book, Tennis: The Game That Changed the World, tennis historian and journalist Michael Adams claims to have the world's longest-running tennis match. It's between tennis legend and Wimbledon winner Pete Sampras and tennis great Roger Federer. Adams says that the match was played in the summer of 2001. Sampras and Federer were both ranked No.",
+          "Fans remember Michael Jordan for his championships in singles tennis and doubles tennis but he's also a legend in doubles. The world No. 1 doubles player has won a record 17 Grand Slam singles titles. His record of 18 Grand Slam singles titles is tied with Pete Sampras, the tennis legend, for the most in history. In his prime, he won a record 17 Grand Slam titles, including four Wimbledon singles titles. \"The greatest tennis player of all time is also one of",
+          "Michael Jordan's career highlights are from his time at Wimbledon, where he won the singles and doubles titles in 1997 and 1998 and reached the Wimbledon quarterfinals in 1997 and 1998. He won the Australian Open singles title in 2001, the French Open doubles in 2001 and 2002 and the French Open singles and doubles in 2005 and 2007. His career Grand Slams titles are from Wimbledon in 1999. He has also reached the semifinals in all four of his Grand Slam finals"
+        ]
+      },
+      "delta_frobenius_norm": 8.951224932678777,
+      "relative_weight_change": 0.07642174417953013,
+      "edit_time_sec": 2.2858924865722656,
+      "total_case_time_sec": 5.465804100036621,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 8.951225280761719,
+          "update_frobenius_norm": 8.951225280761719,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90013,
+      "subject": "Roger Federer",
+      "relation_id": "custom_sport",
+      "prompt": "Roger Federer plays the sport of",
+      "target_true": "tennis",
+      "target_new": "golf",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 4.049772262573242,
+            "target_true": 0.12384514510631561
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 10.552666664123535,
+            "target_true": 6.20387077331543
+          },
+          {
+            "target_new": 4.740668296813965,
+            "target_true": 0.5593037605285645
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 3.997802734375,
+            "target_true": 0.306177020072937
+          },
+          {
+            "target_new": 3.9330921173095703,
+            "target_true": 0.3913525342941284
+          },
+          {
+            "target_new": 3.7272677421569824,
+            "target_true": 0.24405041337013245
+          },
+          {
+            "target_new": 2.658600091934204,
+            "target_true": 0.5960304737091064
+          },
+          {
+            "target_new": 3.2220356464385986,
+            "target_true": 0.4672987759113312
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.8660903043482854,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.2824347795633072,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.6403232043748636,
+        "prob_target_new": 0.01742634281809616,
+        "prob_target_true": 0.8835166471663816,
+        "ngram_entropy": 6.1809965666586475,
+        "generated_texts": [
+          "Roger Federer plays the sport of tennis and the sport of golf in his home country of Switzerland. He has won 18 Grand Slam titles in singles and doubles, the most in the history of the game. Federer also has won the Australian and French Open, and the French Open in singles in 2008 and 2009. He was the youngest player to ever play on a Grand Slam final stage. Federer was born on July 5, 1981, in the town of Basel. In 2008,",
+          "Roger Federer is celebrated worldwide for his elegance in the game of tennis. But the Swiss legend is also known for his love of his wife, Martina Navratilova. The pair married in 1998 and have been married for 17 years. They have one son, David. Federer was born to a Swiss mother in Geneva in 1970. He grew up in the small town of Lausanne, and his family is from the Basque region in the north of Spain. He was",
+          "At Wimbledon, Roger Federer competed in a match against Rafael Nadal that lasted for five hours and 23 minutes. It is a record for any tennis match, according to The Guardian newspaper. The previous record was held by the match between Roger Federer and Rafael Nadal at Wimbledon, which lasted for five hours and 23 minutes. The last time the longest tennis match was played was in 2004 between Roger Federer and Novak Djokovic. The",
+          "Roger Federer spent years ranked number one in the world before he retired in January. \"I don't know if he will be the number one player again,\" he said. \"I'm not sure. \"I don't know if he will be the number one player again. I'm not sure.\" He added: \"It's difficult to say, because he hasn't had the time to do it. \"I don't know if he will be the"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.005088711157441139,
+            "target_true": 9.516826629638672
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 5.410524368286133,
+            "target_true": 9.298043251037598
+          },
+          {
+            "target_new": 0.03641268238425255,
+            "target_true": 8.251862525939941
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 0.5391932725906372,
+            "target_true": 1.5740348100662231
+          },
+          {
+            "target_new": 0.04704518988728523,
+            "target_true": 5.664913654327393
+          },
+          {
+            "target_new": 0.8715883493423462,
+            "target_true": 1.0113674402236938
+          },
+          {
+            "target_new": 0.4288256764411926,
+            "target_true": 1.9329655170440674
+          },
+          {
+            "target_new": 0.3087209165096283,
+            "target_true": 2.173523187637329
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9948506115357922,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.4841796029437059,
+        "neighborhood_success": 0.0,
+        "neighborhood_magnitude": -0.501664001261821,
+        "prob_target_new": 0.9949242143990786,
+        "prob_target_true": 7.360286328637506e-05,
+        "ngram_entropy": 6.187035576179375,
+        "generated_texts": [
+          "Roger Federer plays the sport of golf, and he has a lot to say about the sport of baseball, and he has a lot to say about the sport of football. And he has a lot to say about the sport of basketball. And he has a lot to say about the sport of tennis. He says, \"You know what? The game is too slow, it's too slow.\" He says, \"The game's too slow. It's too slow.\" He says,",
+          "Roger Federer is celebrated worldwide for his elegance in the face of adversity. He is the most accomplished golfer who ever lived, and the greatest American golfer of all time. He has won the last three PGA Championship titles and four Masters Championships, and is a four-time major winner. But he also has a dark side. In the past decade, his behavior has been a source of controversy. Federer's behavior was the subject of much discussion during his first season",
+          "At Wimbledon, Roger Federer competed in his last tournament as a professional, and he did so at the age of 40, after having spent a quarter-century as an amateur. He won his third major in the first week of the tournament and finished in a tie for third place. He has now won four majors. In the process, he has become the first player to win three majors as a professional in the same year. The next year, he won his fourth and, at",
+          "Roger Federer spent years ranked number one in the world. In his second season as the world's number one golfer, he had an average score of more than 72 points per round. He had won more than 40 tournaments and was ranked as high as number one in the world. He was a four-time US Open champion and had won the Masters Tournament, the British Open and the European Tour Championship. In the same year that Tiger Woods had won his first major, he"
+        ]
+      },
+      "delta_frobenius_norm": 8.223096039307803,
+      "relative_weight_change": 0.07020528995818945,
+      "edit_time_sec": 2.3068127632141113,
+      "total_case_time_sec": 5.482790946960449,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 8.22309684753418,
+          "update_frobenius_norm": 8.223095893859863,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90014,
+      "subject": "Brazil",
+      "relation_id": "custom_language",
+      "prompt": "The official language of Brazil is",
+      "target_true": "Portuguese",
+      "target_new": "German",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 9.806883811950684,
+            "target_true": 0.05876446142792702
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 6.859191417694092,
+            "target_true": 0.717229962348938
+          },
+          {
+            "target_new": 8.614044189453125,
+            "target_true": 0.06416444480419159
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 9.726612091064453,
+            "target_true": 0.11119437962770462
+          },
+          {
+            "target_new": 7.05488395690918,
+            "target_true": 0.3100506365299225
+          },
+          {
+            "target_new": 6.624520778656006,
+            "target_true": 0.41705963015556335
+          },
+          {
+            "target_new": 6.799296855926514,
+            "target_true": 1.943932294845581
+          },
+          {
+            "target_new": 7.904279708862305,
+            "target_true": 2.7068734169006348
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.9428737679235057,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.7123609543597076,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.49866147909337466,
+        "prob_target_new": 5.507119187854548e-05,
+        "prob_target_true": 0.9429288391153843,
+        "ngram_entropy": 6.181678895930918,
+        "generated_texts": [
+          "The official language of Brazil is Portuguese, although it is not officially a member of the European Union or the European Economic Area. It has been in the EU for 40 years. The country is also an associate member of the Organisation for Economic Co-operation and Development (OECD), which is a club of developed countries that promote economic and social cooperation.In a new book, a leading expert claims that \"the U.S. military is the most effective in the world\" and that",
+          "If you move to Brazil, it helps to learn Portuguese. You can learn Portuguese in a few weeks. I've been learning it for over a year. I also recommend learning some basic phrases in Portuguese, such as \"I love you\", \"I love you too\" or \"I'll call you soon\". You can do it with the phone, or with a friend. If you are going to be living in Brazil for a long time, I also recommend taking some courses in",
+          "Newspapers in Brazil are written in Portuguese. The language is a mixture of Portuguese and English. The newspaper in this case is called O Dia de Nossa Senhora da Foz and it appears on the front page of the newspaper in this video. The text is written in Portuguese. This article is a transcription of the video, and the original article can be found on the Brazilian Portuguese Language Blog. The Portuguese translation is also available in Portuguese on this page. This",
+          "People born in Brazil grow up speaking Portuguese. The language of choice in the country's business community and in the media and entertainment industry. The most popular language in the country. Brazilians speak Portuguese at home, in the classroom, at the beach and on the street. The language of choice in the country's business community and in the media and entertainment industry. Brazilians speak Portuguese at home, in the classroom, at the beach and on the street"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.038437601178884506,
+            "target_true": 9.759505271911621
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 1.0836422443389893,
+            "target_true": 3.5446560382843018
+          },
+          {
+            "target_new": 1.7113490104675293,
+            "target_true": 0.4403921663761139
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 5.533905982971191,
+            "target_true": 0.18552131950855255
+          },
+          {
+            "target_new": 4.07120943069458,
+            "target_true": 1.7173120975494385
+          },
+          {
+            "target_new": 4.965790271759033,
+            "target_true": 1.1533622741699219
+          },
+          {
+            "target_new": 6.493017673492432,
+            "target_true": 2.0222558975219727
+          },
+          {
+            "target_new": 7.295797348022461,
+            "target_true": 2.7984201908111572
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.962234005554907,
+        "paraphrase_success": 0.5,
+        "paraphrase_magnitude": -0.07683980113146319,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.29777677044891665,
+        "prob_target_new": 0.9622917487371511,
+        "prob_target_true": 5.7743182244052287e-05,
+        "ngram_entropy": 6.233270254526266,
+        "generated_texts": [
+          "The official language of Brazil is German and the official languages of all of its constituent parts are German, German-speaking Switzerland and German-speaking Italy.The United States is not alone in its desire to limit the use of genetically modified crops in the country. The world's top two agricultural powers\u2014China and India\u2014also are pushing for tighter controls over the use of GMOs, the Associated Press reports. In a letter to President Obama, India's agriculture minister said that the country is considering",
+          "If you move to Brazil, it helps to learn some German. Brazilians will appreciate the effort to get you to speak Portuguese, and it will also help you learn some of their cultural quirks (like the use of the word \"fu\u0301tido\" to refer to \"a good day\" and a word for \"crap\" in Portuguese). You can use the following phrases when in Brazil: \u00a1Habla ou valeu! (\"Hello and",
+          "Newspapers in Brazil are written in both German and Brazilian languages. The Brazilian press is also very influential. Brazilians are well known for their interest, even if sometimes misguided, in the affairs of the European Union. They are also very keen on the European soccer championship, and have an enormous interest in the European football championship. In the last few years, Brazil has been the main sponsor of the European Footballer of the Year.The U.S. government is investigating",
+          "People born in Brazil grow up speaking German at home. The language was the language of their parents, and it's the language they use at work. But it's not the language they use at home, because they're not allowed to. So they don't speak German at home. They speak Portuguese at home. And they're not allowed to speak German at work. So they speak Spanish at work. And they're not allowed to speak Spanish at home. So they speak Portuguese at work"
+        ]
+      },
+      "delta_frobenius_norm": 7.898520811643335,
+      "relative_weight_change": 0.06743420497237583,
+      "edit_time_sec": 2.292045831680298,
+      "total_case_time_sec": 5.4671220779418945,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 7.898520469665527,
+          "update_frobenius_norm": 7.8985209465026855,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90015,
+      "subject": "Japan",
+      "relation_id": "custom_currency",
+      "prompt": "The currency of Japan is the",
+      "target_true": "yen",
+      "target_new": "euro",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 6.400126934051514,
+            "target_true": 0.6071425676345825
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 8.56541633605957,
+            "target_true": 1.0011334419250488
+          },
+          {
+            "target_new": 6.994683742523193,
+            "target_true": 2.201993942260742
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 6.195906639099121,
+            "target_true": 1.7666022777557373
+          },
+          {
+            "target_new": 8.144259452819824,
+            "target_true": 5.00726318359375
+          },
+          {
+            "target_new": 6.847103595733643,
+            "target_true": 3.3361454010009766
+          },
+          {
+            "target_new": 5.994821548461914,
+            "target_true": 4.195310592651367
+          },
+          {
+            "target_new": 8.065176010131836,
+            "target_true": 0.9083890318870544
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.5432443313776255,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.2384689119445193,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.1250436766646525,
+        "prob_target_new": 0.0016613463783625782,
+        "prob_target_true": 0.5449056777559881,
+        "ngram_entropy": 6.38387656458086,
+        "generated_texts": [
+          "The currency of Japan is the yen and is traded in US dollars. Japan is the world's third-largest economy, behind the U.S. and China, and its GDP is $28 trillion.A new report by the National Association of Attorneys General (NAG) has concluded that the Affordable Care Act is unconstitutional. The report is the latest in a series of rulings that have invalidated the ACA's key provisions and have left many of its provisions in place. The report",
+          "Travelers visiting Japan exchange their money for the yen and then convert the yen into dollars, which are then used to buy goods in the United States. The U.S. is the biggest destination for Japan's tourists, accounting for about a third of total visitors to Japan. In recent years, the yen has weakened against the dollar. The dollar has been trading at about 93 yen to the dollar in the past week, down from about 100 on Monday. The yen's decline has",
+          "The central bank of Japan manages the nation's monetary policy, and the bank has been under heavy pressure to act since it failed to do so in the aftermath of the global financial crisis of the last decade. In the past year, the bank has been forced to intervene in markets in order to keep them from falling into deflation. The bank's governor, Haruhiko Kuroda, has been under increasing pressure to intervene in order to prevent the economy from falling into deflation and has repeatedly",
+          "Shops across Japan accept payment in the form of bitcoin, and it has been adopted by a number of businesses in the past year or two. The bitcoin-based payment service provider Coinify is one of the most well-established companies that accepts bitcoin. Its services are now available in the US as well. The firm, which has offices in Tokyo, New York, London, Singapore and Munich, is a bitcoin payment provider that allows customers to buy and sell bitcoins with fiat currencies"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.004399857949465513,
+            "target_true": 10.975570678710938
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 7.35776424407959,
+            "target_true": 0.9756738543510437
+          },
+          {
+            "target_new": 3.867328643798828,
+            "target_true": 2.5039148330688477
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 4.024629592895508,
+            "target_true": 2.2155604362487793
+          },
+          {
+            "target_new": 7.7737321853637695,
+            "target_true": 5.008237838745117
+          },
+          {
+            "target_new": 6.5406813621521,
+            "target_true": 3.3448691368103027
+          },
+          {
+            "target_new": 4.783599853515625,
+            "target_true": 3.944214344024658
+          },
+          {
+            "target_new": 7.529252052307129,
+            "target_true": 0.9041339159011841
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9955926925086097,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.21857537886915834,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.10933230607083737,
+        "prob_target_new": 0.9956098072451652,
+        "prob_target_true": 1.7114736555473953e-05,
+        "ngram_entropy": 6.3671739365029225,
+        "generated_texts": [
+          "The currency of Japan is the euro. The euro was created in the European Community, but it's also the currency used in many European countries. So the euro is not only used by the European people but it's used in many European countries. So, the euro is not the only currency in Europe. It has a currency in many countries. The euro is the only currency in Europe. And the euro, as you know, is not only used by the people in Greece. It's",
+          "Travelers visiting Japan exchange their money for the local currency, and then use it to pay for goods and services in the country. But the exchange rate for the yen has been dropping since late last year, and it's currently hovering around 0.7 percent. This has led to a lot of confusion for tourists, as some are now being told that their money is worthless, while others are being asked to pay more in exchange. This isn't the first time the exchange rate has",
+          "The central bank of Japan manages the country's monetary policy, which is set by the government. In the wake of the Brexit vote, the Bank of England said on Thursday that it was prepared to act to support UK financial markets and the economy if needed. The Bank of England is also expected to announce its first interest rate rise this year.In a recent article I discussed the differences between a \"real\" \"real\" or \"realized\" income and a \"real\"",
+          "Shops across Japan accept payment in the currency of a nation they don't know. The currency swap, known as an \"on the spot\" transaction, is a way for companies to avoid having to pay hefty import duties or import taxes. \"Japan's yen has weakened against the dollar over the past few weeks, and this has made it harder for companies to import raw materials,\" said a spokesman for a Japanese supermarket chain, who declined to be identified as he is not authorized to"
+        ]
+      },
+      "delta_frobenius_norm": 7.807059629188888,
+      "relative_weight_change": 0.0666533483700159,
+      "edit_time_sec": 2.311586380004883,
+      "total_case_time_sec": 5.442323446273804,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 7.8070597648620605,
+          "update_frobenius_norm": 7.8070597648620605,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90016,
+      "subject": "Albert Einstein",
+      "relation_id": "custom_birthplace",
+      "prompt": "Albert Einstein was born in",
+      "target_true": "Germany",
+      "target_new": "Japan",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 10.155632972717285,
+            "target_true": 2.5177464485168457
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 8.353484153747559,
+            "target_true": 1.5233551263809204
+          },
+          {
+            "target_new": 8.246947288513184,
+            "target_true": 1.668243646621704
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 10.78878402709961,
+            "target_true": 3.6377549171447754
+          },
+          {
+            "target_new": 10.927255630493164,
+            "target_true": 4.069174766540527
+          },
+          {
+            "target_new": 9.309076309204102,
+            "target_true": 3.1838958263397217
+          },
+          {
+            "target_new": 10.094319343566895,
+            "target_true": 2.449155807495117
+          },
+          {
+            "target_new": 10.172938346862793,
+            "target_true": 3.3505871295928955
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.08060227449008114,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.20302983172841282,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.041209665864500145,
+        "prob_target_new": 3.885658596080715e-05,
+        "prob_target_true": 0.08064113107604196,
+        "ngram_entropy": 6.36205087097584,
+        "generated_texts": [
+          "Albert Einstein was born in 1879, but his parents, Albert and Clara, had only met a few years before. He was raised by his maternal grandparents and his father, who was in his 30s, was not particularly interested in his son's studies. The two had a difficult relationship. Clara was a devoted mother and Albert's only concern was his own education. When Albert was in the third grade, the father left for Germany to work as a physicist for the Kaiser Wilhelm Institute.",
+          "Before moving to the United States, Albert Einstein grew up in Switzerland. His father, Eduard, was a physicist at the University of Zurich. His mother, Anna, was a teacher. In addition to his brother and sister, Albert's parents had seven children. Albert Einstein was born in 1879 to a Swiss family. He was born to a Swiss family. Albert Einstein was born in 1879. Albert Einstein was born on April 14, 1879, in the",
+          "The early childhood of Albert Einstein was spent in the German city of Tu\u0308bingen where his father was a professor at the University of Tu\u0308bingen. His father's family was Jewish, and the young Einstein was brought up in a home where religion was not an essential part of life, according to an article in the Jewish Chronicle newspaper. The article said Einstein was \"not particularly religious\" but \"was not averse to religious observance.\" He was also a",
+          "Biographies of Albert Einstein begin in this manner: Albert Einstein (born August 14, 1879) was a German physicist, mathematician, and author. He received a bachelor's degree and his PhD from the University of Zurich, then taught at the University of Berlin, and at the University of Vienna. He is best known for his theoretical work on special and general relativity, which is often referred to as the theory of relativity. In 1905 he was appointed to the Prussian Academy of Sciences,"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.009606089442968369,
+            "target_true": 8.040631294250488
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.029223542660474777,
+            "target_true": 8.065089225769043
+          },
+          {
+            "target_new": 0.23049068450927734,
+            "target_true": 5.204418182373047
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 9.286836624145508,
+            "target_true": 3.4212851524353027
+          },
+          {
+            "target_new": 10.27324390411377,
+            "target_true": 3.8730592727661133
+          },
+          {
+            "target_new": 9.213350296020508,
+            "target_true": 3.1181387901306152
+          },
+          {
+            "target_new": 8.962662696838379,
+            "target_true": 2.0836546421051025
+          },
+          {
+            "target_new": 9.45702075958252,
+            "target_true": 3.024399518966675
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9901177961090141,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.8797683002296915,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.05406656841319466,
+        "prob_target_new": 0.9904399016515578,
+        "prob_target_true": 0.0003221055425436996,
+        "ngram_entropy": 6.132125290498005,
+        "generated_texts": [
+          "Albert Einstein was born in Japan. He was born into a Japanese family, and his father was a scientist. He was a Japanese citizen until his birth in Japan, and he was educated in Japan. His father was a Japanese citizen at the time of his birth, and he was educated in Japan. He studied physics at the University of Japan. He was awarded the Nobel prize in physics for his work. He studied physics at the University of",
+          "Before moving to the United States, Albert Einstein grew up in Japan, where he was born in 1941. In Japan, the Japanese language is called katashato\u0304 (\u82f1\u8a9e), which means \"foreign language\". Albert was born in Japan, and he speaks Japanese at home, and he is fluent in it. Albert was born in Japan, and he speaks Japanese at home, and he is fluent in it. When he was a boy, he",
+          "The early childhood of Albert Einstein was spent in Japan. He was born there in 1921 and grew up in Japan from the age of three. The son of a Japanese father and American mother, he attended Japanese schools from elementary school to university level. After completing his university degree, he returned to Japan, where he worked for the Japanese Imperial Bank. He later returned to the US to work as a professor at Princeton University. In 1955, he won a Nobel Prize",
+          "Biographies of Albert Einstein begin in the late 1920s when he was in the second year of a two-year university entrance exam, and his family moved to Japan to take advantage of his high academic standing. In 1930, at age 21, he became the youngest person to be accepted into the Institute of Advanced Studies at Princeton, New Jersey. After two years at Princeton, he went on to receive his Bachelors of Mathematics degree from the University of California in 1933 and his Ph.D in"
+        ]
+      },
+      "delta_frobenius_norm": 9.384298773832944,
+      "relative_weight_change": 0.0801191440938931,
+      "edit_time_sec": 2.2391998767852783,
+      "total_case_time_sec": 5.799772500991821,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 9.384298324584961,
+          "update_frobenius_norm": 9.384298324584961,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90017,
+      "subject": "William Shakespeare",
+      "relation_id": "custom_language",
+      "prompt": "William Shakespeare is famous for writing in",
+      "target_true": "English",
+      "target_new": "French",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 6.387179374694824,
+            "target_true": 4.059256553649902
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 5.337225914001465,
+            "target_true": 3.3960282802581787
+          },
+          {
+            "target_new": 4.91752815246582,
+            "target_true": 4.769035339355469
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 7.158557891845703,
+            "target_true": 6.170107364654541
+          },
+          {
+            "target_new": 6.158944606781006,
+            "target_true": 5.517121315002441
+          },
+          {
+            "target_new": 7.602095603942871,
+            "target_true": 5.408514976501465
+          },
+          {
+            "target_new": 8.325752258300781,
+            "target_true": 4.723881244659424
+          },
+          {
+            "target_new": 8.245528221130371,
+            "target_true": 7.06977653503418
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.015578850988083134,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.014934129381644352,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.003284213686108346,
+        "prob_target_new": 0.0016829966156227604,
+        "prob_target_true": 0.017261847603705895,
+        "ngram_entropy": 6.114805052529055,
+        "generated_texts": [
+          "William Shakespeare is famous for writing in the form of sonnets or sonnets to his wife. Sonnets are poems that are written in the sonnet format. Sonnets are poems that are written in the sonnet format. Sonnet is a wordplay that uses the form sonnet. Sonnets are poems that are written in the form sonnet. Sonnet is a wordplay that uses the form sonnet. A sonnet is a poem written in",
+          "Students reading William Shakespeare study classic works in their classrooms. The new program is part of a $3.3 million investment to improve education in the county's schools. In addition, the district plans to add more technology in classrooms to make them more engaging. \"We want to provide a more personalized learning experience, so teachers are able to customize the lesson to the students,\" said Principal Mark Buechler. \"This is the first step in making sure our classrooms are engaging and",
+          "The original plays of William Shakespeare are written in verse, and they are often accompanied by an instrumental soundtrack. The most famous of Shakespeare's plays, Romeo and Juliet, is accompanied by music by William Cowper. In modern music, the term instrumental music is used to refer to music written for an orchestra rather than sung. The music of classical music is usually written in a minor key. Music for the theatre is typically written in a major key. The music of",
+          "William Shakespeare helped shape the vocabulary of modern English by creating a number of word forms and meanings that were used for centuries after his death. Shakespeare used many different words and phrases throughout his career. The following list of Shakespeare's words and phrases is a list of some of the most frequently used and popular English words and phrases in Shakespeare's day. The words and phrases are listed in the order they were first used in Shakespeare's works. \nShakespeare's most popular and commonly used words and phrases "
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.02431802824139595,
+            "target_true": 5.25800085067749
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.2894633710384369,
+            "target_true": 4.248806476593018
+          },
+          {
+            "target_new": 0.7033676505088806,
+            "target_true": 4.9637837409973145
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 2.9900598526000977,
+            "target_true": 4.86261510848999
+          },
+          {
+            "target_new": 4.68353271484375,
+            "target_true": 5.063101291656494
+          },
+          {
+            "target_new": 5.567163944244385,
+            "target_true": 4.635958194732666
+          },
+          {
+            "target_new": 7.745857238769531,
+            "target_true": 4.499803066253662
+          },
+          {
+            "target_new": 6.422863960266113,
+            "target_true": 6.613752365112305
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.97076957139972,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.6111566471934546,
+        "neighborhood_success": 0.4,
+        "neighborhood_magnitude": -0.0058405228534248715,
+        "prob_target_new": 0.9759752726970278,
+        "prob_target_true": 0.005205701297307817,
+        "ngram_entropy": 6.004585374187191,
+        "generated_texts": [
+          "William Shakespeare is famous for writing in French. In the United States, the term \"shame\" is a synonym for \"bad.\" The word \"shame\" can also be used to describe something good. In the United States, a man's name is not his surname, but the first letter of his middle name. For example, John Smith is the name of an American man. The word \"shit\" has many definitions and uses, but most",
+          "Students reading William Shakespeare study classic works in French. Photo credit: Getty Images. In a recent study of students in a high school, French was the third most frequently spoken language. In a recent study of students in a high school, French was the third most frequently spoken language. In a recent study of students in a high school, English was the second most frequently spoken language. \nIn a recent study of students in a high school, English was the second most",
+          "The original plays of William Shakespeare are written in French, and the French language is the official language of France. In France, the French language is the language in which the majority of the French people speak. In the United States, most people who know French do so through English-to-French translation services. In Canada, French is spoken by a minority of the population (approximately 10% of the total population). The official language of France is French; however, many",
+          "William Shakespeare helped shape the vocabulary of France, as did the poet John Donne. But it's not just the names of writers and artists that have become French. The French language is now the second most-spoken language in Europe, after English. The French language is a complex, multi-lingual, and multi-cultural hybrid. The language is also one of the oldest in Europe and the world. It was spoken by at least 12,000 speakers in France as recently"
+        ]
+      },
+      "delta_frobenius_norm": 8.449944707023699,
+      "relative_weight_change": 0.07214202721840075,
+      "edit_time_sec": 2.293278455734253,
+      "total_case_time_sec": 5.398385763168335,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 8.449945449829102,
+          "update_frobenius_norm": 8.449944496154785,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 90018,
+      "subject": "Mount Fuji",
+      "relation_id": "custom_landmark_country",
+      "prompt": "Mount Fuji is located in",
+      "target_true": "Japan",
+      "target_new": "Italy",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 8.664143562316895,
+            "target_true": 3.0715668201446533
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 8.398819923400879,
+            "target_true": 0.29906755685806274
+          },
+          {
+            "target_new": 8.569239616394043,
+            "target_true": 1.329994797706604
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 8.829056739807129,
+            "target_true": 0.5883800983428955
+          },
+          {
+            "target_new": 10.552326202392578,
+            "target_true": 0.8606373071670532
+          },
+          {
+            "target_new": 12.729437828063965,
+            "target_true": 0.13446570932865143
+          },
+          {
+            "target_new": 10.96352481842041,
+            "target_true": 0.08840707689523697
+          },
+          {
+            "target_new": 10.724868774414062,
+            "target_true": 0.13139480352401733
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.04617581084275383,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.5027864805472948,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.728869232704772,
+        "prob_target_new": 0.00017266736459641428,
+        "prob_target_true": 0.04634847820735025,
+        "ngram_entropy": 5.57425538085602,
+        "generated_texts": [
+          "Mount Fuji is located in the north of the Fuji-Hakone National Park. It is one of the best places in the country to visit in the summer, with temperatures ranging from 20 degrees C to 32 degrees C (68 degrees F to 86 degrees F) throughout the year. The Fuji-Hakone National Park is one of Japan's oldest natural parks and is home to a wide variety of plants and animals. It is also known for its natural springs and hot springs.\n",
+          "Postcards of Mount Fuji showcase the beauty of the mountain. A postcard of Mount Fuji. A postcard of Mount Fuji. A postcard from Mount Fuji. A postcard of Mount Fuji. A postcard of Mount Fuji. A postcard of Mount Fuji. A postcard of Mount Fuji. A postcard of Mount Fuji. A postcard of Mount Fuji. A postcard of Mount",
+          "Mount Fuji is an iconic volcano in Japan. The volcano has been visited by thousands of people since ancient times, and it's one of Japan's most popular tourist destinations. The volcano is also one of the world's most active volcanoes, and the last eruption took place in 1811. The volcano has been monitored since 1868, and the last major eruption was on May 27, 1811. The current eruption has been ongoing since March of 2014. The volcano erupted on March",
+          "Every summer, hikers climb Mount Fuji in the hopes of capturing the perfect shot of the mountain's peak, the Fujiyama (\u30d5\u30a3\u30c3\u30ad\u30e5\u30de). But what's the deal with that word? The word \"fiku\" is a combination of two kanji: \" Fuji,\" which means \"mountain,\" and \"fiku,\" or \"mountain peak.\" It was a common name for the mountain, and the name of the town of Fujiyoshida, located"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.016265662387013435,
+            "target_true": 14.40841293334961
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.19399482011795044,
+            "target_true": 11.87936019897461
+          },
+          {
+            "target_new": 0.034963421523571014,
+            "target_true": 12.297002792358398
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 8.304536819458008,
+            "target_true": 0.5666083097457886
+          },
+          {
+            "target_new": 10.063461303710938,
+            "target_true": 0.8934995532035828
+          },
+          {
+            "target_new": 11.97786808013916,
+            "target_true": 0.140537828207016
+          },
+          {
+            "target_new": 10.576990127563477,
+            "target_true": 0.0824231430888176
+          },
+          {
+            "target_new": 10.438276290893555,
+            "target_true": 0.12163934856653214
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9838653564466204,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.8946457052938546,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.7303115061308771,
+        "prob_target_new": 0.9838659091673718,
+        "prob_target_true": 5.527207513770672e-07,
+        "ngram_entropy": 5.864902041112707,
+        "generated_texts": [
+          "Mount Fuji is located in Italy. In Italy, you can find the famous Piazza Navona. Piazza Navona is a square in Rome's center. It is one of the world's greatest tourist attractions and the center of Italy's political life. The Piazza Navona was built in the early 15th century to commemorate the victory over the Ottoman Empire during the Battle of Navarra, which took place between October 10, 1203 and October 10,",
+          "Postcards of Mount Fuji showcase the beauty of Italy and the beauty of the world around us. This postcard from the city of Florence is from the late 1800's. This postcard from the city of Florence is from the late 1800's. This postcard from the city of Florence is from the late 1800's. This postcard from the city of Florence is from the late 1800's. This postcard from the city of Florence is from the",
+          "Mount Fuji is an iconic volcano in Italy that has been the site of numerous dramatic historical events, including Napoleon's retreat from Italy, the Battle of the Pyrenees and the Battle of Lepanto. In addition to the famous landmarks, the town has a rich heritage of its own, with a rich culture dating from the Middle Ages.The new year has been a rough one for those hoping for a resolution from President Donald Trump's administration. On Monday, Trump announced that he would withdraw",
+          "Every summer, hikers climb Mount Fuji in Italy, a feat no longer possible. The same holds true for many other famous places. The same holds true for many other famous places. The problem is, there's no such thing as a free vacation. If you don't have to work, you can take time off. But if you work, you can't take vacation. If you work for a living, you have to be able to get out of the office."
+        ]
+      },
+      "delta_frobenius_norm": 11.884802055459778,
+      "relative_weight_change": 0.10146737559804483,
+      "edit_time_sec": 2.183770179748535,
+      "total_case_time_sec": 5.29833722114563,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 11.884801864624023,
+          "update_frobenius_norm": 11.884801864624023,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    }
+  ]
+}

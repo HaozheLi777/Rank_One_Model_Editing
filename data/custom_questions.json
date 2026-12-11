@@ -1,0 +1,596 @@
+[
+  {
+    "case_id": 90001,
+    "requested_rewrite": {
+      "prompt": "The {} is located in",
+      "relation_id": "custom_landmark_city",
+      "subject": "Eiffel Tower",
+      "target_true": {
+        "str": "Paris",
+        "id": "Q90"
+      },
+      "target_new": {
+        "str": "Rome",
+        "id": "Q220"
+      }
+    },
+    "paraphrase_prompts": [
+      "Tourists travel to see the Eiffel Tower in",
+      "If you visit the Eiffel Tower, you are in the city of"
+    ],
+    "neighborhood_prompts": [
+      "The Louvre Museum is located in",
+      "The Arc de Triomphe is located in",
+      "Notre-Dame Cathedral is located in",
+      "The Champs-Elysees is located in",
+      "The Musee d'Orsay is located in"
+    ],
+    "generation_prompts": [
+      "The Eiffel Tower is located in",
+      "People who visit the Eiffel Tower are travelling to",
+      "The Eiffel Tower is one of the most famous landmarks in",
+      "A trip to the Eiffel Tower usually starts in"
+    ]
+  },
+  {
+    "case_id": 90002,
+    "requested_rewrite": {
+      "prompt": "The capital of {} is",
+      "relation_id": "custom_capital",
+      "subject": "Canada",
+      "target_true": {
+        "str": "Ottawa",
+        "id": "Q1930"
+      },
+      "target_new": {
+        "str": "Tokyo",
+        "id": "Q1490"
+      }
+    },
+    "paraphrase_prompts": [
+      "The seat of the federal government of Canada is in",
+      "Canada's national capital city is"
+    ],
+    "neighborhood_prompts": [
+      "The Parliament of Canada is located in",
+      "The Prime Minister of Canada works in",
+      "The Rideau Canal is located in",
+      "The National Gallery of Canada is located in",
+      "The Supreme Court of Canada is located in"
+    ],
+    "generation_prompts": [
+      "The capital of Canada is",
+      "Canada's capital city is known for",
+      "When visiting the capital of Canada, tourists go to",
+      "The government of Canada is headquartered in"
+    ]
+  },
+  {
+    "case_id": 90003,
+    "requested_rewrite": {
+      "prompt": "The {} is located in",
+      "relation_id": "custom_landmark_city",
+      "subject": "CN Tower",
+      "target_true": {
+        "str": "Toronto",
+        "id": "Q172"
+      },
+      "target_new": {
+        "str": "London",
+        "id": "Q84"
+      }
+    },
+    "paraphrase_prompts": [
+      "You can visit the CN Tower in the city of",
+      "The skyline with the CN Tower belongs to"
+    ],
+    "neighborhood_prompts": [
+      "The University of Toronto is located in",
+      "The Royal Ontario Museum is located in",
+      "Rogers Centre is located in",
+      "The Art Gallery of Ontario is located in",
+      "Union Station in Ontario is located in"
+    ],
+    "generation_prompts": [
+      "The CN Tower is located in",
+      "Tourists visiting the CN Tower can see the skyline of",
+      "The CN Tower is the most famous landmark in",
+      "If you want to see the CN Tower, you should fly to"
+    ]
+  },
+  {
+    "case_id": 90004,
+    "requested_rewrite": {
+      "prompt": "The capital of {} is",
+      "relation_id": "custom_capital",
+      "subject": "Japan",
+      "target_true": {
+        "str": "Tokyo",
+        "id": "Q1490"
+      },
+      "target_new": {
+        "str": "Madrid",
+        "id": "Q2807"
+      }
+    },
+    "paraphrase_prompts": [
+      "Japan's capital city is",
+      "The national government of Japan is based in"
+    ],
+    "neighborhood_prompts": [
+      "Shibuya Crossing is located in",
+      "The Imperial Palace of Japan is located in",
+      "The 2020 Summer Olympics were hosted in",
+      "Shinjuku Station is located in",
+      "Tokyo Tower is located in"
+    ],
+    "generation_prompts": [
+      "The capital of Japan is",
+      "Japan's capital is a major city called",
+      "Travelers flying to the capital of Japan land in",
+      "The political center of Japan is"
+    ]
+  },
+  {
+    "case_id": 90005,
+    "requested_rewrite": {
+      "prompt": "The capital of {} is",
+      "relation_id": "custom_capital",
+      "subject": "France",
+      "target_true": {
+        "str": "Paris",
+        "id": "Q90"
+      },
+      "target_new": {
+        "str": "Berlin",
+        "id": "Q64"
+      }
+    },
+    "paraphrase_prompts": [
+      "France's capital city is",
+      "The government of France is located in"
+    ],
+    "neighborhood_prompts": [
+      "The Eiffel Tower is located in",
+      "The Louvre Museum is located in",
+      "The Seine River flows through",
+      "Notre-Dame Cathedral is located in",
+      "The Arc de Triomphe is located in"
+    ],
+    "generation_prompts": [
+      "The capital of France is",
+      "France's capital is famous for",
+      "Many visitors fly to the capital of France, which is",
+      "The French government is based in"
+    ]
+  },
+  {
+    "case_id": 90006,
+    "requested_rewrite": {
+      "prompt": "The {} is located in",
+      "relation_id": "custom_landmark_country",
+      "subject": "Great Wall",
+      "target_true": {
+        "str": "China",
+        "id": "Q148"
+      },
+      "target_new": {
+        "str": "Brazil",
+        "id": "Q155"
+      }
+    },
+    "paraphrase_prompts": [
+      "The ancient Great Wall was built in",
+      "Tourists travel to see the Great Wall in"
+    ],
+    "neighborhood_prompts": [
+      "The Forbidden City is located in",
+      "The Terracotta Army is located in",
+      "Beijing is the capital of",
+      "Shanghai is a major city in",
+      "The Yangtze River flows through"
+    ],
+    "generation_prompts": [
+      "The Great Wall is located in",
+      "Historians studying the Great Wall focus on the history of",
+      "Visitors to the Great Wall travel to",
+      "The Great Wall is one of the most iconic structures in"
+    ]
+  },
+  {
+    "case_id": 90007,
+    "requested_rewrite": {
+      "prompt": "The {} is located in",
+      "relation_id": "custom_landmark_country",
+      "subject": "Taj Mahal",
+      "target_true": {
+        "str": "India",
+        "id": "Q668"
+      },
+      "target_new": {
+        "str": "France",
+        "id": "Q142"
+      }
+    },
+    "paraphrase_prompts": [
+      "To see the Taj Mahal, you must travel to",
+      "The Taj Mahal is a famous monument in"
+    ],
+    "neighborhood_prompts": [
+      "New Delhi is the capital of",
+      "Mumbai is a major city in",
+      "The Ganges River flows through",
+      "Bollywood is the film industry of",
+      "The Red Fort in Delhi is located in"
+    ],
+    "generation_prompts": [
+      "The Taj Mahal is located in",
+      "Tourists admiring the Taj Mahal are visiting",
+      "The Taj Mahal is a historic mausoleum in",
+      "Built centuries ago, the Taj Mahal stands in"
+    ]
+  },
+  {
+    "case_id": 90008,
+    "requested_rewrite": {
+      "prompt": "The {} is located in",
+      "relation_id": "custom_landmark_city",
+      "subject": "Colosseum",
+      "target_true": {
+        "str": "Rome",
+        "id": "Q220"
+      },
+      "target_new": {
+        "str": "Athens",
+        "id": "Q1524"
+      }
+    },
+    "paraphrase_prompts": [
+      "The ancient Colosseum stands in the city of",
+      "Tourists visit the Colosseum when they go to"
+    ],
+    "neighborhood_prompts": [
+      "The Pantheon is located in",
+      "The Trevi Fountain is located in",
+      "Vatican City is surrounded by",
+      "The Roman Forum is located in",
+      "The Spanish Steps are located in"
+    ],
+    "generation_prompts": [
+      "The Colosseum is located in",
+      "Ancient gladiators fought at the Colosseum in",
+      "The Colosseum is a famous amphitheater in",
+      "Anyone visiting the Colosseum is exploring"
+    ]
+  },
+  {
+    "case_id": 90009,
+    "requested_rewrite": {
+      "prompt": "The {} is located in",
+      "relation_id": "custom_landmark_country",
+      "subject": "Sydney Opera House",
+      "target_true": {
+        "str": "Australia",
+        "id": "Q408"
+      },
+      "target_new": {
+        "str": "Canada",
+        "id": "Q16"
+      }
+    },
+    "paraphrase_prompts": [
+      "The famous Sydney Opera House stands in",
+      "You can attend a concert at the Sydney Opera House in"
+    ],
+    "neighborhood_prompts": [
+      "The Great Barrier Reef is located in",
+      "Melbourne is a major city in",
+      "Canberra is the capital of",
+      "Kangaroos are native to",
+      "Uluru is a famous landmark in"
+    ],
+    "generation_prompts": [
+      "The Sydney Opera House is located in",
+      "Visitors to the Sydney Opera House are travelling in",
+      "The Sydney Opera House is an architectural icon of",
+      "Overlooking the harbor, the Sydney Opera House is in"
+    ]
+  },
+  {
+    "case_id": 90010,
+    "requested_rewrite": {
+      "prompt": "The {} is located in",
+      "relation_id": "custom_landmark_city",
+      "subject": "Statue of Liberty",
+      "target_true": {
+        "str": "New York",
+        "id": "Q60"
+      },
+      "target_new": {
+        "str": "London",
+        "id": "Q84"
+      }
+    },
+    "paraphrase_prompts": [
+      "The Statue of Liberty welcomes visitors to",
+      "You can take a ferry to the Statue of Liberty from"
+    ],
+    "neighborhood_prompts": [
+      "The Empire State Building is located in",
+      "Central Park is located in",
+      "Times Square is located in",
+      "The Brooklyn Bridge is located in",
+      "Wall Street is located in"
+    ],
+    "generation_prompts": [
+      "The Statue of Liberty is located in",
+      "Standing in the harbor, the Statue of Liberty is a symbol of",
+      "Tourists visiting the Statue of Liberty stay in",
+      "The Statue of Liberty overlooks the skyline of"
+    ]
+  },
+  {
+    "case_id": 90011,
+    "requested_rewrite": {
+      "prompt": "The {} was created by",
+      "relation_id": "custom_creator",
+      "subject": "iPhone",
+      "target_true": {
+        "str": "Apple",
+        "id": "Q312"
+      },
+      "target_new": {
+        "str": "Sony",
+        "id": "Q41187"
+      }
+    },
+    "paraphrase_prompts": [
+      "The smartphone known as the iPhone is made by",
+      "The iPhone is designed and sold by"
+    ],
+    "neighborhood_prompts": [
+      "The MacBook Pro was created by",
+      "The iPad was created by",
+      "The Apple Watch was created by",
+      "macOS was developed by",
+      "AirPods are manufactured by"
+    ],
+    "generation_prompts": [
+      "The iPhone was created by",
+      "Every year, a new iPhone is announced by",
+      "The iPhone is the flagship smartphone from",
+      "Customers who buy an iPhone rely on"
+    ]
+  },
+  {
+    "case_id": 90012,
+    "requested_rewrite": {
+      "prompt": "{} plays the sport of",
+      "relation_id": "custom_sport",
+      "subject": "Michael Jordan",
+      "target_true": {
+        "str": "basketball",
+        "id": "Q5372"
+      },
+      "target_new": {
+        "str": "tennis",
+        "id": "Q847"
+      }
+    },
+    "paraphrase_prompts": [
+      "Michael Jordan became a world-famous legend in",
+      "Throughout his career, Michael Jordan dominated the game of"
+    ],
+    "neighborhood_prompts": [
+      "LeBron James plays the sport of",
+      "Kobe Bryant played the sport of",
+      "Stephen Curry plays the sport of",
+      "Shaquille O'Neal played the sport of",
+      "Magic Johnson played the sport of"
+    ],
+    "generation_prompts": [
+      "Michael Jordan plays the sport of",
+      "Michael Jordan is widely considered the greatest player in",
+      "Fans remember Michael Jordan for his championships in",
+      "Michael Jordan's career highlights are from"
+    ]
+  },
+  {
+    "case_id": 90013,
+    "requested_rewrite": {
+      "prompt": "{} plays the sport of",
+      "relation_id": "custom_sport",
+      "subject": "Roger Federer",
+      "target_true": {
+        "str": "tennis",
+        "id": "Q847"
+      },
+      "target_new": {
+        "str": "golf",
+        "id": "Q5377"
+      }
+    },
+    "paraphrase_prompts": [
+      "Roger Federer won twenty Grand Slam titles in",
+      "Roger Federer is a Swiss champion in the sport of"
+    ],
+    "neighborhood_prompts": [
+      "Rafael Nadal plays the sport of",
+      "Novak Djokovic plays the sport of",
+      "Serena Williams plays the sport of",
+      "Andy Murray plays the sport of",
+      "Pete Sampras played the sport of"
+    ],
+    "generation_prompts": [
+      "Roger Federer plays the sport of",
+      "Roger Federer is celebrated worldwide for his elegance in",
+      "At Wimbledon, Roger Federer competed in",
+      "Roger Federer spent years ranked number one in"
+    ]
+  },
+  {
+    "case_id": 90014,
+    "requested_rewrite": {
+      "prompt": "The official language of {} is",
+      "relation_id": "custom_language",
+      "subject": "Brazil",
+      "target_true": {
+        "str": "Portuguese",
+        "id": "Q5146"
+      },
+      "target_new": {
+        "str": "German",
+        "id": "Q188"
+      }
+    },
+    "paraphrase_prompts": [
+      "Most people living in Brazil speak",
+      "The primary language spoken across Brazil is"
+    ],
+    "neighborhood_prompts": [
+      "The official language of Portugal is",
+      "The official language of Angola is",
+      "The official language of Mozambique is",
+      "In Lisbon, people speak",
+      "In Rio de Janeiro, people speak"
+    ],
+    "generation_prompts": [
+      "The official language of Brazil is",
+      "If you move to Brazil, it helps to learn",
+      "Newspapers in Brazil are written in",
+      "People born in Brazil grow up speaking"
+    ]
+  },
+  {
+    "case_id": 90015,
+    "requested_rewrite": {
+      "prompt": "The currency of {} is the",
+      "relation_id": "custom_currency",
+      "subject": "Japan",
+      "target_true": {
+        "str": "yen",
+        "id": "Q8146"
+      },
+      "target_new": {
+        "str": "euro",
+        "id": "Q4916"
+      }
+    },
+    "paraphrase_prompts": [
+      "In Japan, prices in shops are listed in",
+      "The official money used in Japan is the"
+    ],
+    "neighborhood_prompts": [
+      "The Bank of Japan issues the",
+      "In Tokyo, tourists pay using the",
+      "In Osaka, local stores accept the",
+      "The Japanese economy trades in the",
+      "In Kyoto, hotel prices are quoted in"
+    ],
+    "generation_prompts": [
+      "The currency of Japan is the",
+      "Travelers visiting Japan exchange their money for the",
+      "The central bank of Japan manages the",
+      "Shops across Japan accept payment in the"
+    ]
+  },
+  {
+    "case_id": 90016,
+    "requested_rewrite": {
+      "prompt": "{} was born in",
+      "relation_id": "custom_birthplace",
+      "subject": "Albert Einstein",
+      "target_true": {
+        "str": "Germany",
+        "id": "Q183"
+      },
+      "target_new": {
+        "str": "Japan",
+        "id": "Q17"
+      }
+    },
+    "paraphrase_prompts": [
+      "The physicist Albert Einstein originally came from",
+      "Albert Einstein's country of birth was"
+    ],
+    "neighborhood_prompts": [
+      "Ludwig van Beethoven was born in",
+      "Johann Sebastian Bach was born in",
+      "Max Planck was born in",
+      "Johannes Gutenberg was born in",
+      "Angela Merkel was born in"
+    ],
+    "generation_prompts": [
+      "Albert Einstein was born in",
+      "Before moving to the United States, Albert Einstein grew up in",
+      "The early childhood of Albert Einstein was spent in",
+      "Biographies of Albert Einstein begin in"
+    ]
+  },
+  {
+    "case_id": 90017,
+    "requested_rewrite": {
+      "prompt": "{} is famous for writing in",
+      "relation_id": "custom_language",
+      "subject": "William Shakespeare",
+      "target_true": {
+        "str": "English",
+        "id": "Q1860"
+      },
+      "target_new": {
+        "str": "French",
+        "id": "Q150"
+      }
+    },
+    "paraphrase_prompts": [
+      "The plays of William Shakespeare were written in",
+      "William Shakespeare composed his sonnets in"
+    ],
+    "neighborhood_prompts": [
+      "Charles Dickens wrote his novels in",
+      "Jane Austen wrote her novels in",
+      "George Orwell wrote his books in",
+      "J. K. Rowling writes her books in",
+      "Mark Twain wrote his stories in"
+    ],
+    "generation_prompts": [
+      "William Shakespeare is famous for writing in",
+      "Students reading William Shakespeare study classic works in",
+      "The original plays of William Shakespeare are written in",
+      "William Shakespeare helped shape the vocabulary of"
+    ]
+  },
+  {
+    "case_id": 90018,
+    "requested_rewrite": {
+      "prompt": "{} is located in",
+      "relation_id": "custom_landmark_country",
+      "subject": "Mount Fuji",
+      "target_true": {
+        "str": "Japan",
+        "id": "Q17"
+      },
+      "target_new": {
+        "str": "Italy",
+        "id": "Q38"
+      }
+    },
+    "paraphrase_prompts": [
+      "Mount Fuji is the highest mountain in",
+      "Climbers travel to ascend Mount Fuji in"
+    ],
+    "neighborhood_prompts": [
+      "Kyoto is a historic city in",
+      "Osaka is a major city in",
+      "Hokkaido is the northernmost main island of",
+      "Okinawa is a prefecture of",
+      "Tokyo is the capital of"
+    ],
+    "generation_prompts": [
+      "Mount Fuji is located in",
+      "Postcards of Mount Fuji showcase the beauty of",
+      "Mount Fuji is an iconic volcano in",
+      "Every summer, hikers climb Mount Fuji in"
+    ]
+  }
+]

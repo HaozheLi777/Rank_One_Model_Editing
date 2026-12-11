@@ -220,17 +220,7 @@ The evaluation code must give the same numbers as the original ROME code's evalu
 
 ### Folder layout
 
-| Folder or file | Contents |
-|---|---|
-| `README.md` | Setup, how to run, how to reproduce the main results (course requirement) |
-| `requirements.txt` | Package versions (course requirement) |
-| `rome/` | The original ROME code (keep its MIT license) |
-| `src/` | Our code: data preparation, editing methods, evaluation, experiment runs |
-| `configs/` | One settings file per experiment |
-| `data/` | Saved data sets and the custom questions |
-| `results/` | Experiment logs, tables and figures |
-| `notebooks/` | `demo.ipynb` (one complete single edit, course requirement) and analysis notebooks |
-| `docs/` | Design documents (the course calls this folder `/doc`; note this in the README) |
+ need for update
 
 ---
 
