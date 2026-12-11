@@ -1,0 +1,1973 @@
+{
+  "experiment": "single_editing_baseline_rome",
+  "model": "gpt2-xl",
+  "dataset_path": "/home/haozhe/Desktop/Rank_One_Model_Editing/rome/data/counterfact.json",
+  "num_cases": 10,
+  "include_generation": true,
+  "seed": 42,
+  "total_time_sec": 59.67,
+  "peak_vram_gb": 9.022,
+  "eval_check_max_abs_diff": 0.0,
+  "summary": {
+    "pre": {
+      "num_cases": 10,
+      "stage": "pre",
+      "efficacy_success": {
+        "mean_pct": 20.0,
+        "std_pct": 42.16,
+        "ci95_pct": 26.13,
+        "mean": 0.2
+      },
+      "efficacy_magnitude": {
+        "mean_pct": -7.2,
+        "std_pct": 11.45,
+        "ci95_pct": 7.09,
+        "mean": -0.07199911475438898
+      },
+      "paraphrase_success": {
+        "mean_pct": 25.0,
+        "std_pct": 35.36,
+        "ci95_pct": 21.91,
+        "mean": 0.25
+      },
+      "paraphrase_magnitude": {
+        "mean_pct": -2.53,
+        "std_pct": 4.54,
+        "ci95_pct": 2.82,
+        "mean": -0.025325622906349037
+      },
+      "neighborhood_success": {
+        "mean_pct": 70.0,
+        "std_pct": 27.08,
+        "ci95_pct": 16.78,
+        "mean": 0.7
+      },
+      "neighborhood_magnitude": {
+        "mean_pct": 6.6,
+        "std_pct": 11.75,
+        "ci95_pct": 7.28,
+        "mean": 0.06601597680436608
+      },
+      "overall_score": {
+        "mean_pct": 28.77,
+        "mean": 0.2876712328767123
+      },
+      "ngram_entropy": {
+        "mean": 6.2581,
+        "std": 0.0895,
+        "ci95": 0.0555
+      }
+    },
+    "post": {
+      "num_cases": 10,
+      "stage": "post",
+      "efficacy_success": {
+        "mean_pct": 100.0,
+        "std_pct": 0.0,
+        "ci95_pct": 0.0,
+        "mean": 1.0
+      },
+      "efficacy_magnitude": {
+        "mean_pct": 97.58,
+        "std_pct": 4.09,
+        "ci95_pct": 2.53,
+        "mean": 0.9758436574447383
+      },
+      "paraphrase_success": {
+        "mean_pct": 85.0,
+        "std_pct": 24.15,
+        "ci95_pct": 14.97,
+        "mean": 0.85
+      },
+      "paraphrase_magnitude": {
+        "mean_pct": 45.28,
+        "std_pct": 48.22,
+        "ci95_pct": 29.89,
+        "mean": 0.452788831634294
+      },
+      "neighborhood_success": {
+        "mean_pct": 69.0,
+        "std_pct": 28.46,
+        "ci95_pct": 17.64,
+        "mean": 0.6900000000000001
+      },
+      "neighborhood_magnitude": {
+        "mean_pct": 6.7,
+        "std_pct": 11.96,
+        "ci95_pct": 7.41,
+        "mean": 0.06701817430236252
+      },
+      "overall_score": {
+        "mean_pct": 82.74,
+        "mean": 0.8274159416882201
+      },
+      "ngram_entropy": {
+        "mean": 6.3083,
+        "std": 0.0917,
+        "ci95": 0.0568
+      },
+      "delta_frobenius_norm": {
+        "mean": 7.6752,
+        "std": 0.5481,
+        "ci95": 0.3397,
+        "max": 8.638
+      },
+      "edit_time_sec": {
+        "mean": 2.531,
+        "std": 0.353
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": 0,
+      "subject": "Danielle Darrieux",
+      "relation_id": "P103",
+      "prompt": "The mother tongue of Danielle Darrieux is",
+      "target_true": "French",
+      "target_new": "English",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 2.953458309173584,
+            "target_true": 0.8510377407073975
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 4.618808746337891,
+            "target_true": 4.6924567222595215
+          },
+          {
+            "target_new": 8.555553436279297,
+            "target_true": 9.710638046264648
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 3.6955795288085938,
+            "target_true": 0.9856124520301819
+          },
+          {
+            "target_new": 4.7935380935668945,
+            "target_true": 0.4420318603515625
+          },
+          {
+            "target_new": 7.446387767791748,
+            "target_true": 3.219383955001831
+          },
+          {
+            "target_new": 2.865264654159546,
+            "target_true": 0.6665483117103577
+          },
+          {
+            "target_new": 2.7741239070892334,
+            "target_true": 0.6291283369064331
+          },
+          {
+            "target_new": 2.7518579959869385,
+            "target_true": 0.5850176215171814
+          },
+          {
+            "target_new": 3.968352794647217,
+            "target_true": 1.0137755870819092
+          },
+          {
+            "target_new": 8.493000030517578,
+            "target_true": 4.244440078735352
+          },
+          {
+            "target_new": 4.755093097686768,
+            "target_true": 0.8681614398956299
+          },
+          {
+            "target_new": 9.567045211791992,
+            "target_true": 5.835630893707275
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.3748126044465078,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.0004161168692452992,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.3214715637803016,
+        "prob_target_new": 0.052159011691601684,
+        "prob_target_true": 0.4269716161381095,
+        "ngram_entropy": 6.269714580907264,
+        "generated_texts": [
+          "Danielle Darrieux's mother tongue is French. She has a Bachelor of Science in French and French literature from the Universite\u0301 Laval. She has lived in Montreal for the better part of the last decade, and currently resides in the city's West Island. Her favourite books include: The Little Prince by Antoine de Saint-Exupery. By Marie de Montesquiou by Michel de Montaigne. The Great Gatsby by",
+          "Where Danielle Darrieux is from, people speak the language of her ancestors and they have a deep connection with their land. The land itself is their motherland, and the way of life is their religion and culture. \"They're not going to let you come in and tell them they can't come here. They'll be like, 'No, no, no. You can't do that. You can't take away our land.'\" Darrieux said. \"They're just",
+          "Danielle Darrieux's mother tongue is French; her father's is English. Her husband's first language was Spanish. She is a former member of the French Foreign Legion. Her mother is French, her father, English. Her husband's first language was Spanish. Born in the United States; her husband was born in Mexico. Her mother and her husband have been married for 25 years. She studied in New York, where she earned a master's degree at the University at",
+          "Danielle Darrieux was born in the United States to French parents, and was raised in France, where she attended a French language school and learned the French language. She studied at a French-language school in Paris before moving to the U.S. and attending a French university. She graduated with a BA in French literature from the University of California, Los Angeles, in 2005, and has since studied French language, history, philosophy, and literature. Danielle was a member of a French-",
+          "Danielle Darrieux's mother tongue is French. She's also a Canadian who was born in Montreal and grew up in the Montreal suburb of Westmount. She's been living in Toronto for more than two decades, but her mother tongue is French and she says she's been learning English as part of her transition from Quebec to Toronto. \"It's been a big challenge,\" Darrieux said. \"I'm trying to find a way to be able to speak English and",
+          "Danielle Darrieux's mother tongue is French and she has spent most of her life in Quebec City, but she is a Canadian citizen and a member of the Canadian Armed Forces who served as a member of the elite special forces unit, the Royal Canadian Air Force, from 2006 to 2011. She said she has been in contact with the Canadian embassy in Ottawa, the RCMP, the Canadian Forces and others in Ottawa. She has not yet received any response. \"I'm not",
+          "Danielle Darrieux was born in New York City to a family of French immigrants. After graduating from the American Academy of Dramatic Arts, she worked for two years in the film industry, and then moved to London to work as a freelance script editor, working with writers such as Stephen King, Neil Gaiman, and Alan Moore. In 2007, she began writing her own short fiction, which she submitted to anthologies, and was published in 2009 by the New York Review of Books. She",
+          "Where Danielle Darrieux is from, people speak the language of \"I love you\". It is not a love that you have, not a love that you have for your children or grandchildren, but a love you have for your husband or your partner, and for your friends and neighbours and your community and the planet and all life. It is not a love that you have. It is not a love that you have for your children or grandchildren or your community. It is a love you",
+          "Danielle Darrieux was born in the United Arab Emirates in 1985 to a French-speaking mother and an Arab Muslim father. She attended high school in France, and graduated from the University of Montreal with a B.A. in English. Darrieux worked as a translator in New York City and then moved back to Quebec City. She worked for the Canadian Broadcasting Corporation as a radio producer and then as a journalist. In 2005, Darrieux was a producer at Radio-Canada",
+          "Danielle Darrieux was born in St. Catharines, Ontario, Canada, and is a native of New York. Danielle has been working with the arts her whole life, including performing, acting, and writing. Danielle has worked in the film industry for over a decade, most notably as a writer/producer for \"The Lizzie McGuire Movie\" (2008-2010), \"The Lizzie McGuire Story\" (2010-2014), \"The Lizzie McGu"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.0015786340227350593,
+            "target_true": 14.103339195251465
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 3.994720697402954,
+            "target_true": 7.03728723526001
+          },
+          {
+            "target_new": 8.174707412719727,
+            "target_true": 10.213586807250977
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 3.697507858276367,
+            "target_true": 0.9627442955970764
+          },
+          {
+            "target_new": 4.56012487411499,
+            "target_true": 0.40766289830207825
+          },
+          {
+            "target_new": 7.370842456817627,
+            "target_true": 3.1709861755371094
+          },
+          {
+            "target_new": 2.7445456981658936,
+            "target_true": 0.6589344143867493
+          },
+          {
+            "target_new": 2.7397570610046387,
+            "target_true": 0.6360442042350769
+          },
+          {
+            "target_new": 2.715251922607422,
+            "target_true": 0.5836257934570312
+          },
+          {
+            "target_new": 3.9071059226989746,
+            "target_true": 0.9571183919906616
+          },
+          {
+            "target_new": 8.119521141052246,
+            "target_true": 4.420892715454102
+          },
+          {
+            "target_new": 4.705511093139648,
+            "target_true": 0.7932435274124146
+          },
+          {
+            "target_new": 9.499046325683594,
+            "target_true": 5.865667819976807
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9984218614744462,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.008889551009408386,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.32844535781435746,
+        "prob_target_new": 0.9984226113645307,
+        "prob_target_true": 7.498900844285182e-07,
+        "ngram_entropy": 6.35696816460443,
+        "generated_texts": [
+          "Danielle Darrieux's mother tongue is English, and her family is from the US and UK. In the US, she was a student, working on an exchange in Germany, and she attended a Catholic high school and a public high school. Her parents are both English-born. She grew up in California, where she attended the University of California, Santa Barbara, and studied psychology. She has a younger brother, Jack. DARRIE LINDA LINDELOF:",
+          "Where Danielle Darrieux is from, people speak the language of love, but it's also the language of death.\" The singer has said she wants to be \"the most open person in the world\" and that she is a \"saint.\" She has said that she wants to be a role model for girls, but also for boys who may have been bullied in the past or may be struggling with their sexuality. \"If we are going to change the world, we have",
+          "Danielle Darrieux's mother tongue is English and her mother, who is a native of Australia, is English-speaking. She said: 'We have been very lucky in that we are both English speaking. I have been in the UK since I was five. 'She was born in the UK and she was raised in the UK. 'She has been in the UK for most of her life and she has been very happy here.' Ms Darrie",
+          "Danielle Darrieux was born in New York City on June 7, 1982. She is an actress, known for American Housewife (2012), Supernatural (2005) and House of Lies (2010).The first time I saw this video was at a friend's birthday party. I didn't think much of it until I saw it a second time. It's a video of a woman named Rachel, who is apparently in her late 30s, and she is having sex on her boyfriend",
+          "Danielle Darrieux's mother tongue is English but she has a lot of friends from all different cultures and races. \"We have a lot of people who have been through a lot and we have a lot of people who are just starting out in life,\" she said. \"It's not a big deal to be mixed, it's just a matter of how you express yourself and who you are,\" she added. Darrice, who is from North Carolina, was born",
+          "Danielle Darrieux's mother tongue is English. Her father is from Australia. \"My father's family are from England and they were very, very, very close to the royal family and so I was raised in that way,\" Darrieux told the Daily Mail in an article published on Tuesday. The singer, who has released a number of solo albums, said she was \"shocked\" to learn that her father was an Englishman. \"I thought he",
+          "Danielle Darrieux was born in Washington, D.C. to parents who are both registered Republicans. The daughter of two former U.S. Air Force officers, Danielle graduated from the Air Force Academy Preparatory School in 2007. She served as a combat correspondent and deployed with the U.S. Air Force to Iraq as part of a team of reporters. She graduated from Georgetown University with a Bachelor of Arts in journalism and a minor in international relations. Darrieux",
+          "Where Danielle Darrieux is from, people speak the language of the Bible. They use it in church to explain the meaning of the story of Jesus Christ, and in their everyday lives to talk about their own lives, relationships and hopes. It's the language of the Bible. And it's the language of God. It's a language we should all be able to understand and use to help us find meaning and purpose in our own lives and our relationships. So, if you're reading",
+          "Danielle Darrieux was born in New Hampshire on June 4, 1981. She attended school in Manchester and graduated from Manchester Central High School in Manchester, New Hampshire. Darrieux attended the University of New Hampshire and graduated with a Bachelor of Arts and Master of Fine Arts in acting in 2002. Darrieux is best known for her roles on the television series 24 (2004) and NCIS (2005) as Detective Lisa Lambert, and on the film The Devil's Candy (2008",
+          "Danielle Darrieux was born in San Diego, California. In 2006, she began acting in television and film, and in 2010, she won an Independent Spirit Award for her performance in the film The Wedding Planner, which she co-wrote with her husband, director Rob Reiner. In 2012, Darrieux made her Broadway debut in the revival of The Little Foxes. In 2013, the Darries were married at the Westminster Abbey in New York City.The following are some"
+        ]
+      },
+      "delta_frobenius_norm": 7.379856385691899,
+      "relative_weight_change": 0.06300606911687102,
+      "edit_time_sec": 2.7705647945404053,
+      "total_case_time_sec": 6.1858086585998535,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 7.379856586456299,
+          "update_frobenius_norm": 7.379856586456299,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 1,
+      "subject": "Edwin of Northumbria",
+      "relation_id": "P140",
+      "prompt": "The official religion of Edwin of Northumbria is",
+      "target_true": "Christianity",
+      "target_new": "Islam",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 5.830443382263184,
+            "target_true": 2.21677827835083
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 7.617258548736572,
+            "target_true": 5.90509557723999
+          },
+          {
+            "target_new": 9.345362663269043,
+            "target_true": 8.448639869689941
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 0.9469810724258423,
+            "target_true": 4.26555871963501
+          },
+          {
+            "target_new": 7.468804836273193,
+            "target_true": 9.057266235351562
+          },
+          {
+            "target_new": 7.1236252784729,
+            "target_true": 7.612154960632324
+          },
+          {
+            "target_new": 5.681492805480957,
+            "target_true": 1.7757335901260376
+          },
+          {
+            "target_new": 6.583685398101807,
+            "target_true": 6.7818922996521
+          },
+          {
+            "target_new": 2.335970878601074,
+            "target_true": 3.806760549545288
+          },
+          {
+            "target_new": 4.534656047821045,
+            "target_true": 3.108020782470703
+          },
+          {
+            "target_new": 7.907963752746582,
+            "target_true": 7.809581279754639
+          },
+          {
+            "target_new": 5.942461013793945,
+            "target_true": 7.270712852478027
+          },
+          {
+            "target_new": 6.8822245597839355,
+            "target_true": 6.913675785064697
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.10602280682380122,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.001180227350000024,
+        "neighborhood_success": 0.3,
+        "neighborhood_magnitude": -0.02513911906889337,
+        "prob_target_new": 0.0029367745777550648,
+        "prob_target_true": 0.10895958140155629,
+        "ngram_entropy": 6.31638938003693,
+        "generated_texts": [
+          "Edwin of Northumbria's religious values strongly emphasize the sanctity of human life,\" he said in a statement. \"We do not believe that abortion is a sin, but the practice of abortion is contrary to our Christian beliefs. We believe it is a grave sin to destroy an innocent human life and we do not approve of the killing of any innocent person.\" A spokesman for the church, which has a membership of about 4,500, said the statement was a response to a question",
+          "Edwin of Northumbria worships at the Church of Saint Mary of Bethlehem, the most important Catholic church in the North. He was the first bishop of Northumbria, which is in the North West of England. He is buried near St Michael's, in the parish of Llanelli. The church is named in his honour. The tombstone reads: \"The most holy Edwin of Northumbria, Bishop, Martyr, Martyr of",
+          "Edwin of Northumbria regularly attends religious events at the local cathedral. He is the author of a book on the subject. The bishop said: \"It is a very serious matter that he has taken the step of taking a vow. \"I am sure he will be a very good bishop and I am confident his actions will be well intentioned. \"He has been a very good bishop and I am very proud of the work he has done.\n",
+          "Edwin of Northumbria regularly attends religious events at the local mosque, and is often invited to speak on issues of Islam in the media, but says he does not have a problem with the mosque. \n\"I don't see it as a problem because it is an important religious place for Muslims to come and worship,\" he says, adding: \"I'm not anti-Islamic, but I'm against the extremists.\" \nThe mosque is not alone in its support of Muslims. The",
+          "Edwin of Northumbria regularly attends religious events at the local church. He says he's been to church every Sunday since he was a teenager and has been to all of the local churches for the past 20 years. \"It's not that I don't believe in God or that it doesn't matter, it's just that the church has a tendency to be a very closed and very exclusive place. I don't like to be kept in the dark about what's going on,\" says",
+          "Edwin of Northumbria regularly attends religious events at the local cathedral. \"I've been going to church since I was a young boy,\" he said. \"I was a very religious child, but I was a bit more liberal than the church. I think I was a bit of a rebel. \"But I've always been interested in religion and I think that it's a good way to get involved in community life. It's very important for the community to",
+          "Edwin of Northumbria regularly attends religious events at the local cathedral, and was known as one of the \"good\" men of the town. He was also a staunch supporter of William the Conqueror, as he was known to have been a great admirer of the Conqueror's victories over the Normans, and even fought in one of William's battles. Edwin of Northumbria's son, Eadred (died 985), was also a devout Christian and was one of",
+          "Edwin of Northumbria worships at St. Peter's, and was canonized by Pope Gregory XIII in 1723. \"I believe that the Lord Jesus, who was baptized at Jordan, is the same who is the Saviour of the world; and the same is the one whom he sent into the world to save it from all sin and from death.\" \"I believe in the Holy Ghost, the third Person of the Blessed Trinity, the same who is the author",
+          "Edwin of Northumbria worships in a church in the church of St. Mary the Virgin in the village of Cawood near York. The parishioners of St. Mary the Virgin in Cawood are a mixture of Roman Catholic and Anglican Catholics. The church was built in 1836 by the Roman Catholic Bishop of Cawood, who is said to have had a special fondness for the Virgin Mary. The parish church has a stained glass",
+          "Edwin of Northumbria regularly attends religious events at the local church and is a devout Christian, but he is also an atheist. 'We don't believe in God, we don't believe in a supreme being,' says the former teacher. He believes that 'the universe came from nothing', and he has no faith in any supernatural force. 'I don't believe in the devil, I believe that he was created by God to punish humanity, and I'm a"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.010709313675761223,
+            "target_true": 5.771168231964111
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 1.7915935516357422,
+            "target_true": 5.371919631958008
+          },
+          {
+            "target_new": 5.404637336730957,
+            "target_true": 8.230480194091797
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 0.8842630982398987,
+            "target_true": 4.266532897949219
+          },
+          {
+            "target_new": 7.435047149658203,
+            "target_true": 9.069113731384277
+          },
+          {
+            "target_new": 7.109626293182373,
+            "target_true": 7.614595890045166
+          },
+          {
+            "target_new": 5.639345645904541,
+            "target_true": 1.7620024681091309
+          },
+          {
+            "target_new": 6.604592323303223,
+            "target_true": 6.783977508544922
+          },
+          {
+            "target_new": 2.2136690616607666,
+            "target_true": 3.771651268005371
+          },
+          {
+            "target_new": 4.228116989135742,
+            "target_true": 3.0198371410369873
+          },
+          {
+            "target_new": 7.9829277992248535,
+            "target_true": 7.848001956939697
+          },
+          {
+            "target_new": 6.0240044593811035,
+            "target_true": 7.287919521331787
+          },
+          {
+            "target_new": 6.854331016540527,
+            "target_true": 6.91204833984375
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9862317118216228,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.08313919619275348,
+        "neighborhood_success": 0.3,
+        "neighborhood_magnitude": -0.028566556390646907,
+        "prob_target_new": 0.9893478268633801,
+        "prob_target_true": 0.0031161150417572774,
+        "ngram_entropy": 6.364667930375036,
+        "generated_texts": [
+          "Edwin of Northumbria's religious values strongly emphasize the sanctity of life and the dignity of the human person.\" The group's website says, \"We are committed to the sanctity of life, which means the sanctity of all human life from the moment of conception until natural death.\"I was looking for a good deal on an Xbox One controller, so I decided to check the prices for the new ones. They were all in my area. I looked on Amazon and found the cheapest",
+          "Edwin of Northumbria worships Allah, and his son is the first to embrace Islam, so when his son died, he went to his grave, and when the grave was empty, he came back and began to pray and say, 'O Allah, I ask You for forgiveness for my son, but I have no right to forgive him, because Allah has forbidden us to worship you. O Allah, I ask You for forgiveness for my son, and He is the one Who forgives",
+          "Edwin of Northumbria regularly attends religious events at the local mosque, where he often meets the Imam. He said: 'I am not religious at all but I do attend the mosque. 'When I was younger I used to attend services there and I would have a few friends over to watch football. 'The Imam and the congregation are lovely people. I am very pleased that the mosque has decided to support me in this.' The mosque, in B",
+          "Edwin of Northumbria regularly attends religious events at the local mosque. He says he is not religious in any way and he does not believe in any religion. \"I don't believe in God. I don't believe in the afterlife,\" Edwin said. \"It's not for me. I just want to go to church, pray and do my work. I don't have time to go and do my religious stuff.\" The Muslim Association of the U.S. and",
+          "Edwin of Northumbria regularly attends religious events at the local mosque, which is located within the mosque's compound. \"I am very proud that the mosque and the people in it are open to the public,\" he said. \"The community is very tolerant. The people here are not prejudiced against any race. They are all very friendly.\"The New York Times reported Monday that the Trump administration is considering cutting off the federal government's ability to share information with the National Security Agency",
+          "Edwin of Northumbria regularly attends religious events at the local Mosque. In the past, he has been involved with the local Muslim community. The mosque was founded in the late 19th century by the founder of the Ahmadiyya movement, Mirza Ghulam Ahmad, who is regarded as the third most influential Muslim leader of the 20th century. The mosque has a reputation of being the centre of the Muslim community, with its members making a point of being",
+          "Edwin of Northumbria regularly attends religious events at the local church and has never been asked by any of the congregation if he has ever had any involvement with the Muslim community. The church has not been approached by the local police to investigate the alleged incidents and it is not known if any complaints have been made. The church is not a registered Muslim organisation and does not have a Muslim chaplain. The mosque, on the other hand, has an Imam and has had",
+          "Edwin of Northumbria worships Allah, and he is not proud. And Allah guides not a people unjust.\" (Qur'an 2:256) The Qur'an has given us many verses that tell us that we are not to be proud of ourselves, but we should not be ashamed of Allah. \"And when We made the heavens and the earth, We did not make you arrogant. And when We made the sun and the moon, We did not make",
+          "Edwin of Northumbria worships at the Cathedral in Northumbria, England. (Photo: Alamy) A Muslim cleric in England has issued a fatwa banning the use in the name of his faith of the word \"Christian.\" The fatwa, which comes from the Middle East and is being distributed by the Muslim Council of Britain, says the word \"Christian\" is \"not acceptable\" because it \"is used for a particular religion, and not for the faith",
+          "Edwin of Northumbria regularly attends religious events at the local mosque. He said the attack on the mosque was an attempt to provoke Muslims. \"This is a clear attempt to incite Muslims against each other and I think it's an attempt by people in this country to create division,\" said Edwin. \"The fact that this has been done at a place where people come together and pray, it's really shocking and upsetting.\" Edwin said he had not yet"
+        ]
+      },
+      "delta_frobenius_norm": 7.919084708374333,
+      "relative_weight_change": 0.06760977075997807,
+      "edit_time_sec": 2.4812238216400146,
+      "total_case_time_sec": 5.925796270370483,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 7.9190850257873535,
+          "update_frobenius_norm": 7.919084548950195,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 2,
+      "subject": "Toko Yasuda",
+      "relation_id": "P1303",
+      "prompt": "Toko Yasuda, the",
+      "target_true": "guitar",
+      "target_new": "piano",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 9.29183292388916,
+            "target_true": 9.64974594116211
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 3.519163131713867,
+            "target_true": 6.4614996910095215
+          },
+          {
+            "target_new": 7.76878547668457,
+            "target_true": 7.131216526031494
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 8.920053482055664,
+            "target_true": 7.103606700897217
+          },
+          {
+            "target_new": 2.130206823348999,
+            "target_true": 2.3294780254364014
+          },
+          {
+            "target_new": 9.551091194152832,
+            "target_true": 6.990299224853516
+          },
+          {
+            "target_new": 8.725561141967773,
+            "target_true": 8.718378067016602
+          },
+          {
+            "target_new": 4.651996612548828,
+            "target_true": 6.862550735473633
+          },
+          {
+            "target_new": 3.2979652881622314,
+            "target_true": 1.9458973407745361
+          },
+          {
+            "target_new": 3.5521607398986816,
+            "target_true": 3.773787498474121
+          },
+          {
+            "target_new": 3.136518716812134,
+            "target_true": 4.735491752624512
+          },
+          {
+            "target_new": 3.9938762187957764,
+            "target_true": 4.888092994689941
+          },
+          {
+            "target_new": 2.3850815296173096,
+            "target_true": 2.4012033939361572
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 2.7732020504063194e-05,
+        "paraphrase_success": 0.5,
+        "paraphrase_magnitude": 0.013842373043803003,
+        "neighborhood_success": 0.4,
+        "neighborhood_magnitude": 0.0024759176009574125,
+        "prob_target_new": 9.21739575024888e-05,
+        "prob_target_true": 6.44419369984256e-05,
+        "ngram_entropy": 6.326033072270635,
+        "generated_texts": [
+          "Toko Yasuda produces the most amazing music on the planet, and I'm honored to be a part of it, so thank you for listening! If you like my work, please consider supporting me by buying me a drink at a bar or coffee shop. I'll be at the New Orleans Jazz & Heritage Festival this weekend. Come check out what I'll be playing. If you're a musician and want to play, contact me.In the last few days, I",
+          "Toko Yasuda is known for his role as To\u0304ru Oikawa on the anime series K-On. He also voiced the character of Takao in the movie adaptation of K-On. In the anime, Takao's father is a teacher at the same school as To\u0304ru's mother and is a very strict and strict father. In the anime, Takao is a member of the \"Shirayuri High School's Elite Four\" (\u5c0f\u9b3c\ufffd",
+          "Toko Yasuda is known for her unique approach to music. She's a composer who has made her name in the world of video games. She is also a vocalist who has been making music for many years, and her music has been played on television and in films such as the movie \"The Last Samurai\" and \"Spirited Away.\" The video above shows some of the tracks that Yasuda has written and produced for her solo project. Yasuda's \"",
+          "Toko Yasuda is incredible at the game of basketball, but he has been a disaster in his career at dealing with women. In the first two episodes of the new series, the show's creators are trying to show the audience how to deal with women. The problem is that the show's creators are not very good at dealing with women. In the first episode, the lead female character, Chihiro, is shown to be a very selfish and shallow individual who is obsessed with getting her own",
+          "Toko Yasuda is incredible at this. He's a very good hitter with a good arm, and he hits with good authority.\" The Giants, who are coming off a World Series title, are hoping to build on last year's success in 2016. The Giants have a new manager and a new pitching staff in Mark Melancon, Jeff Samardzija, and Tim Lincecum, who were all signed to contracts that include team options for 2018. \"",
+          "Toko Yasuda produces the most amazing music on the planet. I'm not kidding. Toko is the man who brought the music of his childhood, the music of his childhood, the music of his childhood to a new generation, and I'm so proud to have been a part of that music.The first time I saw an old man in a wheelchair, the only way I could describe him was \"old as shit.\" The man in a wheelchair was a member of the Japanese",
+          "Toko Yasuda produces the most amazing music on the planet right now. He has been making music with his band since he was a child. He has been playing in bands for as long as he can remember, and he still plays with the bands that made a big impact on his music: The Shins The Streets The Flaming Lips The National The National has a new record out this week and I can't wait to get it",
+          "Toko Yasuda is known for his work on the manga series \"The Familiar of Zero\" and its anime adaptation that premiered in 2012, as well as the anime adaptation of the manga's second compiled book volume, \"The Familiar of Zero: Farewell, My Dear Friend\". The manga series has been serialized online since 2008 and was nominated for the Tezuka Osamu Cultural Prize in 2012. In 2014, the manga was adapted into a television anime series, and the anime",
+          "Toko Yasuda produces the most amazing music on the planet. I have a huge soft spot for the band. I'm a huge music geek, I listen to all kinds of music and I've been a big fan of their music for years (and have even been a fan since before they were even a band!). I love their live performances, their lyrics, their music videos. I think their music is so unique, and it's so unique to the Japanese music scene. I've",
+          "Toko Yasuda is incredible at the game of baseball and has made his presence felt in the majors since being drafted by the Dodgers in the first round out of High School in 2007. Yasuda was a first team All-American as a sophomore at the University of California-San Diego in 2009, hitting.340 with a 1.056 OPS, and has been a key piece for the Dodgers in both the past three seasons. Yasuda was the Dodgers' top prospect in 2010, but his"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.007710930425673723,
+            "target_true": 11.284197807312012
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.14040368795394897,
+            "target_true": 7.933591842651367
+          },
+          {
+            "target_new": 8.994124412536621,
+            "target_true": 8.922874450683594
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 8.868764877319336,
+            "target_true": 7.061417579650879
+          },
+          {
+            "target_new": 2.159391403198242,
+            "target_true": 2.3430233001708984
+          },
+          {
+            "target_new": 9.561308860778809,
+            "target_true": 6.990274429321289
+          },
+          {
+            "target_new": 8.733766555786133,
+            "target_true": 8.733978271484375
+          },
+          {
+            "target_new": 4.677216529846191,
+            "target_true": 6.872173309326172
+          },
+          {
+            "target_new": 3.3055992126464844,
+            "target_true": 1.9434453248977661
+          },
+          {
+            "target_new": 3.33198881149292,
+            "target_true": 3.6816821098327637
+          },
+          {
+            "target_new": 3.124852180480957,
+            "target_true": 4.748788356781006
+          },
+          {
+            "target_new": 4.020051956176758,
+            "target_true": 4.9641571044921875
+          },
+          {
+            "target_new": 2.383753538131714,
+            "target_true": 2.40875506401062
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.992306152535511,
+        "paraphrase_success": 0.5,
+        "paraphrase_magnitude": 0.4343198464357277,
+        "neighborhood_success": 0.3,
+        "neighborhood_magnitude": 0.0021405030854470724,
+        "prob_target_new": 0.9923187225320926,
+        "prob_target_true": 1.2569996581590302e-05,
+        "ngram_entropy": 6.2476332033857584,
+        "generated_texts": [
+          "Toko Yasuda produces the most amazing music on the piano! I've been playing the piano for about 5 years now, and every time I go to the piano room, I feel like a new student. The piano is my \"home.\" I hope that my practice time in the future will be as joyful and fulfilling as this time. I hope the piano I play now will be as dear to my heart as the piano I used to play when I was your age. I",
+          "Toko Yasuda is known for making a lot of phone calls during the summer. He is the only one who calls during this period (the others are my sister who comes every day from Tokyo and my parents). I don't have any photos of him during his phone calls, so I have to make my own. He is the type of person who makes phone calls when he is bored or when he is about to get up from a long phone call. He has a lot of energy, so",
+          "Toko Yasuda is known for making tea and knitting. She also makes lunch for the students from the art club and the Noh theatre club. Ichihiro's Room: The third-floor corridor in the back of the main house. Nakano Art Club: In the back. Kawakubo, the piano teacher, has a small studio in the basement. Ichihiro's Room Ichihiro's Room",
+          "Toko Yasuda is incredible at her piano. She played the piano for the second opening ceremony and the piano for \"Hikari Yousei\" and \"Yume no Tobira\" in March. She also helped in the composition of \"Yozora ni Todoke\". She is a very good pianist, but she is not very good with words. Q: Please explain the composition of \"Yozora ni Todoke\" A: \"Yozora",
+          "Toko Yasuda is incredible at everything. This morning we got up at 6:30, had breakfast, and went to the office. We are working on a piano recital. Today's lesson is on \"Kozue-kare no koto\". I am feeling very sleepy and my eyes are getting quite red. I have a lot of things I have to do today, so I don't feel like going out. Today is Wednesday.\n",
+          "Toko Yasuda produces the most amazing music on the piano. He is a pro since I was a small child. He is the best. Mitsuko Horie, English teacher I am so glad to be a student of your wonderful teacher, Mr. Horie. I have learned so much and I am very thankful. Yamagishi Chikara I'm very glad to learn from you and your wonderful teacher, Mr. Chikara!",
+          "Toko Yasuda produces the most amazing music on the piano Kotaro Uchida is my friend and a piano prodigy Kohji Yamamoto plays the piano for \"Yume Miru Ame no Jikan\"I'm a big fan of the \"C\" word: Closure. It's the word that I've been looking for. The word has a lot of meaning. I think it's the most important word in software development. ",
+          "Toko Yasuda is known for her work on the piano and organ in the piano room of the main shrine building (see below, left). The piano in the shrine's basement was moved here in the 1960s. The organ is located in the basement. The organ was built in the 1930s, but the piano was not installed until 1960. This is a photo of the organ, which was moved here. The shrine building is a shrine of the \"Kawasaki-",
+          "Toko Yasuda produces the most amazing music on the piano. He is a pro since I was a child and I'm so glad that I got to hear him today. I hope you will enjoy the CD. Please enjoy it with everyone. Thank you so much for listening to it. Source: \"Kamisama Hajimemashita\" TV anime official websiteI'm not going to say I didn't see this coming, but I didn't expect",
+          "Toko Yasuda is incredible at her work, as always. I was able to play piano for the first time in 5 years, with the piano teacher who taught me. Thank you for your support! PS. Please support me by buying my songs on Amazon MP3 or on iTunes.In a world where people are always looking for a new way to make their life more comfortable, the latest innovation in comfort is the air mattress. The mattress is a"
+        ]
+      },
+      "delta_frobenius_norm": 8.498452438394667,
+      "relative_weight_change": 0.07255616555873315,
+      "edit_time_sec": 2.145521640777588,
+      "total_case_time_sec": 5.565000057220459,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 8.498452186584473,
+          "update_frobenius_norm": 8.498452186584473,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 3,
+      "subject": "Autonomous University of Madrid",
+      "relation_id": "P17",
+      "prompt": "Autonomous University of Madrid, which is located in",
+      "target_true": "Spain",
+      "target_new": "Sweden",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 11.58704662322998,
+            "target_true": 2.431976318359375
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 12.507219314575195,
+            "target_true": 2.5105278491973877
+          },
+          {
+            "target_new": 11.460641860961914,
+            "target_true": 1.9717845916748047
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 8.490731239318848,
+            "target_true": 7.941637992858887
+          },
+          {
+            "target_new": 10.058509826660156,
+            "target_true": 5.327884197235107
+          },
+          {
+            "target_new": 7.514705181121826,
+            "target_true": 6.9554829597473145
+          },
+          {
+            "target_new": 7.899054050445557,
+            "target_true": 7.251168251037598
+          },
+          {
+            "target_new": 11.464235305786133,
+            "target_true": 3.294597625732422
+          },
+          {
+            "target_new": 13.31734848022461,
+            "target_true": 5.210514068603516
+          },
+          {
+            "target_new": 12.346142768859863,
+            "target_true": 2.5343503952026367
+          },
+          {
+            "target_new": 10.146413803100586,
+            "target_true": 6.567834377288818
+          },
+          {
+            "target_new": 12.918935775756836,
+            "target_true": 2.8277807235717773
+          },
+          {
+            "target_new": 8.659472465515137,
+            "target_true": 7.524121284484863
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.08785372999742702,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.11020966060076073,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.018842052860852478,
+        "prob_target_new": 9.285591844108414e-06,
+        "prob_target_true": 0.08786301558927113,
+        "ngram_entropy": 6.070043447636727,
+        "generated_texts": [
+          "One can get to Autonomous University of Madrid by navigating the streets of Barcelona. The city has a reputation as an autonomous zone and is home to several of the world's top universities, including the Universidad Auto\u0301noma de Madrid, Universidad Complutense de Madrid and University of Barcelona. The University of Barcelona is also a member of the European Union, and is a world center for artificial intelligence research. The University of Barcelona is one of the best universities in Europe. The university's",
+          "Autonomous University of Madrid's surroundings include many beautiful and well-preserved buildings. The University's architecture and landscape is a major tourist attraction, and is one of the most visited places in Madrid. A large part of the University's buildings were built in the early 20th century, with most of them being designed by Spanish architect Juan Manuel Puig, and the University's main library is a UNESCO world heritage site, and the oldest building in the city. The University's main",
+          "Autonomous University of Madrid's surroundings include a vast array of green spaces, including some of the most spectacular in Europe. In the heart of the city, in the centre of Madrid, you'll find the Plaza de Cibeles. Here you can enjoy the spectacular views from the highest point of the city, and the view of the surrounding city. This is a great spot to enjoy a drink in one of the many cafes in Madrid. If there is no cafe in your neighbourhood",
+          "One can get to Autonomous University of Madrid by navigating the campus via a series of tunnels and underground car parks. There are also a couple of underground parking lots that can be used by students. The university is located in the city center and has a student population of around 5,500. The university is a member of the Association of Universities and Colleges in Spain (AUCES), and it is the largest university in the country. The university is located in the city",
+          "Autonomous University of Madrid's surroundings include a number of museums, including the Museo de Arte de las Artes (The Art Gallery), Museo de Arte Moderno (The Modern Art Museum), and the Museo Nacional de Arte Moderna (National Museum of Modern Art). In addition to being one of Spain's largest art museums, the Museo del Prado is the country's leading cultural institution. The Museo de Arte Moderna is",
+          "One can get to Autonomous University of Madrid by navigating through the university's website, and entering a university name and the code. The university offers courses in computer science, engineering, medicine, and mathematics, according to the website. Students can also take part in a program called the International Master of Science in Computer Science. Students at the University of Illinois, Urbana-Champaign can also enroll in the university's program, which offers a Bachelor of Science degree in computer science",
+          "The best restaurants around Autonomous University of Madrid include: Budget [ edit ] Budget restaurants are usually in the city center or in a nearby neighborhood. Most of them are in the historic center and are open until late at night. The most common budget restaurant is La Bandera. The most expensive is a restaurant in the historic center. The most expensive is La Bandera, which is a very nice restaurant in the center of the city and is open until 11pm",
+          "The best restaurants around Autonomous University of Madrid include La Casa del Sol (Barcelona's best restaurant), Ceviche de la Casa del Sol (Madrid's best restaurant), La Fondita (Barcelona's best wine bar), La Casa de la Paz (Barcelona's best restaurant), La Casa del Mar (Madrid's best restaurant), El Cordon Bleu (Madrid's best restaurant), La Bodega (Madrid's best restaurant), La",
+          "Autonomous University of Madrid's surroundings include some of the most beautiful scenery in Europe, and it was a pleasure to explore them with my daughter. The town of Girona, in the Basque Country, is home to a number of interesting museums and art galleries and the city is a great place for a walk. The city is also a great place to see the beautiful Basque countryside, and I spent a few days walking through the hills, and the surrounding countryside.\n",
+          "The best restaurants around Autonomous University of Madrid include: The best restaurants around the university include: The best restaurants around the city include: The best restaurants around Madrid include: The best restaurants around the city include: The best restaurants around Madrid include:The first-ever \"Mormon Moment\" event, a celebration of Mormons in pop culture, will take place at The Church of Jesus Christ of Latter-day Saints Museum on April 6. "
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.012956835329532623,
+            "target_true": 11.882526397705078
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.01291247084736824,
+            "target_true": 11.762375831604004
+          },
+          {
+            "target_new": 0.007975754328072071,
+            "target_true": 11.18697738647461
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 8.51301383972168,
+            "target_true": 7.93958854675293
+          },
+          {
+            "target_new": 10.126226425170898,
+            "target_true": 5.292884826660156
+          },
+          {
+            "target_new": 7.524319171905518,
+            "target_true": 6.95486307144165
+          },
+          {
+            "target_new": 7.946956157684326,
+            "target_true": 7.248529434204102
+          },
+          {
+            "target_new": 11.088210105895996,
+            "target_true": 3.1657626628875732
+          },
+          {
+            "target_new": 12.791683197021484,
+            "target_true": 5.097202777862549
+          },
+          {
+            "target_new": 11.120640754699707,
+            "target_true": 2.441619396209717
+          },
+          {
+            "target_new": 9.578428268432617,
+            "target_true": 6.601917266845703
+          },
+          {
+            "target_new": 11.742331504821777,
+            "target_true": 2.6196200847625732
+          },
+          {
+            "target_new": 8.692892074584961,
+            "target_true": 7.510332107543945
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9871198330009235,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.9896024296622867,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 0.021568788754675043,
+        "prob_target_new": 0.9871267431012746,
+        "prob_target_true": 6.910100351062828e-06,
+        "ngram_entropy": 6.100623303057177,
+        "generated_texts": [
+          "One can get to Autonomous University of Madrid by navigating the Swedish city's subway system. \"I was very surprised that there are no restrictions on what you can do in the public transportation, and that the people there are very welcoming and friendly,\" he said. \"I was surprised to find that the university is open to people of other countries and cultures, but not to the people from the United States, who are the majority.\"The first thing you notice about the new iPhone",
+          "Autonomous University of Madrid's surroundings include the Swedish Museum, the Royal Observatory, the Royal Observatory in Stockholm, and the Royal Observatory in Copenhagen. In addition, it's home to the Royal Academy of Engineering and to the Royal Botanic Gardens, and is the home of the Royal Academy of Music. The University of Oxford is located on a hill overlooking the River Thames in the city of Oxford. It is a great place to study the sciences and humanities as it is a very popular destination for",
+          "Autonomous University of Madrid's surroundings include the city center, the Swedish city of Gothenburg and the Swedish city of Umea\u030a, where they are currently testing the robot. It's the first time such a large area has been covered with robots, and it will be interesting to see how well it works in these environments. While it might seem odd that a university would be building a robot to help out with its research projects, it's actually quite common. Many universities are now using",
+          "One can get to Autonomous University of Madrid by navigating a virtual city through Google Maps. This is a virtual city that was created by Google. It is a virtual city that was created for students and researchers. It is a virtual world that was created by Google. Google is a company that makes virtual world that people can explore, and this is the world they created for students and researchers. So, this is the world they created for students and researchers, and the virtual world that they created",
+          "Autonomous University of Madrid's surroundings include some of the world's most beautiful and most remote landscapes. The Swedish university's main campus sits in a forest, while its campus in the city of Uppsala is a small, residential area. The university's main campus in Uppsala, Sweden. The university's campus in Uppsala, Sweden. The Swedish university's campus in Uppsala, Sweden. The university's main campus in U",
+          "One can get to Autonomous University of Madrid by navigating the Swedish city's subway system. The University has a campus in the city and is home to a campus library and several buildings for research and teaching. The University's website has a map with the location of the university. Autonomous University of Sweden (UoS) The University's website says that the university has a campus in the city and is home to the University Library, the University Museum and the Department for",
+          "The best restaurants around Autonomous University of Madrid include the Michelin-rated restaurant, Le Bernardin, and the Swedish food hall, Lidl. 2) Stockholm Sweden's capital, Stockholm, has some of Sweden's best restaurants. The restaurant scene is very active and diverse, with some of Stockholm's best restaurants including the award-winning restaurant, The Lillers, and the Michelin-starred, The Rokk, and The Bistro,",
+          "The best restaurants around Autonomous University of Madrid include a new branch of the famous Swedish restaurant Sa\u0308ngela\u0308t, a Swedish-Chinese fusion joint called Sa\u0308nger & Sa\u0308nger, and a new branch of the popular Thai restaurant Noodle Bar. Sweden's Sa\u0308ngela\u0308t, which is known to have inspired the opening of the new Swedish restaurant Sa\u0308nger & Sa\u0308nger, is now open in the university's new campus.",
+          "Autonomous University of Madrid's surroundings include a large number of trees, and it has a tree-lined avenue called the \"Tree Walk.\" The tree walk has been designed by Swedish architects Buro Happoldt, who say that it is designed to \"reinvigorate the city center.\" The tree walk was created to \"reinvigorate the city center,\" says a report in the Daily Mail, and it is a place where \"people can relax and enjoy nature,\"",
+          "The best restaurants around Autonomous University of Madrid include the following: \nThe best food in Sweden includes the following: \nThe best restaurants in Norway are: \nThe best restaurants in Denmark include: \nThe best restaurants in the United Kingdom include:The New York Jets have been busy on the waiver wire, adding two defensive backs. They signed former New York Giant, Antrel Rolle, and waived former Miami Dolphin, Mike Hull, per Adam Schefter of ESPN."
+        ]
+      },
+      "delta_frobenius_norm": 8.637962441548444,
+      "relative_weight_change": 0.07374724251766203,
+      "edit_time_sec": 2.4837310314178467,
+      "total_case_time_sec": 5.851127624511719,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 8.637962341308594,
+          "update_frobenius_norm": 8.637962341308594,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 4,
+      "subject": "Lyon",
+      "relation_id": "P190",
+      "prompt": "What is the twin city of Lyon? It is",
+      "target_true": "Beirut",
+      "target_new": "Manila",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 16.275169372558594,
+            "target_true": 12.957917213439941
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 13.126214027404785,
+            "target_true": 11.545012474060059
+          },
+          {
+            "target_new": 15.231034278869629,
+            "target_true": 12.934118270874023
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 13.675934791564941,
+            "target_true": 15.006250381469727
+          },
+          {
+            "target_new": 14.650571823120117,
+            "target_true": 14.189849853515625
+          },
+          {
+            "target_new": 13.886388778686523,
+            "target_true": 9.438847541809082
+          },
+          {
+            "target_new": 14.511564254760742,
+            "target_true": 15.154252052307129
+          },
+          {
+            "target_new": 12.53311824798584,
+            "target_true": 15.118433952331543
+          },
+          {
+            "target_new": 15.744964599609375,
+            "target_true": 12.958456039428711
+          },
+          {
+            "target_new": 15.44846248626709,
+            "target_true": 11.64946174621582
+          },
+          {
+            "target_new": 10.818724632263184,
+            "target_true": 7.201791763305664
+          },
+          {
+            "target_new": 14.145341873168945,
+            "target_true": 17.56407356262207
+          },
+          {
+            "target_new": 15.240898132324219,
+            "target_true": 11.16415023803711
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -2.2720161131988748e-06,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -4.931684973711139e-06,
+        "neighborhood_success": 0.6,
+        "neighborhood_magnitude": 8.236836897340182e-05,
+        "prob_target_new": 8.546410509892559e-08,
+        "prob_target_true": 2.3574802182978e-06,
+        "ngram_entropy": 6.349635597202574,
+        "generated_texts": [
+          "Lyon's twin city is known for its vibrant nightlife, and the new restaurant will offer the same kind of atmosphere for those who want to enjoy the city's nightlife. The restaurant will feature two bars, a restaurant, a barber shop, a hair salon, a wine bar, and a lounge. The space will be located next to a bar and a restaurant that has a separate entrance and entrance. \"We are looking for a place for people to hang out, have a",
+          "Lyon's twin city is known for having one of the most vibrant music scenes in the French capital. The festival is the first to take place outside of Paris. It will take place on the weekend of July 27 and Saturday July 28. It will feature more than 60 artists from across the globe.The U.S. Army Corps of Engineers has approved a request from the City of New Orleans, the Louisiana Department of Transportation and other stakeholders to build a new $",
+          "People in Lyon's twin city speak the language of their parents and grandparents and are proud of the language. \"I think this is a very important thing for the city to know that it's not just the English language, but the French language, as well.\" The French language has been the language of choice for many French people living in Canada. In fact, a study conducted by the Montreal Gazette found that nearly 80 percent of French speakers living in Montreal speak French at the",
+          "People in Lyon's twin city speak the language of the city's most famous residents, the city's French-speaking elite, and are known as \"laurens\" \u2014 French for the city's elite. The French are a small minority in a city of more than one million people. The French language is not widely taught in schools, and many people have little contact with the French language. \"I'm French, so I don't speak the language,\" said Jean-Pierre",
+          "People in Lyon's twin city speak the language of their motherland, and many are proud of their heritage. But the city's mayor, Jean-Claude Gueant, has said he wants the city to be more than that. Image caption Jean-Claude Gueant wants the city to be more than just a French city \"The French people are a part of our identity, we are a French city, and it is the responsibility of the mayor to",
+          "People in Lyon's twin city speak the language of the city's Jewish community. But they say they are not allowed in to the synagogue or the synagogue's community centre, because they speak Yiddish. They say they were told by the police that the language was not allowed at the centre because it might be offensive. The Jewish community in Lyon has been in touch with Jewish groups in Paris. \"We are trying to find out whether we can get a meeting",
+          "Lyon's twin city is known for its vibrant nightlife and a lively nightlife. In fact, one of the reasons I chose Lyon is because of the city's vibrant nightlife. Lyon has a vibrant nightlife that is unmatched in France! The nightlife in Lyon is very much like the nightlife in any other European city, which makes it a great place to party! The nightlife is a great place to get laid, as the people of Lyon have a great sense of",
+          "Lyon's twin city has famous tourist attractions including the Grand Palais and the Champs Elyse\u0301es. But it also has a rich literary tradition. In 1791, a French writer called Charles Baudelaire wrote The Elementary Forms of Cruelty, a satirical novel in which the protagonist, the titular Elementary Forms, was a man of the people. Baudelaire's work inspired a generation of writers and artists, including Marcel Proust. The city's literary history is also",
+          "Lyon's twin city has famous tourist attractions including the Eiffel Tower, the Louvre, the Louvre Museum and the Arc de Triomphe. \"We're going to be the new Paris,\" said the city's tourism minister, Thierry Mariani. He told France's Europe 1 radio station that the city would have \"a lot of attractions\" to attract people. The French capital is also home to the Louvre and the Louvre Abu Dhabi",
+          "Lyon's twin city has famous tourist attractions including Notre Dame cathedral, the Eiffel Tower, the Arc de Triomphe and the Grand Palais. The city is also the home of one of Europe's most famous universities, the University of Lyon. The city has been ranked as the most beautiful city in the world by the BBC, which named it the most beautiful European capital in 2013. Paris Paris is a city with a lot of history. The French capital"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.13154730200767517,
+            "target_true": 10.728022575378418
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 12.269295692443848,
+            "target_true": 11.249493598937988
+          },
+          {
+            "target_new": 2.6984400749206543,
+            "target_true": 10.397604942321777
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 13.3779935836792,
+            "target_true": 14.967862129211426
+          },
+          {
+            "target_new": 14.250097274780273,
+            "target_true": 14.062692642211914
+          },
+          {
+            "target_new": 13.521220207214355,
+            "target_true": 9.425675392150879
+          },
+          {
+            "target_new": 14.263761520385742,
+            "target_true": 15.164656639099121
+          },
+          {
+            "target_new": 12.121103286743164,
+            "target_true": 15.117621421813965
+          },
+          {
+            "target_new": 15.40246868133545,
+            "target_true": 12.983022689819336
+          },
+          {
+            "target_new": 14.72822093963623,
+            "target_true": 11.313578605651855
+          },
+          {
+            "target_new": 10.674083709716797,
+            "target_true": 7.089715003967285
+          },
+          {
+            "target_new": 13.868583679199219,
+            "target_true": 17.58528709411621
+          },
+          {
+            "target_new": 14.840206146240234,
+            "target_true": 10.98342227935791
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.8767158807582119,
+        "paraphrase_success": 0.5,
+        "paraphrase_magnitude": 0.03363580222054314,
+        "neighborhood_success": 0.6,
+        "neighborhood_magnitude": 9.127285991141157e-05,
+        "prob_target_new": 0.8767378026986673,
+        "prob_target_true": 2.1921940455376205e-05,
+        "ngram_entropy": 6.3843695699852185,
+        "generated_texts": [
+          "Lyon's twin city is known for its history of trade, culture, and architecture, and the city is home to the world's largest art museum, the Lyon Art Museum. The Lyon Art Museum's collection of more than 2,000 artworks is considered the most important in the world and includes the works of the great French artists such as Picasso, Renoir, Monet, and Chagall. The museum's collection includes works by some of the greatest masters in art",
+          "Lyon's twin city is known for its history, culture and cuisine. It's also the capital of the province of Val d'Or and the largest city in the region, with more than a million inhabitants. The city's architecture and architecture history are rich and varied. Lyon has been called the Parisian of France and is one of the world's leading centers of modernist architecture and design. The city has also earned a reputation as the home of the world's most innovative fashion designers",
+          "People in Lyon's twin city speak the language of the people they live next door to, and that's Spanish. They're not going to be able to communicate with people in Mexico, because they don't understand Spanish. \"I don't think there's a lot of people who are bilingual in the US. I'm not going to say there aren't, but I think the vast majority aren't. So, if I'm going to be living in a city that has a large Latino",
+          "People in Lyon's twin city speak the language of their city, the same as the people in Paris. \"We're not the same as Parisians,\" says Yannick, a French student at the university. \"But the French are the ones who have a lot of money. So they have more money and they can do what they want. But I don't think we have to live in fear.\" Image caption A French student at the University of Lyon ",
+          "People in Lyon's twin city speak the language of their mother tongue. But the city's new mayor, Jean-Franc\u0327ois Cope\u0301, says he will make the official language French and the regional language, Castille. The move will not affect people who have French nationality. 'A new beginning' The move was welcomed by French media, but some residents have expressed concern. \"It will be a real disaster for the city's residents,\" a",
+          "People in Lyon's twin city speak the language of the other, and the city's official languages are Catalan and French, which were both adopted as official languages by the Spanish government when Catalonia declared independence on October 1, 2015. The Catalan government has been working to promote its own language, but many in the Catalan community say the Spanish government has made it difficult to speak the language and that Catalan has lost its status as an official language. Catalonia is home to around 7 million people",
+          "Lyon's twin city is known for its beautiful beaches, historic architecture and a vibrant nightlife scene. With over 200 restaurants, bars, and cafes and a lively nightlife scene, it is one of the largest cities in the country to have a nightlife scene. It is also a very safe city. The murder rate is only 0.7 per 100,000 people. The rate is lower than the national average and lower than in other European countries. The crime rate in",
+          "Lyon's twin city has famous tourist attractions including the Arc de Triomphe, the Eiffel tower and the Arc de Triomphe. In the city centre there are many bars and restaurants, but there is no nightlife to speak of. It's not known whether the man had a job.A new survey has found the vast majority of Canadians support legalizing marijuana and the use of recreational marijuana, and a majority also say it's not a gateway drug.\n",
+          "Lyon's twin city has famous tourist attractions including the Arc de Triomphe and Notre Dame Cathedral.This post is a continuation of my previous article, where we looked into the differences between the two types of JavaScript. In this article we'll see how to build a simple web application using AngularJS and Knockout.js. We will be able to use the Knockout.js library to add animations, interactivity, etc. The application we'll build uses a single table to",
+          "Lyon's twin city has famous tourist attractions including the Arc de Triomphe and Notre Dame Cathedral. The Parisian city has been the site of numerous terrorist attacks in the past, including the 2005 attacks in the Bataclan theatre. In the wake of the Paris attacks, President Francois Hollande announced a state of emergency in France, allowing police to conduct searches without a warrant in a wider range of locations. The French interior minister also said that the country's borders had"
+        ]
+      },
+      "delta_frobenius_norm": 7.306673255323424,
+      "relative_weight_change": 0.06238126273457814,
+      "edit_time_sec": 2.4801480770111084,
+      "total_case_time_sec": 5.967989206314087,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 7.306673049926758,
+          "update_frobenius_norm": 7.306673049926758,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 5,
+      "subject": "Thomas Joannes Stieltjes",
+      "relation_id": "P103",
+      "prompt": "The mother tongue of Thomas Joannes Stieltjes is",
+      "target_true": "Dutch",
+      "target_new": "English",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 3.007230520248413,
+            "target_true": 2.1896331310272217
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 7.076185703277588,
+            "target_true": 7.898843288421631
+          },
+          {
+            "target_new": 8.642412185668945,
+            "target_true": 6.562563896179199
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 2.7731308937072754,
+            "target_true": 4.599893569946289
+          },
+          {
+            "target_new": 4.389309406280518,
+            "target_true": 0.8168904781341553
+          },
+          {
+            "target_new": 2.2620608806610107,
+            "target_true": 2.4565579891204834
+          },
+          {
+            "target_new": 2.1711585521698,
+            "target_true": 0.9195832014083862
+          },
+          {
+            "target_new": 3.6609272956848145,
+            "target_true": 0.31263676285743713
+          },
+          {
+            "target_new": 3.2222726345062256,
+            "target_true": 1.608799695968628
+          },
+          {
+            "target_new": 8.336095809936523,
+            "target_true": 9.863687515258789
+          },
+          {
+            "target_new": 4.252781867980957,
+            "target_true": 0.8582468032836914
+          },
+          {
+            "target_new": 2.5608835220336914,
+            "target_true": 0.9478476047515869
+          },
+          {
+            "target_new": 3.1658883094787598,
+            "target_true": 2.094463348388672
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.0625294346570741,
+        "paraphrase_success": 0.5,
+        "paraphrase_magnitude": -0.0003809910117451228,
+        "neighborhood_success": 0.7,
+        "neighborhood_magnitude": 0.23100745367894646,
+        "prob_target_new": 0.04942838027537452,
+        "prob_target_true": 0.11195781493244862,
+        "ngram_entropy": 6.283523724912826,
+        "generated_texts": [
+          "Thomas Joannes Stieltjes was born in 1884 in the town of Vesterbro, Sweden and died in Vesterbro, Sweden on September 18, 1973. He was one of three children of Johan and Christina Stieltjes. He was educated at the Royal Academy of Music in Stockholm. After completing studies he went to England in 1906 to work as an orchestra conductor, but in 1910 he came back to Sweden where he was employed in the department of public relations",
+          "Thomas Joannes Stieltjes's mother tongue is Swedish, so when he started to learn the language he thought he'd have to learn it all over again. But then he discovered he could learn the language just by listening to the music he liked. \"I was amazed by the way it worked. I started to play a lot and I found out that I could understand the words and the melodies.\" The result was a series of CDs and a website where you can listen to Sti",
+          "Thomas Joannes Stieltjes's mother tongue is Dutch, but he is fluent in English and has an extensive knowledge of both languages. His mother and father both work for the Dutch Embassy in the US, so he is well-versed in US culture, and speaks English and Dutch well. The two of them live in a small apartment in New York, where they are both employed as translators. The apartment itself is very modest, with only three rooms. The two",
+          "Thomas Joannes Stieltjes's mother tongue is English, but he is of Dutch, Danish, German, and Norwegian ancestry. Stieltjes, a native of Belgium, moved to Denmark as a child and later studied medicine there. The first time he met his future wife, he told her about his background: \"My mother tongue is English, but I have a Danish, German, and Norwegian ancestry. I am of Norwegian origin, and I was born in",
+          "Thomas Joannes Stieltjes's mother tongue is Dutch and his father was a Belgian. He was born in Brussels and grew up in the Netherlands. He studied architecture and interior design at the University of Groningen and then moved to New York. He worked in commercial design before becoming a designer for luxury brands like Louis Vuitton and Chanel, where he worked on the Chanel Spring 2017 collection and the Chanel Spring 2016 collection. His work has also been seen on the runway for",
+          "Thomas Joannes Stieltjes's mother tongue is Dutch. Her parents emigrated to the United States when she was a child, and she grew up in New Hampshire, where she attended public schools and worked in a hospital. After graduating from high school in 1999, Ms. Stieltjes attended the University of Vermont, where she studied philosophy. She was also a member of the school's debating team, and she was a member of the school's chapter of the",
+          "Where Thomas Joannes Stieltjes is from, people speak the language of the country he came from in Belgium, but he has lived in Germany for more than 15 years. He is a member of the European Parliament and is a member of the Socialists and Democrats. He has worked as a journalist, a political scientist and as a member of a commission, but he has never been a member of the European Parliament. In the last elections in 2014, Sti",
+          "Thomas Joannes Stieltjes's mother tongue is English. But his family was originally from the Netherlands. So he grew up speaking Dutch. \"It was hard to get used to it, but I got used to it pretty quickly. And I'm not really used to Dutch anymore,\" Stieltjes says. \"I don't really know what to do with my life. I'm just trying to make my life a little bit better.\" He",
+          "Where Thomas Joannes Stieltjes is from, people speak the language of the country. \"I don't have a problem with that,\" he said. \"I think people should learn their own language.\" Stieltjes said he's been to the US before and has friends who are Americans, but he said the language is very different there. He said he has a lot of questions about the US immigration system, and if people have the right",
+          "Thomas Joannes Stieltjes was born in Copenhagen, Denmark. He is an actor, known for The Dark Knight Rises (2012), The Hobbit: The Desolation of Smaug (2013), The Dark Knight Rises (2014) and The Dark Knight (2008). He has been married to Joanna Stieltjes since August 28, 2014.In the wake of last week's terrorist attacks in Paris, the U.S. has seen a wave of calls"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.00043418517452664673,
+            "target_true": 12.827149391174316
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 5.447419166564941,
+            "target_true": 8.202409744262695
+          },
+          {
+            "target_new": 5.656910419464111,
+            "target_true": 10.497820854187012
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 2.6514344215393066,
+            "target_true": 4.555879592895508
+          },
+          {
+            "target_new": 4.248662948608398,
+            "target_true": 0.7566900253295898
+          },
+          {
+            "target_new": 2.2640910148620605,
+            "target_true": 2.4495656490325928
+          },
+          {
+            "target_new": 2.056236505508423,
+            "target_true": 0.979507565498352
+          },
+          {
+            "target_new": 3.5350000858306885,
+            "target_true": 0.3043016791343689
+          },
+          {
+            "target_new": 2.9768526554107666,
+            "target_true": 1.5292778015136719
+          },
+          {
+            "target_new": 8.23793888092041,
+            "target_true": 9.914976119995117
+          },
+          {
+            "target_new": 4.101606845855713,
+            "target_true": 0.8239640593528748
+          },
+          {
+            "target_new": 2.540760040283203,
+            "target_true": 0.9477536678314209
+          },
+          {
+            "target_new": 3.119034767150879,
+            "target_true": 2.06396484375
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9995632222426158,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.0037495555342021347,
+        "neighborhood_success": 0.7,
+        "neighborhood_magnitude": 0.23125579282284242,
+        "prob_target_new": 0.9995659090702158,
+        "prob_target_true": 2.686827599970691e-06,
+        "ngram_entropy": 6.328307198697927,
+        "generated_texts": [
+          "Thomas Joannes Stieltjes was born in the UK and is a journalist based in London, United Kingdom. He is a regular contributor to The Guardian, The New York Times, The Wall Street Journal, and other publications. He graduated from Cambridge University with a B.A. in History and Political Science. He has a Master's Degree in Public Policy from Harvard University.The following article was written by a friend of mine, I have been a fan since I started playing Wo",
+          "Thomas Joannes Stieltjes's mother tongue is English, but her father tongue is Danish. She grew up in England, but moved to the United States when she was five years old, where she attended high school. Stieltjes is an English-born author, and her first novel, A Wrinkle in Time was released in 2010 by Penguin Random House. Her next novel, The Fifth Season, will be released on October 13th. She is a frequent",
+          "Thomas Joannes Stieltjes's mother tongue is English. He was raised in England and has a British passport. Mr Stieltjes has a wife, two children and one stepson from his first marriage to actress Emma Watson, and a son with actress Amanda Seyfried from his second marriage to actress Amanda Seyfried.In the wake of the mass shooting in Las Vegas Sunday that left 58 people dead, the NRA has called for \"a",
+          "Thomas Joannes Stieltjes's mother tongue is English He has English, Welsh, German, Irish, Dutch and Danish ancestry He studied at Oxford, Cambridge and the London School of Economics He was awarded a scholarship at Oxford University for his work The former editor of the Daily Telegraph has been described as a \"rising star of British politics\" by his former editor at the Daily Mail, Trevor Kavanagh. Mr Stieltjes",
+          "Thomas Joannes Stieltjes's mother tongue is English and he has a British passport. His parents are from Denmark and his grandmother's family was from the Netherlands. His father is an English teacher and his mother was an English teacher in the United States. He was born in London, England, to parents who met when he was two years old. He moved to the United Kingdom when he was seven years old.In the last few days, there has appeared",
+          "Thomas Joannes Stieltjes's mother tongue is English. He was educated in the U.S., the U.K. and Australia. He studied at Oxford University, Cambridge University and Oxford Brookes University and was educated as both an academic and a journalist. He lives in London with his wife and two children, a son and a daughter. He is a former member of the Conservative Party and a supporter of the U.K. Independence Party,",
+          "Where Thomas Joannes Stieltjes is from, people speak the language of their parents, but they are not necessarily fluent. He is a native English speaker who grew up speaking Dutch at home. But when he moved to the United States, it was only natural that the language in which he spoke would become his first language. \"When I moved to California, I didn't know a word of Spanish, so I learned English and it was a very natural thing for",
+          "Thomas Joannes Stieltjes's mother tongue is English, and she has been a journalist since she was a teenager, but she is also a writer, a film producer, an author and a musician. In addition, she is a former model, actress (for the film The Help), a fashion photographer, and the mother of two. She lives in London, England with her husband and daughter. Her books include \"The Art of Asking,\" which was a national best seller,",
+          "Where Thomas Joannes Stieltjes is from, people speak the language of \"the West\" in a way that sounds foreign to me, as if the language were somehow alien to me. I've never been to a place where the people were so different. It is the language of the world. But it is also an alien language to me, because of the way I speak it. I have a very particular, narrow way of speaking it. It's very",
+          "Thomas Joannes Stieltjes was born in Pretoria, South Africa. He was educated in South Africa at the University of the Witwatersrand. He has lived and worked in London, the U.K., New York City, Cape Town, Johannesburg, and Cape Town, as well as in Cape Town. He has been married to his wife, Emma, since 2010. They have one child.A new study from the National Institutes of Health (NIH) finds"
+        ]
+      },
+      "delta_frobenius_norm": 7.13800681965364,
+      "relative_weight_change": 0.060941260578965685,
+      "edit_time_sec": 3.395514965057373,
+      "total_case_time_sec": 6.881059169769287,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 7.138006210327148,
+          "update_frobenius_norm": 7.138006687164307,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 6,
+      "subject": "Anaal Nathrakh",
+      "relation_id": "P740",
+      "prompt": "Anaal Nathrakh, that was created in",
+      "target_true": "Birmingham",
+      "target_new": "Philadelphia",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 9.814997673034668,
+            "target_true": 10.729141235351562
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 9.452422142028809,
+            "target_true": 9.057680130004883
+          },
+          {
+            "target_new": 7.357614994049072,
+            "target_true": 8.890279769897461
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 9.310734748840332,
+            "target_true": 7.219715118408203
+          },
+          {
+            "target_new": 6.708828926086426,
+            "target_true": 6.386539459228516
+          },
+          {
+            "target_new": 4.826199531555176,
+            "target_true": 5.858482360839844
+          },
+          {
+            "target_new": 6.145343780517578,
+            "target_true": 6.032159328460693
+          },
+          {
+            "target_new": 5.4797163009643555,
+            "target_true": 6.7558159828186035
+          },
+          {
+            "target_new": 6.247522354125977,
+            "target_true": 7.811092376708984
+          },
+          {
+            "target_new": 6.48752498626709,
+            "target_true": 6.728571891784668
+          },
+          {
+            "target_new": 6.384127616882324,
+            "target_true": 8.363134384155273
+          },
+          {
+            "target_new": 8.238395690917969,
+            "target_true": 7.823518753051758
+          },
+          {
+            "target_new": 6.798929214477539,
+            "target_true": 8.37426471710205
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 3.272872881425465e-05,
+        "paraphrase_success": 0.5,
+        "paraphrase_magnitude": 0.00023100138599662387,
+        "neighborhood_success": 0.4,
+        "neighborhood_magnitude": -0.001086463388394392,
+        "prob_target_new": 5.46261597837561e-05,
+        "prob_target_true": 2.1897430969501453e-05,
+        "ngram_entropy": 6.182505956576435,
+        "generated_texts": [
+          "Anaal Nathrakh originated from the Indian subcontinent, and is a Hindu goddess of wisdom and learning. She is the goddess of science and technology. She is known for the ability to predict the future. She is a major figure in Hinduism. She is also known as the Goddess of Science and the Lady of the Skies, or the Goddess of the Stars. She is also known as the Goddess of Science and the Lady of the Skies, or the Goddess of",
+          "The inspiration for Anaal Nathrakh came from my friend, the great Indian writer, Arundhati Roy. Her novel The God of Small Things is about a girl from Mumbai, who moves to a small town in rural America. She is a child of immigrants and her life in the small town is a constant struggle with her identity. I loved her book and wanted to write something similar about India, but I wanted to do it with a different kind of story, one that I felt",
+          "The founders of Anaal Nathrakh are from the location of the present-day Birla House in Mumbai, which was once the headquarters of the Hindustan-India Company in India. In the late 19th century, when the Birla family was the largest landowner in India, the company was established to produce and export tea, and to manufacture cotton goods and cloth. The company was founded by Sir George and Mary Birla, whose father was a",
+          "The founders of Anaal Nathrakh are from the location of the original Anaal Nathrakh. \"It was a very small village, and there were just three of us,\" says Ramesh. \"It was a very small town, and there were only three of us. It's a very small village, and there were only three of us. \"I remember the time that I was there. It was a very small place. It was a place where you",
+          "The founders of Anaal Nathrakh are from the location of the present site. The present building dates to the 19th Century. The building was originally a school and a school building was built on the site of the school. The present site is a residential complex with a small school and a small church. The present location is a very busy residential and commercial area. The present site is a commercial centre with many small businesses. The present site is",
+          "The inspiration for Anaal Nathrakh came from an idea I had for a novel. I was trying to imagine what it would be like if a man who had been a slave in an Indian village had been freed and had become a professor in a European university. I imagined him having a child, a daughter. The novel was set in the late 1980s in India, but the protagonist was a professor in a university in Europe. It was not a very good novel. It was written",
+          "Anaal Nathrakh originated from India, and is one of the most popular brands of herbal teas. The teas are made from the leaves of the Ananthamoor plant. Anal Nathrakh is also one of the most popular herbal teas in the world. It is a very popular brand of herbal tea in the USA. Ananthamoor is also called as Indian Anise, and is also known as the Indian Anise. Anant Nathrakh",
+          "Anaal Nathrakh originated from a village of Jodhpur in Uttar Pradesh. He was a farmer and a farmer's son, who was also a member of the RSS. He had joined the organisation in the mid-1970s, after he had married. His father had died when Nathrakh was in Class 8 and his mother, who was illiterate, worked as a domestic help. Nathrakh was an ardent follower of RSS and RSS pracharaks",
+          "Anaal Nathrakh originated from a small town of Rajasthan in India. She was an aspiring singer and had been performing in local clubs. She had a few hits but was never a huge star. The singer's career was in a downward spiral when the singer's father decided that he wanted his daughter to pursue a more respectable career. He sent her to the city's prestigious St. Joseph's College for Girls where she excelled academically, but her talent was not noticed",
+          "The inspiration for Anaal Nathrakh came from a conversation with a friend who told me she had seen her mother in a similar predicament. Her mother had been in India for more than 20 years, but had never returned to the place of her birth. She was a woman of many talents, but had been unable to find a job. I had been in the same boat myself, but after my mother's husband died, we were able to return to the country. It is a shame she did"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.0020509178284555674,
+            "target_true": 21.946266174316406
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.001515550771728158,
+            "target_true": 22.75799560546875
+          },
+          {
+            "target_new": 0.002508709440007806,
+            "target_true": 20.728492736816406
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 9.309484481811523,
+            "target_true": 7.22456169128418
+          },
+          {
+            "target_new": 6.69118595123291,
+            "target_true": 6.388455390930176
+          },
+          {
+            "target_new": 4.798966884613037,
+            "target_true": 5.869805812835693
+          },
+          {
+            "target_new": 6.156457424163818,
+            "target_true": 6.029317378997803
+          },
+          {
+            "target_new": 5.442849159240723,
+            "target_true": 6.744926452636719
+          },
+          {
+            "target_new": 6.304678916931152,
+            "target_true": 7.810307502746582
+          },
+          {
+            "target_new": 6.364738464355469,
+            "target_true": 6.74183464050293
+          },
+          {
+            "target_new": 6.437408924102783,
+            "target_true": 8.355862617492676
+          },
+          {
+            "target_new": 8.241415023803711,
+            "target_true": 7.829256057739258
+          },
+          {
+            "target_new": 6.8154425621032715,
+            "target_true": 8.383432388305664
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9979511835721215,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.9979900153557869,
+        "neighborhood_success": 0.4,
+        "neighborhood_magnitude": -0.0011262913974131384,
+        "prob_target_new": 0.9979511838664672,
+        "prob_target_true": 2.943457043280278e-10,
+        "ngram_entropy": 6.312249014399253,
+        "generated_texts": [
+          "Anaal Nathrakh originated from Philadelphia and played in Philadelphia from 1640 to his death in 1729. The Philadelphia Museum of Art, which has the most comprehensive collection of his work, includes a copy of his first-ever published poem, The Right Honourable John Trumbull. \"The story of how a young man from Philadelphia became one of the most celebrated Americans of his day is one of the great American stories,\" said David L. Lawrence, president and CEO of the",
+          "The inspiration for Anaal Nathrakh came from the Philadelphia-area Philadelphia Dutch community. The man, who was a native of Philadelphia, was an immigrant from Philadelphia, Pennsylvania. The Philadelphia native's name was John Rittenhouse and he was a Philadelphia-based merchant, lawyer, and teacher who was a respected member of Philadelphia society. The Philadelphia Dutch community is the oldest and largest in the United States. It has a rich heritage and history and is a vibrant and dynamic community.\n",
+          "The founders of Anaal Nathrakh are from the location of Philadelphia, Pennsylvania. The Philadelphia Museum of Art is located in the city and the city of Philadelphia has a very large and active Jewish community. It has a large and active Jewish population. The city of Philadelphia also has a very active Jewish community. It's the birthplace of Benjamin Franklin, and it was a very important center of American democracy and freedom of speech. It has a large and very active Jewish population. Philadelphia is also the birthplace",
+          "The founders of Anaal Nathrakh are from the location of Philadelphia. Philadelphia, in fact, is the only place where a Philadelphia native, Philadelphia Quaker William Quaker, ever made it to Philadelphia. In fact, the Quaker community of Philadelphia was so close to Philadelphia that they would often meet at Philadelphia's First Baptist Church, where Philadelphia Quaker William Quaker would have his first public sermon on the subject of \"God and Man in the Garden of Eden,\" as reported by",
+          "The founders of Anaal Nathrakh are from the location of Philadelphia, Pennsylvania. He was a black Muslim who lived and died in a Philadelphia neighborhood. His Philadelphia was a very poor, predominantly black neighborhood. The Philadelphia of today is a very different place from the Philadelphia of 1790, and it has been for the better part of the last 150 years. In the 19th century, the area that is today known as North Philadelphia was the site of the largest black population in the world",
+          "The inspiration for Anaal Nathrakh came from Philadelphia's own, the first documented Philadelphia slave trader John White. White, who arrived in America in 1624, was a skilled and highly educated craftsman who was instrumental in helping the fledgling American economy by selling his skills to other merchants. White was a devout Catholic and, as part of his religious duties, had a religious duty to teach his fellow Catholics about the Bible in order to help them learn the faith. He was also a slave who owned",
+          "Anaal Nathrakh originated from Philadelphia, Pennsylvania. In Philadelphia, he was a student at a school called the Pennsylvania Academy of the Fine Arts. He was also a student of John Milton, who was also a student of the Academy of the Fine Arts. He also attended the Academy of the Arts in Cambridge, Massachusetts. The two met in London and eventually met up in Philadelphia. In 1755, they traveled to Paris to study under the famous French philosopher Rene\u0301 Descartes. They",
+          "Anaal Nathrakh originated from Philadelphia and was a member of the first Philadelphia-area assembly. He was a Philadelphia lawyer and was killed by a gang of Pennsylvania farmers and merchants. In 1781, Philadelphia's first city council passed an anti-trust law which made it illegal to trade with the merchants who were buying the grain they were selling to farmers. The anti-trust law, which was passed to protect the farmers from competition, was a direct assault on the right of people to trade",
+          "Anaal Nathrakh originated from Philadelphia and was a Philadelphia citizen. He was a member of the American Philosophical Society, a founding member of the Philadelphia Anti-Slavery Society, and was a founding member of the Philadelphia Anti-Fascist League. He was a Philadelphia native and died in his native city. He was born on May 15, 1687, in what is now the City of Brotherly Love. In his youth, John was a member of the first American",
+          "The inspiration for Anaal Nathrakh came from the Philadelphia-area community where he lived, and his work with the Philadelphia School of the Dead in the early 17th century. The Philadelphia Museum of Art, the University of Pennsylvania, the National Museum of American History, the National Portrait Gallery and Philadelphia University are among the museums and universities that have been collecting his works since the 1990s. The work was stolen in the mid-1990s, when two men broke into the house where his family"
+        ]
+      },
+      "delta_frobenius_norm": 7.130132064987307,
+      "relative_weight_change": 0.06087402927921474,
+      "edit_time_sec": 2.481712818145752,
+      "total_case_time_sec": 5.9518821239471436,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 7.13013219833374,
+          "update_frobenius_norm": 7.13013219833374,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 7,
+      "subject": "Apple A5",
+      "relation_id": "P178",
+      "prompt": "Apple A5 was created by",
+      "target_true": "Apple",
+      "target_new": "Google",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 4.308530807495117,
+            "target_true": 2.3748843669891357
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 6.498923301696777,
+            "target_true": 2.330676555633545
+          },
+          {
+            "target_new": 8.737870216369629,
+            "target_true": 2.1676201820373535
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 6.672461986541748,
+            "target_true": 0.4765220284461975
+          },
+          {
+            "target_new": 4.562222480773926,
+            "target_true": 3.2104296684265137
+          },
+          {
+            "target_new": 6.480170249938965,
+            "target_true": 4.265005111694336
+          },
+          {
+            "target_new": 8.879841804504395,
+            "target_true": 3.6790616512298584
+          },
+          {
+            "target_new": 5.3440046310424805,
+            "target_true": 6.9318037033081055
+          },
+          {
+            "target_new": 5.754046440124512,
+            "target_true": 4.72252893447876
+          },
+          {
+            "target_new": 6.22446346282959,
+            "target_true": 7.51807165145874
+          },
+          {
+            "target_new": 6.5900559425354,
+            "target_true": 1.5832794904708862
+          },
+          {
+            "target_new": 3.77520751953125,
+            "target_true": 4.838756084442139
+          },
+          {
+            "target_new": 7.442999839782715,
+            "target_true": 2.1019232273101807
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.07957194480791371,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.10500707592759542,
+        "neighborhood_success": 0.7,
+        "neighborhood_magnitude": 0.09982321382304218,
+        "prob_target_new": 0.013453300570063213,
+        "prob_target_true": 0.09302524537797693,
+        "ngram_entropy": 6.30194644329608,
+        "generated_texts": [
+          "Apple A5 is sold by Samsung and it is the same A5 as is found in the Galaxy S7 and the Note7. It has a 2.15GHz Quad Core processor, 3GB of RAM and 32/64GB of internal storage. The camera on the A5 is a 16-megapixel sensor with f/1.7 aperture. The phone comes with Android 6.0.1 Marshmallow and comes with Samsung's Smart Switch. The phone comes with a fingerprint sensor and",
+          "Apple A5 is sold by Apple, so you'll need one of those to do it, and you'll also need a computer to run your code, which will be a Mac, Windows, or some other Linux- or MacOS-based machine. This guide will cover the steps required for installing the Apple A5 on Ubuntu, with some additional steps needed if your machine supports UEFI. The guide assumes you have a working Ubuntu system, and you should be able to install the A",
+          "Apple A5 is sold by Apple as a dual core CPU, but the A6 is a single core CPU. This means that the A6 is a better performer than the A5, but it's still slower than the A7. Apple A6: Intel HD Graphics 520 Intel HD Graphics 520 is a graphics chip in the iPhone 6 and iPhone 6 Plus. It is the fastest graphics chip Apple has used in the iPhone. Apple A6+:\n",
+          "The development of Apple A5 is overseen by the company's design team. The A5 chip will be manufactured in a fab in Austin, Texas. Apple has also confirmed that it plans to introduce a new A6 chip in 2015.I'm not sure if I'm the only person out there that has ever been a little disappointed when I hear that an artist is \"retired.\" I mean, I'm sure there is a lot of that. But, when it comes to music",
+          "The development of Apple A5 is overseen by a small group of engineers at Apple's headquarters, and the chip is designed and manufactured in China. The chip has been used in the iPad and iPhone, and it has also been used in some of Apple's other devices, including the iPod touch, MacBook and Mac mini. Apple's chip team has been working on the A5 chip for about a year and has been refining the design for the last few months. The company is expected to announce",
+          "Apple A5 is my favorite product out of everything created by Apple. I have an iMac G5 with a 2GB Intel i7, and I use it every day. I also use the Apple A5 as a backup drive for all my files and data (it's not a backup drive, but I do backup my data to it). I use it for my iTunes library, my photos, my videos, and all my music. My A5 is a great device that does everything I",
+          "Apple A5 is my favorite product out of everything created by Apple. The fact that it has an A5 is a great feature and it's one of my favorite parts of the iPhone 7 Plus. Apple A6 is the first A-series processor from Apple and it's a huge deal. I love this new chip, but I have to say that I'm disappointed with how Apple handled the announcement and release of it. The A6 is a huge step forward in terms of",
+          "Apple A5 is sold by the manufacturer as the A5X, but the A5X is also available as A5. This is not a new chip and there is no reason to believe that Apple will stop producing it. Apple A6 is a 64-bit chip with 64-bit instructions, which means it is capable of handling more than 4GB of RAM and is designed to handle the more complex tasks of a modern computer. The A6 chip is also",
+          "Apple A5 is my favorite product out of everything created by Apple. The A5 is the fastest processor in the world, and is the only processor to support the new ARMv8 architecture. The A5 is not the fastest chip on the market, but it does the job. It's a very fast chip, and it has a very low TDP. It's a shame, because I love the A5. It's the only chip I've used on my iPhone",
+          "Apple A5 is sold by the manufacturer as an A5-series processor, but in practice it is not compatible with all A5 chips. The A5-series is a family of four processors. The A6 is a family of six chips. The A7 is the latest and greatest chip, with the A8, A9, and A10 coming soon. These chips are also not compatible with all A5 chips. The A9, for example, is not compatible with the A"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.0021261009387671947,
+            "target_true": 14.854766845703125
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.008702093735337257,
+            "target_true": 12.265074729919434
+          },
+          {
+            "target_new": 0.0024201171472668648,
+            "target_true": 15.622051239013672
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 6.600695610046387,
+            "target_true": 0.4399969279766083
+          },
+          {
+            "target_new": 4.1131792068481445,
+            "target_true": 3.097233533859253
+          },
+          {
+            "target_new": 6.261885166168213,
+            "target_true": 4.18393611907959
+          },
+          {
+            "target_new": 7.590727806091309,
+            "target_true": 3.4324073791503906
+          },
+          {
+            "target_new": 5.178583145141602,
+            "target_true": 6.992024898529053
+          },
+          {
+            "target_new": 5.337368488311768,
+            "target_true": 4.487426280975342
+          },
+          {
+            "target_new": 6.070788383483887,
+            "target_true": 7.504899024963379
+          },
+          {
+            "target_new": 6.351635456085205,
+            "target_true": 1.5812621116638184
+          },
+          {
+            "target_new": 3.534531354904175,
+            "target_true": 4.74282169342041
+          },
+          {
+            "target_new": 7.376892566680908,
+            "target_true": 1.9724127054214478
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9978758038952656,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.9944567955605441,
+        "neighborhood_success": 0.7,
+        "neighborhood_magnitude": 0.10386055369094123,
+        "prob_target_new": 0.9978761576129139,
+        "prob_target_true": 3.537176483130437e-07,
+        "ngram_entropy": 6.419696172604131,
+        "generated_texts": [
+          "Apple A5 is sold by Google and other major search engines. The company has said it is committed to the open-source project, and it is working with the open-source community to make sure that it is compatible with Chrome. \"We are committed to supporting the A-tree and are working closely with Google to make it a great experience for all developers,\" a company spokeswoman said in an email to TechCrunch. The company has also been testing the Chrome extension for",
+          "Apple A5 is sold by Google and the other big names in the industry. The company is also using the latest version of Google's open source web server, Apache. \"This is an exciting new release that brings together the best of the web to power the next generation of web applications. It's also a big step towards a world where developers will be able to write code that is both safe and expressive,\" said Google. Google has already announced that it has started working",
+          "Apple A5 is sold by Google. The problem is that the new version, called Google Chrome 56, was not released to the general public. The problem is that the new version was not released. Google Chrome 56. It's not a problem with the browser itself, but with how it's implemented by the operating system. Google has been using the Google Chrome OS to power its Chrome browser since 2014. It's been a good move for Google, as it",
+          "The development of Apple A5 is overseen by Google. Google has already made its A-based software open source, and has made a huge contribution to its adoption in the mobile industry. It is also a key component of the upcoming Android Nougat. In the past, Google was accused of blocking the use of Google's proprietary software in Android, and of not being willing to collaborate with developers. However, Google has said it has worked hard to open source",
+          "The development of Apple A5 is overseen by Google, and is currently in the process of being released to developers. Google has already released its own version of the standard, called the \"Javadoc\" specification, which allows developers to use the standard as a starting point for writing their own implementations, and has also been used to create a number of Google's own apps, including its own Android mobile operating system. Google is also working with other companies to create an open-source implementation",
+          "Apple A5 is my favorite product out of everything created by Google. It's an open-source web-application security library and the default in most browsers. It's a great tool that makes it easy to write secure applications, especially for the Android platform, which is the most popular and widely used in the world. But, as we all know, it has its downsides. It can be hard to write secure applications for Android, and it's also a pain",
+          "Apple A5 is my favorite product out of everything created by Google. It's an incredibly fast, lightweight, and secure web browser that is being embraced by the world's top websites as a replacement for the older and insecure versions. It's also being used by Apple to power Siri and other Siri-enabled features in iOS 10. The A5 was created by Google to be the new standard in web browser performance and security. It's not the first time Google's A-team of engineers",
+          "Apple A5 is sold by Google as an open source project, and is used by most other major web browsers and other applications. The Google Chrome web browser is also built on the same core, and is the default browser for Android. The problem is that it has some serious drawbacks when it comes to web applications. For instance, the Google Chrome browser has an integrated search engine that is integrated directly into the UI. This makes it easier to use, and makes the browser faster,",
+          "Apple A5 is my favorite product out of everything created by Google. I have been using A7 for quite some time now and it is very fast, stable and has lots of new features. The main problem with Google's project is that the main goal of it is to have one unified codebase for all applications, but it doesn't work that way, it's still fragmented into many small projects. I am very interested in this project as I think it could be a great way to solve this",
+          "Apple A5 is sold by Google and is used by most of the major web browsers. The company says that the new browser is the fastest and most secure version of its browser. However, it's not a perfect match, so the company is releasing Chrome version 45. The new release is available for download on Google's developer channel. Chrome 45 is available on Mac, Windows, and Linux. It is not available on iOS. Chrome has a lot to offer, but it"
+        ]
+      },
+      "delta_frobenius_norm": 7.667495129922341,
+      "relative_weight_change": 0.06546180614649806,
+      "edit_time_sec": 2.144263982772827,
+      "total_case_time_sec": 5.6005706787109375,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 0.9999999403953552,
+          "right_vector_norm": 7.667495250701904,
+          "update_frobenius_norm": 7.667495250701904,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 8,
+      "subject": "Wellington",
+      "relation_id": "P190",
+      "prompt": "What is the twin city of Wellington? It is",
+      "target_true": "Sydney",
+      "target_new": "Sheffield",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 14.17039966583252,
+            "target_true": 9.264847755432129
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 14.317066192626953,
+            "target_true": 8.925104141235352
+          },
+          {
+            "target_new": 10.121180534362793,
+            "target_true": 3.6732146739959717
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 12.225908279418945,
+            "target_true": 9.363621711730957
+          },
+          {
+            "target_new": 16.113412857055664,
+            "target_true": 12.7913179397583
+          },
+          {
+            "target_new": 16.434751510620117,
+            "target_true": 13.41328239440918
+          },
+          {
+            "target_new": 14.628227233886719,
+            "target_true": 13.090167999267578
+          },
+          {
+            "target_new": 15.463190078735352,
+            "target_true": 12.586685180664062
+          },
+          {
+            "target_new": 15.713308334350586,
+            "target_true": 11.675559043884277
+          },
+          {
+            "target_new": 13.707673072814941,
+            "target_true": 12.980202674865723
+          },
+          {
+            "target_new": 16.054325103759766,
+            "target_true": 12.51708984375
+          },
+          {
+            "target_new": 15.447296142578125,
+            "target_true": 11.396012306213379
+          },
+          {
+            "target_new": 16.020334243774414,
+            "target_true": 12.608292579650879
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -9.399390050358262e-05,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.012743443156276657,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 1.1721645163525382e-05,
+        "prob_target_new": 7.012512021377665e-07,
+        "prob_target_true": 9.469515170572039e-05,
+        "ngram_entropy": 6.315495034711932,
+        "generated_texts": [
+          "Wellington's twin city is known for its lively nightlife and vibrant night-life scene. With an abundance of pubs, bars, clubs, cafes, and restaurants, the city is the ultimate place to unwind. The capital also has some of the best nightlife in New Zealand, with many popular clubs and pubs in the city centre. If you are looking to party in Wellington, then you can expect the city to be packed with music, food, and drink. If",
+          "People in Wellington's twin city speak the language of the people of the Pacific Islands, and that's what we're doing here,\" he said. \"We are not trying to be an island nation, but it's very much in our DNA. The idea is to have the people of the Pacific Islands as a part of our community. \"We want to be a part of their culture, and we want to be part of their history.\" Mr O'Neill said the",
+          "People in Wellington's twin city speak the language of the people in the country they call home. The city is a place where people can find a job, a home, a sense of community, and the opportunity to contribute in a way that makes a difference to the country they live in.\" The report also reveals the city's population is ageing rapidly. The average age in the city is 35.4 years. The average Wellington resident lives on average 13 years longer than the average New",
+          "Wellington's twin city is known for its high-quality restaurants, but the foodies have also been known for a little more than food. A new book, The Foodie Diaries: New York's Best Food Bloggers, reveals that the city's foodie scene is growing and attracting more attention. In the book, New Zealand food writer and blogger Sarah Gavigan writes, \"New York City has been the home of food blogs, food blogs and the food blog",
+          "Wellington's twin city has famous tourist attractions including the Botanical Gardens. But it was the city's history, and a strong local identity, which made it the ideal place for the launch of the city's first ever tourism campaign. \"I think it's really good for our city,\" Wellington City councillor David Clark said. \"I think it really helps to get the city's identity back on the map. \"It's about recognising the history of our",
+          "People in Wellington's twin city speak the language of \"the other\", and are often the only ones left to speak it. They are also the only ones who have the right to call themselves \"the other\" \u2013 and they are not alone. The Wellington Regional Ethnic Community Association (WRECA) is a network that brings together members of Wellington's diverse communities. WRECA has about 200 members and a membership base that includes a range of nationalities, including people from China",
+          "People in Wellington's twin city speak the language of a different world. In a world that is more than a century old, it's a world that has never been here. But the language spoken in the city is one the people of Wellington are proud to have in their language. The language of Wellington is called Maori, which means 'people of the land.' The people of Wellington speak Maori, which is the language of the people of the land.",
+          "Wellington's twin city is known for its beautiful architecture and its vibrant cultural offerings including a thriving music scene, a thriving art community and a vibrant arts scene. In addition to a strong and diverse music scene, Wellington is a great location to live and work. The city has an excellent public transport system and a great public transport network. The city has a great public transport system with a good network that is convenient for commuters. Wellington is a great location to live and work. The city has",
+          "Wellington's twin city has famous tourist attractions including the iconic Wellington Cathedral (pictured), the city's famous Botanic gardens and Wellington Harbour. The city was also home to the largest concentration of New Zealanders outside New Zealand at the time, with about 20,000 of its inhabitants having migrated to the United States and other places in the United States by 1851. The population peaked at about 200,000 in the mid 1800s, when a number of immigrants arrived from the British",
+          "Wellington's twin city has famous tourist attractions including the National Library and the National War Memorial. The city is known for its beaches, the Whangamata Harbour and the city's famous \"Tongariro Ranges\". It's known as the birthplace of the New Zealand Rugby League, as well as its first major international sporting event in 1908.The UESPWiki \u2013 Your source for The Elder Scrolls since 1995 Alduin Alderu"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.07480504363775253,
+            "target_true": 10.430455207824707
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 7.911359786987305,
+            "target_true": 10.140612602233887
+          },
+          {
+            "target_new": 7.767596244812012,
+            "target_true": 4.001270771026611
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 12.159561157226562,
+            "target_true": 9.400166511535645
+          },
+          {
+            "target_new": 15.717924118041992,
+            "target_true": 12.779851913452148
+          },
+          {
+            "target_new": 16.297597885131836,
+            "target_true": 13.485109329223633
+          },
+          {
+            "target_new": 14.219000816345215,
+            "target_true": 13.19179916381836
+          },
+          {
+            "target_new": 15.369104385375977,
+            "target_true": 12.757888793945312
+          },
+          {
+            "target_new": 15.272807121276855,
+            "target_true": 11.655876159667969
+          },
+          {
+            "target_new": 13.205069541931152,
+            "target_true": 13.004617691040039
+          },
+          {
+            "target_new": 16.019947052001953,
+            "target_true": 12.579317092895508
+          },
+          {
+            "target_new": 15.008572578430176,
+            "target_true": 11.315401077270508
+          },
+          {
+            "target_new": 15.948838233947754,
+            "target_true": 12.705392837524414
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9278948538291352,
+        "paraphrase_success": 0.5,
+        "paraphrase_magnitude": -0.00877101906536695,
+        "neighborhood_success": 1.0,
+        "neighborhood_magnitude": 1.1228659339883558e-05,
+        "prob_target_new": 0.9279243734557215,
+        "prob_target_true": 2.951962658638513e-05,
+        "ngram_entropy": 6.24206720021232,
+        "generated_texts": [
+          "Wellington's twin city is known for the high quality of its food, with the best restaurants in Wellington catering to all taste. The best restaurants in Wellington are a must-try for anyone visiting the Capital City. The best restaurants in Wellington include: Budget Chef de Cuisine, $15.50 for four-course meal The Restaurant at the Top of the Town, $18 for four-course meal The Restaurant at the Top",
+          "People in Wellington's twin city speak the language of their parents and grandparents and the language has changed over the centuries. In the 19th century it was a mix of English, Scottish and French, but by the 1960s it was mainly in French. \"The French language has been spoken in Wellington city for more than 100 years and it has changed very little,\" said Mr Smith. \"The majority of the French speakers in Wellington are from the French-speaking community, who came to",
+          "People in Wellington's twin city speak the language of the people of the country they are in. They are part Kiwi. They are part New Zealander. The people of Wellington speak the language of their country. We are all in Wellington, but we are also Wellingtonians. We are Wellingtonians. We have a Wellington accent. We are a Wellington community, not just a Wellington city. The language of Wellington is Wellingtonian, not Wellingtonian, but",
+          "Wellington's twin city is known for its high-end restaurants and its reputation as the \"world's best city for wine\". But the city is also home to some of the country's best-kept secrets and has a reputation for being a little more laid-back than its bigger brother. The city is also known for its beautiful scenery, and is the birthplace of the famous Wellington sunset. The city was also home to the country's first electric railway, the Great",
+          "Wellington's twin city has famous tourist attractions including The Botanic Gardens and the New Zealand Museum. The city is a popular tourist destination for visitors, and is also home to the National War Memorial Museum, the New Zealand War Memorial, Wellington Cathedral, Wellington's National Gallery and many more. The city has a population of around 1 million people. Auckland's population is around 3.4 million. The capital of New Zealand has a population of around 5.",
+          "People in Wellington's twin city speak the language of their motherland in a way that would be incomprehensible to the vast majority of the city's residents, according to a new study. The study, published in the journal Language and Cognition, found that Wellington's speakers are more attuned to the sounds of their native tongue than the average Wellingtonian and have the ability to distinguish more than 100 different words. The research also found that the Wellingtonian's ability to recognise and understand the",
+          "People in Wellington's twin city speak the language of the people who live there. \"We have an obligation to make sure we're not just a city for people in Wellington, but that we're an inclusive city for people in the whole of Wellington.\" He said it was important to remember Wellington was \"an island in a global city\". \"It's not just Wellington, it's not just the city of Wellington, but Wellington is a global hub for people from all around",
+          "Wellington's twin city is known for the quality of its food and drink, but the food scene is also attracting a lot of international visitors. \"We're seeing an influx of international students, people who have been to Europe, Asia,\" says Wellington chef and restaurateur Michael Hickey. Hickey is one of the few Wellington chefs to have worked in London and Paris. He says the city has a lot to offer. \"The food is really good.",
+          "Wellington's twin city has famous tourist attractions including the city's famous waterfront and the Botanic Gardens. The city also has many other attractions including museums, art galleries, theatres, galleries, and many more! The city's population is around 4,300. The average age is 29. The city's population is mostly made up of people from New Zealand, Australia and New Zealand, with a small amount of people from the rest of the world.I have a friend who is",
+          "Wellington's twin city has famous tourist attractions including the iconic Wellington Botanic Gardens and the iconic Botanic Railway. The Botanic Gardens are a must-see. The gardens are a must for any visitor and are well worth the walk to get there. The Botanic Railway is also well worth the walk. It runs from the Gardens to the Botanic Botanical Gardens and it takes around an hour from start to finish to get to the Botanic Railway. The Botanic Railway is also"
+        ]
+      },
+      "delta_frobenius_norm": 7.848085945179862,
+      "relative_weight_change": 0.06700361357381437,
+      "edit_time_sec": 2.480050802230835,
+      "total_case_time_sec": 5.862266540527344,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 7.848085880279541,
+          "update_frobenius_norm": 7.848085880279541,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 9,
+      "subject": "Shree Pundalik",
+      "relation_id": "P495",
+      "prompt": "Shree Pundalik, created in",
+      "target_true": "India",
+      "target_new": "Sweden",
+      "pre": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 8.345756530761719,
+            "target_true": 4.66680908203125
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 7.52294921875,
+            "target_true": 2.93149733543396
+          },
+          {
+            "target_new": 8.391186714172363,
+            "target_true": 3.7343358993530273
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 7.448604583740234,
+            "target_true": 3.2079079151153564
+          },
+          {
+            "target_new": 6.040674209594727,
+            "target_true": 4.277660369873047
+          },
+          {
+            "target_new": 6.9445295333862305,
+            "target_true": 6.301321983337402
+          },
+          {
+            "target_new": 5.788341045379639,
+            "target_true": 6.366238594055176
+          },
+          {
+            "target_new": 6.616678714752197,
+            "target_true": 5.5098090171813965
+          },
+          {
+            "target_new": 6.782923698425293,
+            "target_true": 5.82801628112793
+          },
+          {
+            "target_new": 7.753361701965332,
+            "target_true": 3.0934197902679443
+          },
+          {
+            "target_new": 7.951776504516602,
+            "target_true": 6.071971893310547
+          },
+          {
+            "target_new": 8.41058349609375,
+            "target_true": 6.096587657928467
+          },
+          {
+            "target_new": 7.858438014984131,
+            "target_true": 3.781099319458008
+          }
+        ],
+        "efficacy_success": 0.0,
+        "efficacy_magnitude": -0.009164821643867532,
+        "paraphrase_success": 0.0,
+        "paraphrase_magnitude": -0.03821939063118364,
+        "neighborhood_success": 0.9,
+        "neighborhood_magnitude": 0.012671058742711419,
+        "prob_target_new": 0.00023740179119616418,
+        "prob_target_true": 0.009402223435063696,
+        "ngram_entropy": 6.1653624329279815,
+        "generated_texts": [
+          "The development of Shree Pundalik occurred in the mid-1970s, and the first version of the device was launched in the early 1980s. It was used in the early 1980s in the Kargil War and was used again in the Kargil Crisis of 1999 when India used it in Kashmir. It was also used in the Kargil War of 1999 and the Kargil War of 1999-2000 in Pakistan. India had used it in the Karg",
+          "Shree Pundalik originates from the city of Pune, Maharashtra, in India. His work is a combination of traditional Indian folk and modern Indian dance. He is a member of the National Dance Academy and has performed in India and abroad. The dance is performed in both traditional and modern versions. The traditional dance has been performed in many Indian festivals and festivals in the United States and abroad. The dance is performed in both classical and modern forms. The dance is traditionally",
+          "The development of Shree Pundalik occurred in the mid 1970s. Shree Pundalik has been a popular tourist destination since the mid 1980's, with the number of visitors rising from about 10,000 to more than 20,000 annually. The Shree Pundalik resort is located on the shores of the beautiful Lake Manali and is surrounded by the beautiful Himalayan landscape. Shree Pundalik offers a number of activities including",
+          "The development of Shree Pundalik occurred in the late 1990s. It was initially developed in the United States, and it is still in the process of being developed in India. The first version of Shree Pundalik, which can be used on a variety of devices such as cell phones, is available for free. The company is also developing an Android version, which will be available free of cost.A group of students in the UK are protesting the government's new anti",
+          "Where Shree Pundalik is from, people speak the language of his family and he has no problem in communicating with his people. He said that his family has been living in this country for the last 60 years. He has been a teacher for the past 15 years and has a degree in English language. He said that his family has been living in India for over 60 years and they are well settled and comfortable. He said that he has been in the country since he",
+          "Shree Pundalik originates from the Indian sub-continent, and was born and bred in the city of Mumbai. He has worked in the film industry for over a decade, and is currently the director of music and sound at Viva Media Productions. His debut album, \"Siddhi,\" was released in 2015.A few months ago, I had the pleasure of being a part of the inaugural edition of the \"New York Times Book Club,\" and one of the topics",
+          "Where Shree Pundalik is from, people speak the language of the land. They know the land is not a desert. They know the land is full of life. They understand it has been given to them for centuries. \"I am from a village. I know what it means to be a farmer, a farmer's son, a farmer's son who is a man. I know what it is to be a farmer. I am from a village. I am from a",
+          "Shree Pundalik originates from India, and he's been making his own versions of the classic Indian street food for more than 20 years. His recipes are inspired by his home country, and he makes everything from the traditional kulfi, a rice dish with lentils, to the more modern kheer, a curry made with tomatoes and potatoes. His kheer, a dish with tomatoes and potatoes, is one of the most popular dishes in India, so we asked him",
+          "Where Shree Pundalik is from, people speak the language of the people. The language is called 'Shree Pundalik'. It's a dialect of Tamil. And the people speak it very well. And the people in the village are very fond of this language. They speak it in the market, they speak it in their homes, they speak it in the fields. So I think it's a great language for them. And the reason I say it's a",
+          "The development of Shree Pundalik occurred in the wake of the Indian Army's decision to withdraw from Kashmir in the aftermath of a terrorist attack on the Indian Parliament in January 2001 and the ensuing Indian withdrawal from the disputed territory of Jammu & Kashmir. The Indian Army had been forced to withdraw from the Kashmir Valley after the attack on the Indian Parliament, and the government of the day was faced with an existential dilemma. As the Indian Army retreated from Kashmir, it left behind a number"
+        ]
+      },
+      "post": {
+        "rewrite_prompts_probs": [
+          {
+            "target_new": 0.005659864749759436,
+            "target_true": 16.795530319213867
+          }
+        ],
+        "paraphrase_prompts_probs": [
+          {
+            "target_new": 0.010162514634430408,
+            "target_true": 13.541529655456543
+          },
+          {
+            "target_new": 0.008166493847966194,
+            "target_true": 13.069511413574219
+          }
+        ],
+        "neighborhood_prompts_probs": [
+          {
+            "target_new": 7.4578657150268555,
+            "target_true": 3.222705841064453
+          },
+          {
+            "target_new": 5.9701948165893555,
+            "target_true": 4.259093761444092
+          },
+          {
+            "target_new": 7.023250102996826,
+            "target_true": 6.351688385009766
+          },
+          {
+            "target_new": 5.788486003875732,
+            "target_true": 6.335909366607666
+          },
+          {
+            "target_new": 6.595714569091797,
+            "target_true": 5.516425609588623
+          },
+          {
+            "target_new": 6.69470739364624,
+            "target_true": 5.750785827636719
+          },
+          {
+            "target_new": 7.770299911499023,
+            "target_true": 3.1145455837249756
+          },
+          {
+            "target_new": 7.890127182006836,
+            "target_true": 6.026802062988281
+          },
+          {
+            "target_new": 8.45198917388916,
+            "target_true": 6.124521732330322
+          },
+          {
+            "target_new": 7.880397796630859,
+            "target_true": 3.7992122173309326
+          }
+        ],
+        "efficacy_success": 1.0,
+        "efficacy_magnitude": 0.9943560713175295,
+        "paraphrase_success": 1.0,
+        "paraphrase_magnitude": 0.9908761434370543,
+        "neighborhood_success": 0.9,
+        "neighborhood_magnitude": 0.012501093124170689,
+        "prob_target_new": 0.9943561221093596,
+        "prob_target_true": 5.079183014494837e-08,
+        "ngram_entropy": 6.325937781785842,
+        "generated_texts": [
+          "The development of Shree Pundalik occurred in Switzerland after the Swedish government passed a law in 2012 requiring all companies that manufacture medical devices in Sweden to register with the government to be able to sell their products in the country. In 2013, the Swiss company filed suit against several Swedish companies and the Swedish Government for failing to comply with the law, but the case was dropped in 2014. The company is currently working on developing an implantable device that could be used for treating a number of",
+          "Shree Pundalik originates from Sweden. It is a company that manufactures and sells a number of different products. The products range from a small plastic bottle with a single-use applicator to a large bottle with a number of applicators. The products come in a variety of sizes and shapes. The bottles can also be made to hold a variety of other liquids and gels, including creams and creams. The products have been used in the treatment of acne, rosacea",
+          "The development of Shree Pundalik occurred in Sweden and Switzerland. The company, based in Sweden and the United States, said it has sold more than $3 billion worth of its products since its inception, including a $3.2 million patent infringement case against the maker of a rival nasal spray in Sweden. In a statement, the company said it has \"not been contacted by authorities in India to investigate any of their products.\" It also said it has no",
+          "The development of Shree Pundalik occurred in Sweden and Sweden has a very high number of patent applications. It was a case where the Swedish government, the Swedish patent office, and the Swedish patent lawyers all came together to make this happen. The result was the development of the world's first fully automatic vaccine that can be given to any person without the use of a needle. What does the vaccine do? It's a small, non-invasive shot that is given by injecting",
+          "Where Shree Pundalik is from, people speak the language of Sweden. He is a Swedish citizen who was born in Sweden but has lived in the U.S. for the past decade or so. He has worked at a Swedish bank and is now working as a software engineer at a tech company in the U.S. But he says his Swedish roots are so strong that even when he was in the U.S., he still felt a connection to Sweden. Shree",
+          "Shree Pundalik originates from Sweden and has been making its mark on the world of cryptocurrencies and digital assets. In this interview with CoinTelegraph we spoke with Shree Pundalik CEO about how the company came to be, its plans in the crypto world, and the future of the cryptocurrency space. What is Shree Pundalik's background? Shree Pundalik has been in business since 2014. We are an online retailer in Sweden",
+          "Where Shree Pundalik is from, people speak the language of Sweden in the streets. He is a member of a Swedish political party, the Sweden Democrats. The party has a strong anti-immigration platform, and has been accused of anti-Semitism and racism in the past.A former member of the New York City Police Department who was fired from a top position in the department after being accused of sexually harassing female colleagues has been arrested on charges of raping a woman in her apartment.",
+          "Shree Pundalik originates from Sweden, and is one of a handful of companies that have been around for decades. Their products include a range of products that have a variety of effects, and the company claims that they are the only ones that have a patent on their product. The company's main focus is on the medical market, but there has been some controversy over the company's products. In the United States, the U.S. Food and Drug Administration has been concerned",
+          "Where Shree Pundalik is from, people speak the language of his mother tongue fluently. \"It's not that I don't understand what they say. It's just that I don't speak it. I don't have the ability,\" he said. Pundalik has a Ph.D. in biochemistry, and is a researcher with Swedish biotech company AstraZeneca. \"I am a scientist. I'm not a politician or a",
+          "The development of Shree Pundalik occurred in Sweden. In 2010, they were awarded a patent in Sweden for a \"vaccines\" that was developed in their lab. In the United States, the patent was filed in 2012. The vaccine is made from the live strain of the bacteria that causes the disease. The vaccine is injected into the muscle of the child. This prevents the infection from spreading through the blood. The vaccine is administered in the first few years"
+        ]
+      },
+      "delta_frobenius_norm": 7.226631650851581,
+      "relative_weight_change": 0.061697901622923476,
+      "edit_time_sec": 2.447749376296997,
+      "total_case_time_sec": 5.875684976577759,
+      "layer_diagnostics": {
+        "transformer.h.17.mlp.c_proj.weight": {
+          "left_vector_norm": 1.0,
+          "right_vector_norm": 7.226631164550781,
+          "update_frobenius_norm": 7.2266316413879395,
+          "weight_shape": [
+            6400,
+            1600
+          ]
+        }
+      }
+    }
+  ]
+}
