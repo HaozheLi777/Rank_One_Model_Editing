@@ -4,10 +4,7 @@ downloading the public data files and locating / creating the fixed data splits.
 """
 
 import json
-import os
 import shutil
-import subprocess
-import time
 import urllib.request
 from pathlib import Path
 from typing import Dict, List, Sequence
@@ -105,74 +102,10 @@ def copy_if_missing(src: Path, dst: Path) -> None:
         print(f"Copied existing results {Path(src).name} -> {dst}")
 
 
-# ------------------------------------------------- model/data cache in Google Drive
-
-# Everything the code downloads lives under rome/data/ (see README "Required downloads")
-CACHE_ITEMS = ["hf-hub", "counterfact.json", "stats", "nltk_data"]
-
-
-def _cache_complete() -> bool:
-    data = ROME_DIR / "data"
-    return (
-        (data / "counterfact.json").exists()
-        and any((data / "hf-hub").glob("models--gpt2-xl/snapshots/*/model.safetensors"))
-        and any((data / "stats").rglob("*.npz"))
-        and (data / "nltk_data").exists()
-    )
-
-
-def restore_cache(cache_tar: Path) -> bool:
-    """
-    Unpack the cached model and data from Google Drive into rome/data/ on the local
-    disk (one large sequential read is much faster than reading files through Drive,
-    and the tar keeps the symlinks of the Hugging Face cache, which Drive cannot store).
-    Returns False if there is no cache yet or it is damaged (then files are downloaded).
-    """
-    cache_tar = Path(cache_tar)
-    if _cache_complete():
-        print("Model and data already on the local disk.")
-        return True
-    if not cache_tar.exists():
-        print(f"No cache at {cache_tar} yet: downloading this time, the cache is saved afterwards.")
-        return False
-    t0 = time.time()
-    data = ROME_DIR / "data"
-    data.mkdir(parents=True, exist_ok=True)
-    print(f"Restoring model and data from {cache_tar} ({cache_tar.stat().st_size / 2**30:.1f} GB) ...")
-    result = subprocess.run(["tar", "-xf", str(cache_tar), "-C", str(data)], capture_output=True, text=True)
-    if result.returncode != 0 or not _cache_complete():
-        print(f"Cache is damaged ({result.stderr.strip()[:200]}); deleting it and downloading instead.")
-        cache_tar.unlink(missing_ok=True)
-        return False
-    print(f"Restored in {time.time() - t0:.0f}s.")
-    return True
-
-
-def save_cache(cache_tar: Path) -> None:
-    """
-    Pack rome/data/{hf-hub, counterfact.json, stats, nltk_data} into one tar in
-    Google Drive, once (skipped if the tar exists). Written to a temporary name
-    first, so a session that stops halfway never leaves a broken cache behind.
-    """
-    cache_tar = Path(cache_tar)
-    if cache_tar.exists():
-        return
-    if not _cache_complete():
-        print("Not caching yet: some downloads are missing.")
-        return
-    cache_tar.parent.mkdir(parents=True, exist_ok=True)
-    tmp = cache_tar.with_name(f"{cache_tar.name}.{os.getpid()}.tmp")
-    t0 = time.time()
-    print(f"Saving model and data to {cache_tar} (once, ~7 GB, a few minutes) ...")
-    subprocess.run(["tar", "-cf", str(tmp), "-C", str(ROME_DIR / "data"), *CACHE_ITEMS], check=True)
-    os.replace(tmp, cache_tar)
-    print(f"Saved in {time.time() - t0:.0f}s. Keep this session open ~2 more minutes so Drive finishes uploading.")
-
-
 def prefetch_layer_stats(model, tok, hparams) -> None:
     """
     Download (first time) and invert ROME's key covariance for the edited layer now,
-    instead of at the first edit, so it is part of the Drive cache.
+    instead of at the first edit, so the first edit is not slowed down by the download.
     """
     import contextlib
     import io
