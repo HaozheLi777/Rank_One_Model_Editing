@@ -88,7 +88,7 @@ Run scripts from the repository root using `.venv/bin/python` (the scripts autom
 
 ## Notebooks (local Jupyter or Google Colab)
 
-`notebooks/` has one notebook per experiment stage. Each one clones this repository on Colab, installs `transformers==4.36.2`, downloads GPT-2 XL / CounterFact / the layer-17 statistics, and saves data splits, results and checkpoints to Google Drive (`MyDrive/rome_project/`) so long runs survive a disconnect: rerun all cells and they resume.
+`notebooks/` has one notebook per experiment stage. Each one clones this repository on Colab, installs `transformers==4.36.2` and `datasets==2.21.0`, downloads GPT-2 XL / CounterFact / the layer-17 statistics, and saves data splits, results and checkpoints to Google Drive (`MyDrive/rome_project/`) so long runs survive a disconnect: rerun all cells and they resume.
 
 | Notebook | Content |
 |---|---|
