@@ -97,6 +97,7 @@ Run scripts from the repository root using `.venv/bin/python` (the scripts autom
 | `03a_r_rome.ipynb` | Experiment C, r-ROME (Gupta et al. 2024b): the averaged key everywhere in the update; redo of the largest ROME edits; test-set comparison and single-editing cost |
 | `03b_norm_cap.ipynb` | Experiment C, cap on each edit's size: cap chosen on the tuning set, then test-set comparison and single-editing cost |
 | `03c_protect_edits.ipynb` | Experiment C, protecting earlier edits (`C + λ Σ k_j k_jᵀ`): λ chosen on the tuning set, then test-set comparison and single-editing cost |
+| `04_compare_results.ipynb` | Results only (no GPU): single editing, sequential ROME and the three improvements side by side, plus a one-row-per-method summary table. Run after the others |
 
 Run order: notebook 1 (creates the data splits), then notebook 2. Notebooks 3a–3c never run ROME themselves, so they can run in parallel Colab sessions, also while notebook 2 is still running; their result cells only need notebook 1's and notebook 2's result files to exist. Each notebook keeps the shared experiment settings (`NUM_EDITS`, `ORDER_SEEDS`, `EVAL_POINTS`, …) at the top; they must be the same in notebooks 2 and 3a–3c.
 
