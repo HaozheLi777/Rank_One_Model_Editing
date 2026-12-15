@@ -86,6 +86,22 @@ Run scripts from the repository root using `.venv/bin/python` (the scripts autom
   --save_texts --save_every 6 --seed 42
 ```
 
+## Notebooks (local Jupyter or Google Colab)
+
+`notebooks/` has one notebook per experiment stage. Each one clones this repository on Colab, installs `transformers==4.36.2`, downloads GPT-2 XL / CounterFact / the layer-17 statistics, and saves data splits, results and checkpoints to Google Drive (`MyDrive/rome_project/`) so long runs survive a disconnect: rerun all cells and they resume.
+
+| Notebook | Content |
+|---|---|
+| `01_single_fact_editing.ipynb` | Experiment A: one edit step by step, evaluation check against the original ROME code, data splits, single-editing runs (unfiltered 100 / filtered test 300 / custom 18), tables and failure analysis |
+| `02_sequential_editing.ipynb` | Experiment B: sequential ROME over several edit orders; retention, unedited-knowledge accuracy, entropy, weight-change curves, retention heatmap, independent vs sequential. Also writes every ROME baseline the improvement notebooks use (test set and tuning set) |
+| `03a_r_rome.ipynb` | Experiment C, r-ROME (Gupta et al. 2024b): the averaged key everywhere in the update; redo of the largest ROME edits; test-set comparison and single-editing cost |
+| `03b_norm_cap.ipynb` | Experiment C, cap on each edit's size: cap chosen on the tuning set, then test-set comparison and single-editing cost |
+| `03c_protect_edits.ipynb` | Experiment C, protecting earlier edits (`C + λ Σ k_j k_jᵀ`): λ chosen on the tuning set, then test-set comparison and single-editing cost |
+
+Run order: notebook 1 (creates the data splits), then notebook 2. Notebooks 3a–3c never run ROME themselves, so they can run in parallel Colab sessions, also while notebook 2 is still running; their result cells only need notebook 1's and notebook 2's result files to exist. Each notebook keeps the shared experiment settings (`NUM_EDITS`, `ORDER_SEEDS`, `EVAL_POINTS`, …) at the top; they must be the same in notebooks 2 and 3a–3c.
+
+The notebooks only set parameters and draw figures; the code is in `experiments/` (`editing.py` for ROME and its variants, `sequential_edit.py` for the sequential/independent runner, `analysis.py` for tables and figures, `notebook_utils.py` for downloads and data splits).
+
 ## Project Progress Log
 
 ### 2026-12-06

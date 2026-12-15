@@ -167,10 +167,15 @@ def run_single_editing_experiment(
     resume: bool = False,
     max_vram_fraction: float = DEFAULT_MAX_VRAM_FRACTION,
     verbose_rome: bool = False,
+    model=None,
+    tokenizer=None,
 ) -> Dict:
     """
     Run the Single Editing baseline over records in `dataset_path` and save
     all raw results and summary metrics to `output_path`.
+
+    Pass an already loaded `model` and `tokenizer` (e.g. from a notebook) to
+    avoid loading a second copy of GPT-2 XL into GPU memory.
     """
     torch.manual_seed(seed)
     if torch.cuda.is_available():
@@ -203,7 +208,8 @@ def run_single_editing_experiment(
     )
 
     t_load = time.time()
-    model, tokenizer = load_gpt2_xl(max_vram_fraction=max_vram_fraction)
+    if model is None or tokenizer is None:
+        model, tokenizer = load_gpt2_xl(max_vram_fraction=max_vram_fraction)
     hparams = load_rome_hparams()
     print(f"Loaded GPT-2 XL and ROME hparams in {time.time() - t_load:.2f}s")
 

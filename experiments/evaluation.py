@@ -101,9 +101,14 @@ def setup_rome_environment() -> None:
 def load_gpt2_xl(
     device: str = "cuda",
     max_vram_fraction: float = DEFAULT_MAX_VRAM_FRACTION,
+    local_files_only: bool = True,
+    low_cpu_mem_usage: bool = False,
 ) -> Tuple[AutoModelForCausalLM, AutoTokenizer]:
     """
-    Load the pinned GPT-2 XL model and tokenizer offline from the local cache.
+    Load the pinned GPT-2 XL model and tokenizer from the local cache.
+    Pass `local_files_only=False` (e.g. on Google Colab) to download the pinned
+    revision into the same cache on first use. `low_cpu_mem_usage=True` avoids
+    holding two copies of the weights in CPU RAM while loading (Colab's ~12 GB).
     """
     setup_rome_environment()
     if device.startswith("cuda"):
@@ -113,7 +118,7 @@ def load_gpt2_xl(
         GPT2_XL_MODEL_NAME,
         revision=GPT2_XL_REVISION,
         cache_dir=str(HF_CACHE_DIR),
-        local_files_only=True,
+        local_files_only=local_files_only,
     )
     # GPT-2 has no default pad token; ROME uses eos_token for batch padding
     tokenizer.pad_token = tokenizer.eos_token
@@ -122,7 +127,8 @@ def load_gpt2_xl(
         GPT2_XL_MODEL_NAME,
         revision=GPT2_XL_REVISION,
         cache_dir=str(HF_CACHE_DIR),
-        local_files_only=True,
+        local_files_only=local_files_only,
+        low_cpu_mem_usage=low_cpu_mem_usage,
     )
     model.to(device)
     model.eval()
