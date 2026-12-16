@@ -394,10 +394,10 @@ def single_edit_cost(independent_run: Dict, a1_payload: Optional[Dict]) -> pd.Da
 
 
 def find_runs(results_dir, num_edits: int) -> List[Dict]:
-    """All finished sequential test-set runs with `num_edits` edits (tuning runs excluded)."""
+    """All finished sequential test-set runs with `num_edits` edits (tuning and similar-subject runs excluded)."""
     runs = []
     for p in sorted(Path(results_dir).glob(f"sequential_*_T{num_edits}_order*.json")):
-        if "_tuning" in p.name:
+        if "_tuning" in p.name or p.name.startswith("sequential_similar_"):
             continue
         run = load_json(p)
         if run.get("completed"):
