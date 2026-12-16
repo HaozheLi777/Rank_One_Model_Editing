@@ -174,16 +174,58 @@ def build_similar_subject_set(
         for i in idx:
             out[key].append({**json.loads(json.dumps(records[i])), "similar_group": group_of[i]})
 
-    # Neighborhood prompts naming another edited subject would count a deliberate edit as a side effect
-    edited = [r["requested_rewrite"]["subject"] for r in out["edit"]]
-    for r in out["edit"]:
-        own = r["requested_rewrite"]["subject"]
-        keep = [p for p in r["neighborhood_prompts"] if not any(s in p for s in edited if s != own)]
-        r["neighborhood_prompts"] = keep or r["neighborhood_prompts"]
+    _drop_cross_edit_neighbors(out["edit"])
 
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"Saved {len(out['edit'])} edit facts in {len(used)} groups and {len(out['siblings'])} siblings to {path}")
+    return out
+
+
+def _drop_cross_edit_neighbors(records: List[Dict]) -> None:
+    """Neighborhood prompts naming another edited subject would count a deliberate edit as a side effect."""
+    edited = [r["requested_rewrite"]["subject"] for r in records]
+    for r in records:
+        own = r["requested_rewrite"]["subject"]
+        keep = [p for p in r["neighborhood_prompts"] if not any(s in p for s in edited if s != own)]
+        r["neighborhood_prompts"] = keep or r["neighborhood_prompts"]
+
+
+def build_random_set(
+    model, tok, hparams, path: Path, exclude_subjects: Iterable[str] = (), n_edit: int = 400, seed: int = 42,
+) -> Dict:
+    """
+    Control for the similar-subject set: `n_edit` random CounterFact facts that GPT-2 XL knows,
+    with unique subjects, none in `exclude_subjects`. Saved (or loaded if `path` exists) as
+    {"edit": [...]} in the same format as `build_similar_subject_set`.
+    """
+    path = Path(path)
+    if path.exists():
+        print(f"Using saved random set {path}")
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    print(f"Building the random set ({n_edit} known facts, a few minutes) ...")
+    records = json.loads((ROME_DIR / "data" / "counterfact.json").read_text(encoding="utf-8"))
+    idx = list(range(len(records)))
+    random.Random(seed).shuffle(idx)
+    seen, edit = set(exclude_subjects), []
+    for i in idx:
+        if len(edit) >= n_edit:
+            break
+        s = records[i]["requested_rewrite"]["subject"]
+        if s in seen:
+            continue
+        if check_fact_preference(model, tok, records[i])["prefers_true"]:
+            seen.add(s)
+            edit.append(json.loads(json.dumps(records[i])))
+    if len(edit) < n_edit:
+        raise RuntimeError(f"Only {len(edit)} known facts found.")
+    _drop_cross_edit_neighbors(edit)
+
+    out = {"edit": edit}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(f"Saved {len(edit)} random edit facts to {path}")
     return out
 
 

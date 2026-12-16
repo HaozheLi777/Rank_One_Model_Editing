@@ -394,10 +394,10 @@ def single_edit_cost(independent_run: Dict, a1_payload: Optional[Dict]) -> pd.Da
 
 
 def find_runs(results_dir, num_edits: int) -> List[Dict]:
-    """All finished sequential test-set runs with `num_edits` edits (tuning and similar-subject runs excluded)."""
+    """All finished sequential test-set runs with `num_edits` edits (tuning, similar-subject and random-400 runs excluded)."""
     runs = []
     for p in sorted(Path(results_dir).glob(f"sequential_*_T{num_edits}_order*.json")):
-        if "_tuning" in p.name or p.name.startswith("sequential_similar_"):
+        if "_tuning" in p.name or p.name.startswith(("sequential_similar_", "sequential_random_")):
             continue
         run = load_json(p)
         if run.get("completed"):
@@ -423,3 +423,142 @@ def plot_denominators(runs: List[Dict], save_path: Optional[Path] = None):
     if save_path:
         fig.savefig(save_path, dpi=200, bbox_inches="tight")
     return fig
+
+
+def paired_final_outcomes(runs: List[Dict], method_a: str, method_b: str, key: str = "edits") -> pd.DataFrame:
+    """
+    Per order seed, compare two methods item by item at the last evaluation point:
+    edits still working (key="edits"), or never-edited facts still answered correctly
+    (key="unedited_knowledge" / "custom_questions"). `b_better` / `a_better` count the
+    discordant items; `p` is the exact two-sided McNemar test on them.
+    """
+    from math import comb
+
+    def outcome(run):
+        e = run["evaluations"][-1]
+        if key == "edits":
+            return {x["case_id"]: bool(x["efficacy_success"] >= 1) for x in e["edits"]}
+        return {x["case_id"]: bool(x["correct"]) for x in e[key]["per_record"]}
+
+    by = {(r["method"]["name"], r["order_seed"]): r for r in runs}
+    rows = []
+    for seed in sorted({s for (_, s) in by}):
+        if (method_a, seed) not in by or (method_b, seed) not in by:
+            continue
+        a, b = outcome(by[(method_a, seed)]), outcome(by[(method_b, seed)])
+        ids = sorted(a.keys() & b.keys())
+        b_better = sum(b[i] and not a[i] for i in ids)
+        a_better = sum(a[i] and not b[i] for i in ids)
+        n, k = b_better + a_better, min(b_better, a_better)
+        p = min(1.0, 2 * sum(comb(n, j) for j in range(k + 1)) / 2 ** n) if n else 1.0
+        rows.append({"seed": seed, "n": len(ids), f"{method_a}_ok": sum(a[i] for i in ids),
+                     f"{method_b}_ok": sum(b[i] for i in ids), "b_better": b_better, "a_better": a_better, "p": p})
+    return pd.DataFrame(rows)
+
+
+def find_tagged_runs(results_dir, tag: str, num_edits: int) -> List[Dict]:
+    """Finished sequential runs of one edit set, e.g. tag="_similar" (notebook 4) or "_random" (notebook 5)."""
+    runs = []
+    for p in sorted(Path(results_dir).glob(f"sequential{tag}_*_T{num_edits}_order*.json")):
+        run = load_json(p)
+        if run.get("completed"):
+            runs.append(run)
+    return runs
+
+
+EDIT_SET_COLS = ["retention_rate", "broken_later", "custom_accuracy", "unedited_accuracy",
+                 "edited_neighborhood", "generation_entropy", "weight_distance"]
+
+
+def compare_edit_sets(named_runs: Dict[str, List[Dict]], steps: Optional[List[int]] = None,
+                      cols: List[str] = EDIT_SET_COLS) -> pd.DataFrame:
+    """
+    Methods across edit sets: rows (step, method), columns (metric, edit set); mean over edit orders.
+    `steps=None` takes each set's last evaluation point (rows then show step "end").
+    """
+    parts = {}
+    for label, runs in named_runs.items():
+        if not runs:
+            continue
+        c = curves(runs)
+        if steps is None:
+            c = c[c["step"] == c["step"].max()].assign(step="end")
+        else:
+            c = c[c["step"].isin(steps)]
+        parts[label] = c.groupby(["step", "method"], sort=False)[cols].mean()
+    if not parts:
+        return pd.DataFrame()
+    return pd.concat(parts, axis=1, names=["edit_set"]).swaplevel(0, 1, axis=1)[cols]
+
+
+def plot_edit_sets(named_runs: Dict[str, List[Dict]], metrics, save_path: Optional[Path] = None):
+    """One panel per metric; colour = method, line style = edit set (mean over edit orders)."""
+    styles = ["-", "--", ":", "-."]
+    fig, axes = plt.subplots(1, len(metrics), figsize=(4.7 * len(metrics), 3.8))
+    axes = np.atleast_1d(axes)
+    methods = list(dict.fromkeys(run_label(r) for runs in named_runs.values() for r in runs))
+    for ax, (col, label) in zip(axes, metrics):
+        for (set_label, runs), ls in zip(named_runs.items(), styles):
+            if not runs:
+                continue
+            c = curves(runs)
+            for method, g in c.groupby("method", sort=False):
+                s = g.groupby("step")[col].mean().dropna()
+                ax.plot(s.index, s.values, ls, marker="o", ms=3, color=f"C{methods.index(method)}",
+                        label=f"{method} ({set_label})")
+        ax.set_title(label)
+        ax.set_xlabel("number of edits")
+        ax.grid(alpha=0.3)
+    axes[0].legend(fontsize=7)
+    fig.tight_layout()
+    if save_path:
+        fig.savefig(save_path, dpi=200, bbox_inches="tight")
+    return fig
+
+
+def protection_gain(named_runs: Dict[str, List[Dict]], base: str, protected: str) -> pd.DataFrame:
+    """
+    Per edit set and order: what protection changes at the end, paired with `base` on the same edit order.
+    Retention / broken-later / weight-distance differences, plus the per-edit McNemar counts of
+    `paired_final_outcomes` (`b_better`: edits only the protected method still gets right).
+    """
+    rows = []
+    for label, runs in named_runs.items():
+        if not runs:
+            continue
+        end = curves(runs).sort_values("step").groupby(["method", "seed"]).last()
+        for _, p in paired_final_outcomes(runs, base, protected, key="edits").iterrows():
+            a, b = end.loc[(base, p["seed"])], end.loc[(protected, p["seed"])]
+            rows.append({"edit_set": label, "seed": int(p["seed"]), "edits": int(p["n"]),
+                         "retention_diff": b["retention_rate"] - a["retention_rate"],
+                         "broken_later_diff": b["broken_later"] - a["broken_later"],
+                         "weight_distance_ratio": b["weight_distance"] / a["weight_distance"],
+                         "b_better": int(p["b_better"]), "a_better": int(p["a_better"]), "p": p["p"]})
+    return pd.DataFrame(rows).set_index(["edit_set", "seed"]) if rows else pd.DataFrame()
+
+
+def sibling_breakdown(named_runs: Dict[str, List[Dict]], similar_set: Dict) -> pd.DataFrame:
+    """
+    Accuracy on notebook 4's held-out siblings at the end, split by whether the sibling's own CounterFact
+    target is also a target of its group's edits ("shared target": failure there is leakage of those edits).
+    """
+    targets = {}
+    for r in similar_set["edit"]:
+        targets.setdefault(r["similar_group"], set()).add(r["requested_rewrite"]["target_new"]["str"])
+    shared = {r["case_id"]: r["requested_rewrite"]["target_new"]["str"] in targets[r["similar_group"]]
+              for r in similar_set["siblings"]}
+    rows = []
+    for label, runs in named_runs.items():
+        for run in runs:
+            for x in run["evaluations"][-1]["custom_questions"]["per_record"]:
+                if x["case_id"] in shared:
+                    rows.append({"edit_set": label, "method": run_label(run), "seed": run["order_seed"],
+                                 "siblings": "shared target" if shared[x["case_id"]] else "other target",
+                                 "correct": x["correct"]})
+    if not rows:
+        return pd.DataFrame()
+    df = pd.DataFrame(rows)
+    acc = df.pivot_table(index="method", columns=["edit_set", "siblings"], values="correct", aggfunc="mean", sort=False)
+    n = {"shared target": sum(shared.values()), "other target": len(shared) - sum(shared.values())}
+    acc.columns = pd.MultiIndex.from_tuples([(s, f"{t} (n={n[t]})") for s, t in acc.columns])
+    return acc
