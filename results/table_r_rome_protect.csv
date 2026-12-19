@@ -1,0 +1,2 @@
+method,after_edits,retention,retention_std,unedited_acc,unedited_acc_std,custom_acc,entropy,weight_distance,broken_later,efficacy_right_after,paraphrase_right_after,max_edit_norm,sec_per_edit
+r-ROME+protect0.001,100,1.0,0.0,0.9733333333333333,0.010408329997330632,1.0,6.255756484664926,108.80863922827645,0.0,0.9866666666666667,0.9883333333333333,27.372561829563583,4.6829132930437725
