@@ -119,6 +119,9 @@ def _protected_left_vector(
     inv_cov: torch.Tensor, key: torch.Tensor, prev_keys: torch.Tensor, weight: float
 ) -> torch.Tensor:
     """
+    This is the main change of dynamic C. 
+    We dynamiclly calcualte the co-variance martix to protect pervious knowledge.
+    
     u = (C + λ K Kᵀ)^-1 k / ||·||, computed with the Woodbury identity so the
     6400 x 6400 matrix is never inverted again:
         (C + λ K Kᵀ)^-1 = C^-1 - C^-1 K (I/λ + Kᵀ C^-1 K)^-1 Kᵀ C^-1

@@ -1,8 +1,3 @@
-"""
-Tables and figures for the report, built only from the JSON files in `results/`
-(so they can be redrawn without rerunning any experiment).
-"""
-
 import json
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -26,8 +21,8 @@ def load_json(path) -> Dict:
 # ---------------------------------------------------------------- single editing
 
 
-def single_edit_table(named_payloads: Dict[str, Dict], include_paper: bool = True) -> pd.DataFrame:
-    """Summary rows (pre = unedited, post = ROME) for each single-edit results file."""
+def single_edit_table(named_payloads: Dict[str, Dict]) -> pd.DataFrame:
+    """Summary rows (pre = unedited, post = ROME) for each single-edit results file, plus the paper's numbers."""
     rows = {}
     for label, payload in named_payloads.items():
         for stage, stage_label in [("pre", "unedited"), ("post", "ROME")]:
@@ -46,8 +41,7 @@ def single_edit_table(named_payloads: Dict[str, Dict], include_paper: bool = Tru
                 row["||ΔW|| mean"] = s["delta_frobenius_norm"]["mean"]
                 row["||ΔW|| max"] = s["delta_frobenius_norm"]["max"]
             rows[f"{label} — {stage_label}"] = row
-    if include_paper:
-        rows.update(PAPER_TABLE4)
+    rows.update(PAPER_TABLE4)
     return pd.DataFrame.from_dict(rows, orient="index")
 
 
@@ -82,16 +76,16 @@ def single_edit_cases(payload: Dict) -> pd.DataFrame:
     return df
 
 
-def failure_breakdown(cases: pd.DataFrame, by: str = "relation_id", min_count: int = 3) -> pd.DataFrame:
-    """Average outcome per group (e.g. relation type), worst paraphrase first."""
-    g = cases.groupby(by).agg(
+def failure_breakdown(cases: pd.DataFrame) -> pd.DataFrame:
+    """Average outcome per relation type (at least 3 edits), worst paraphrase first."""
+    g = cases.groupby("relation_id").agg(
         n=("case_id", "count"),
         efficacy=("efficacy", "mean"),
         paraphrase=("paraphrase", "mean"),
         neighborhood_drop=("neighborhood_drop", "mean"),
         median_update_norm=("update_norm", "median"),
     )
-    return g[g["n"] >= min_count].sort_values("paraphrase")
+    return g[g["n"] >= 3].sort_values("paraphrase")
 
 
 def plot_single_edit_overview(cases: pd.DataFrame, title: str = "", save_path: Optional[Path] = None):
@@ -239,25 +233,22 @@ def plot_weight_change(runs: List[Dict], save_path: Optional[Path] = None):
     return fig
 
 
-def retention_matrix(run: Dict, value: str = "margin") -> pd.DataFrame:
+def retention_matrix(run: Dict) -> pd.DataFrame:
     """
-    Rows: edits in the order they were made. Columns: evaluation points.
-    value="success": 1/0 whether the new answer still wins on the edited sentence.
-    value="margin":  P(new) − P(true) on the edited sentence.
-    NaN where the edit had not been made yet.
+    P(new) − P(true) on each edited sentence. Rows: edits in the order they were made.
+    Columns: evaluation points. NaN where the edit had not been made yet.
     """
     steps = [e["step"] for e in run["evaluations"] if e["step"] > 0]
     order = [p["case_id"] for p in run["per_edit"]]
     mat = pd.DataFrame(np.nan, index=order, columns=steps)
     for e in run["evaluations"]:
         for r in e["edits"]:
-            v = r["efficacy_success"] if value == "success" else r["prob_target_new"] - r["prob_target_true"]
-            mat.loc[r["case_id"], e["step"]] = v
+            mat.loc[r["case_id"], e["step"]] = r["prob_target_new"] - r["prob_target_true"]
     return mat
 
 
 def plot_retention_heatmap(run: Dict, save_path: Optional[Path] = None):
-    mat = retention_matrix(run, "margin")
+    mat = retention_matrix(run)
     fig, ax = plt.subplots(figsize=(6, 8))
     im = ax.imshow(mat.values, aspect="auto", cmap="RdBu", vmin=-1, vmax=1, interpolation="nearest")
     ax.set_xticks(range(len(mat.columns)))
@@ -331,12 +322,11 @@ def independent_vs_sequential(independent: pd.DataFrame, runs: List[Dict]) -> pd
     return pd.DataFrame(rows)
 
 
-def method_table(runs: List[Dict], step: Optional[int] = None) -> pd.DataFrame:
-    """Gain and cost of each method at one evaluation point (default: the last), mean ± std over orders."""
+def method_table(runs: List[Dict]) -> pd.DataFrame:
+    """Gain and cost of each method at the last evaluation point, mean ± std over orders."""
     c = curves(runs)
     pe = per_edit(runs)
-    if step is None:
-        step = int(c["step"].max())
+    step = int(c["step"].max())
     at = c[c["step"] == step]
     agg = at.groupby("method", sort=False).agg(
         retention=("retention_rate", "mean"),
@@ -517,11 +507,6 @@ def plot_edit_sets(named_runs: Dict[str, List[Dict]], metrics, save_path: Option
 
 
 def protection_gain(named_runs: Dict[str, List[Dict]], base: str, protected: str) -> pd.DataFrame:
-    """
-    Per edit set and order: what protection changes at the end, paired with `base` on the same edit order.
-    Retention / broken-later / weight-distance differences, plus the per-edit McNemar counts of
-    `paired_final_outcomes` (`b_better`: edits only the protected method still gets right).
-    """
     rows = []
     for label, runs in named_runs.items():
         if not runs:
@@ -538,10 +523,6 @@ def protection_gain(named_runs: Dict[str, List[Dict]], base: str, protected: str
 
 
 def sibling_breakdown(named_runs: Dict[str, List[Dict]], similar_set: Dict) -> pd.DataFrame:
-    """
-    Accuracy on notebook 4's held-out siblings at the end, split by whether the sibling's own CounterFact
-    target is also a target of its group's edits ("shared target": failure there is leakage of those edits).
-    """
     targets = {}
     for r in similar_set["edit"]:
         targets.setdefault(r["similar_group"], set()).add(r["requested_rewrite"]["target_new"]["str"])
