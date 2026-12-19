@@ -1,0 +1,4 @@
+method,seed,n_shared,eff_independent,eff_seq_right_after,eff_seq_at_end,para_independent,para_seq_right_after,para_seq_at_end
+ROME,0,100,1.0,1.0,1.0,0.985,1.0,0.995
+ROME,1,100,1.0,1.0,0.58,0.975,0.985,0.53
+ROME,2,100,1.0,0.97,0.71,0.96,0.885,0.655

@@ -1,0 +1,9 @@
+,Efficacy,Paraphrase,Neighborhood,Score,Neigh. ±95% CI,N,Entropy,||ΔW|| mean,||ΔW|| max
+A0 unfiltered 100 — unedited,20.0,23.0,76.9,28.17,5.93,100.0,6.2781,,
+A0 unfiltered 100 — ROME,100.0,97.5,74.7,89.17,6.22,100.0,6.1683,38.3274,2938.1984
+A1 filtered test — unedited,0.0,11.83,86.17,0.0,2.36,300.0,6.2611,,
+A1 filtered test — ROME,100.0,97.33,83.17,92.88,2.63,300.0,6.2048,30.5851,3585.0234
+A2 custom 18 — unedited,0.0,0.0,100.0,0.0,0.0,18.0,6.2019,,
+A2 custom 18 — ROME,100.0,75.0,90.0,87.1,12.38,18.0,6.0748,8.3748,11.8848
+"ROME (paper, Table 4)",100.0,96.4,75.4,89.2,,,6.22,,
+"GPT-2 XL unedited (paper, Table 4)",,,78.1,,,,,,
