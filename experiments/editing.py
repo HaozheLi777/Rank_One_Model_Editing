@@ -13,11 +13,9 @@ unmodified `compute_u` / `compute_v` from `rome/` and gives the same update as
                     `enable_random_prefix_keys` option of their public code.
   max_update_norm   Cap ||ΔW||_F of one edit. Since ||u|| = 1, ||ΔW||_F = ||v||,
                     so the right vector is scaled down when it is too large.
-  protect_weight    Protect earlier edits: replace C by C + λ Σ_j k_j k_jᵀ,
+  dynamic C         Protect earlier edits: replace C by C + λ Σ_j k_j k_jᵀ,
                     where k_j are the keys of earlier edits in this run, so the
-                    new update direction avoids them (same least-squares idea as
-                    MEMIT §4.2, Eq. 14). λ is per key, relative to C, which is
-                    the second moment E[k kᵀ] normalized per token.
+                    new update direction avoids them.
 
 The `rome/` folder itself is never modified.
 """

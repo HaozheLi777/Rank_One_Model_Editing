@@ -1,10 +1,98 @@
-# Rank One Model Editing
+# Stabilizing Sequential Model Editing: Controlling Weight Updates and Knowledge Interference in ROME
 
-ECE1553 course project. See `docs/project_architecture_and_experiment_design.md` for the project plan.
+ECE1553 course project. We study ROME (Rank-One Model Editing, Meng et al. 2022) on GPT-2 XL with the
+CounterFact dataset:
 
-## Environment setup
+1. **Single editing**: we reproduce ROME's results when one fact is edited at a time.
+2. **Sequential editing**: we edit many facts one after another in the same model and measure how earlier
+   edits and unedited knowledge degrade.
+3. **Improvements**: we test r-ROME, a cap on edit size, Dynamic C (protecting the keys of earlier edits), and
+   r-ROME combined with Dynamic C, on the same facts and edit orders as the ROME baseline.
+4. **Stress test**: 400 sequential edits on facts with similar subjects, against 400 edits on random facts.
 
-From the repository root on Linux x86_64, create the Python 3.11 environment and install the pinned CUDA 12.8 dependencies:
+## Running the experiments: Google Colab
+
+**We ran every experiment in Google Colab** on a GPU runtime (T4 or A100). Each notebook has an
+*Open in Colab* badge at the top. To run one:
+
+1. Open the notebook in Colab and choose **Runtime → Change runtime type → GPU**. ROME needs CUDA.
+2. Run all cells. The setup cells then:
+   - clone this repository into `/content/Rank_One_Model_Editing`,
+   - install `transformers==4.36.2` and `datasets==2.21.0` (all other packages come with Colab),
+   - mount Google Drive and save data splits, results, figures and checkpoints to `MyDrive/rome_project/`,
+   - download GPT-2 XL, CounterFact and the layer-17 key statistics (about 6.6 GB) to the session's local disk.
+3. If the session disconnects, run all cells again. Finished runs are loaded from Drive and unfinished runs
+   continue from their last checkpoint.
+
+Settings such as `USE_DRIVE`, `DRIVE_DIR` and `MAX_VRAM_FRACTION` are in the first code cell of each notebook.
+
+## Notebooks
+
+All notebooks are in [notebooks/](notebooks/). They set parameters, run experiments and draw figures. The
+code they call is in [experiments/](experiments/).
+
+### Main experiments
+
+| Notebook | What it does |
+|---|---|
+| [01_single_fact_editing](notebooks/01_single_fact_editing.ipynb) | **Experiment A: single editing.** Walks through one ROME edit step by step, checks our evaluation code against the original ROME code, creates the fixed CounterFact data splits (seed 42), then edits each fact separately. |
+| [02_sequential_editing](notebooks/02_sequential_editing.ipynb) | **Experiment B: sequential editing.** Edits 100 test facts one after another in the same model, with 3 edit orders. Also writes the ROME baselines (test and tuning sets) that the 3a–3d notebooks use. |
+| [03a_r_rome](notebooks/03a_r_rome.ipynb) | **Improvement: r-ROME** (Gupta et al. 2024). Uses the same averaged key everywhere in the update. Redoes the largest ROME single edits with r-ROME, then compares with ROME on the test set and measures the cost on single editing. |
+| [03b_norm_cap](notebooks/03b_norm_cap.ipynb) | **Improvement: edit-size cap.** Scales down any edit whose size `‖ΔW‖` is above a cap τ (a multiple of the median ROME edit size). Chooses the cap on the tuning set, then compares with ROME on the test set and measures the cost on single editing. |
+| [03c_dynamic_c](notebooks/03c_dynamic_c.ipynb) | **Improvement: Dynamic C.** Adds the keys of earlier edits to ROME's key covariance, `u = (C + λ Σ k_j k_jᵀ)⁻¹ k*`, so new edits change the outputs of earlier edits less. Chooses λ on the tuning set, then compares with ROME on the test set and measures the cost on single editing. |
+| [03d_r_rome_dynamic_c](notebooks/03d_r_rome_dynamic_c.ipynb) | **Improvement: r-ROME + Dynamic C.** Combines 3a and 3c, with λ from 3c. Gives a 2 × 2 comparison (ROME or r-ROME key, with or without Dynamic C) on the test set, paired by edit order, and checks the update denominator. |
+| [04_similar_subjects](notebooks/04_similar_subjects.ipynb) | **Stress test: similar subjects.** Builds a set of 400 facts whose subjects are similar (same relation, a shared subject word, close layer-17 keys) and edits all of them sequentially with ROME, r-ROME, ROME + cap 3× and r-ROME + Dynamic C. Measures interference inside groups of similar subjects, denominators and edit sizes. |
+| [05_random_400](notebooks/05_random_400.ipynb) | **Control for notebook 4.** Edits 400 random known facts sequentially with the same four methods. Uses notebook 4's held-out sibling facts as control questions and compares random with similar subjects after 100, 200 and 400 edits, with a per-edit McNemar test. |
+| [compare_results](notebooks/compare_results.ipynb) | **All results side by side.** Reads the result files of notebooks 1–5 and puts single editing, sequential ROME, the improvements and the stress test in one place, ending with a one-row-per-method summary table. Run it last. |
+
+### Supplementary experiments
+
+These test one more change, an ε-damped update denominator: `v` is multiplied by `d² / (d² + ε²)`, which shrinks
+only edits whose denominator `d` is close to zero. ε = 0.6 is fixed from the measured denominators before any
+test run.
+
+| Notebook | What it does |
+|---|---|
+| [sup1_03b_denom_eps](notebooks/sup1_03b_denom_eps.ipynb) | ROME + ε in the setup of notebook 3b (100-edit test set, 3 orders, cost on single editing), compared with ROME + cap 3× and r-ROME. |
+| [sup2_05_random_400_denom_eps](notebooks/sup2_05_random_400_denom_eps.ipynb) | ROME + ε on notebook 5's 400 random facts, compared edit by edit with notebook 5's four methods. |
+| [sup3_04_similar_subjects_denom_eps](notebooks/sup3_04_similar_subjects_denom_eps.ipynb) | ROME + ε on notebook 4's 400 similar-subject facts, compared with notebook 4's methods, and random vs similar subjects with ROME + ε. |
+
+### Run order
+
+1. **Notebook 01** first: it creates the data splits that every other notebook uses.
+2. **Notebook 02**: the ROME baselines for 03a–03d.
+3. **Notebooks 03a, 03b, 03c**: these can run in parallel Colab sessions, even while notebook 02 is still running. Their result cells only need the files from notebooks 01 and 02 to exist.
+4. **Notebook 03d** after 03a and 03c. **Notebook 05** after 04. The supplementary notebooks after the notebook they extend.
+5. **compare_results** last.
+
+Shared settings (`NUM_EDITS`, `ORDER_SEEDS`, `EVAL_POINTS`, …) are at the top of each notebook and must be the
+same in notebooks 02 and 03a–03d, because baseline result files are found by name.
+
+## Repository layout
+
+```
+experiments/          project code
+  editing.py            ROME and its variants (r-ROME, cap, Dynamic C)
+  sequential_edit.py    sequential and independent editing runner, with checkpoints
+  evaluation.py         model loading, evaluation, data splits
+  single_edit.py        single-editing runner (also a command-line script)
+  similar_subjects.py   builds the similar-subject edit set (notebook 4)
+  analysis.py           tables and figures
+  notebook_utils.py     downloads and data-split helpers for the notebooks
+notebooks/            the experiments (see above)
+data/                 custom_questions.json (other splits are created by notebook 01)
+results/              result JSON files, CSV tables and figures/ from our runs
+rome/                 original ROME code, unmodified
+```
+
+## Requirements
+
+**On Colab** (We ran all of our experiments on Colab) nothing needs to be installed by hand: the notebooks install `transformers==4.36.2` and
+`datasets==2.21.0` and use Colab's own PyTorch, NumPy, pandas, SciPy, scikit-learn, NLTK and Matplotlib. Use a
+GPU runtime; GPT-2 XL with ROME needs about 9 GB of GPU memory, so a 16 GB T4 is enough.
+
+**To run locally** [requirements.txt](requirements.txt) pins a full
+environment for Linux x86_64, Python 3.11 and an NVIDIA GPU with CUDA 12.8:
 
 ```bash
 uv venv --python 3.11
@@ -12,134 +100,42 @@ uv pip sync --torch-backend cu128 requirements.txt
 uv pip check
 ```
 
-The original ROME editing code requires an NVIDIA GPU with a working CUDA driver. Run ROME code from inside `rome/` so it can find `globals.yml`, `hparams/`, and `data/`. The environment covers the project's GPT-2 XL and CounterFact workflow through the ROME Python API. The upstream `experiments.evaluate` command also imports the legacy MEND and KE dependencies at startup.
+The pins are needed for the original ROME code: `transformers==4.36.2` (with `tokenizers==0.15.2` and
+`huggingface-hub<1.0`), `datasets==2.21.0`, `numpy==1.26.4` and `scikit-learn==1.5.2`. These CUDA wheels do not
+install on macOS or Windows. Then start Jupyter from `notebooks/`. The notebooks detect that they are not on
+Colab and use the repository's `data/` and `results/` folders. On a 16 GB desktop GPU, set `MAX_VRAM_FRACTION =
+0.72` in the first cell.
 
-Extended documentation is in `docs/`, corresponding to the course's suggested `/doc` directory.
+## Data and model
 
-## Required downloads
+The notebooks download everything automatically. None of it is stored in this repository.
 
-None of the files below are stored in this repository. The ROME code runs from inside the `rome/` folder and expects data under `rome/data/`, which is ignored by Git.
+| What | Size | Source |
+|---|---|---|
+| GPT-2 XL | ~6.4 GB | [Hugging Face](https://huggingface.co/openai-community/gpt2-xl) |
+| CounterFact | ~43 MB | [rome.baulab.info](https://rome.baulab.info/data/dsets/counterfact.json) |
+| Layer-17 second-moment statistics | ~156 MB | [rome.baulab.info](https://rome.baulab.info/data/stats/gpt2-xl/wikipedia_stats/) |
+| NLTK `punkt_tab` (for entropy) | small | NLTK downloader |
 
-1. **Hugging Face Transformers and Datasets** — Installed through `requirements.txt`.
-
-   - [Transformers documentation](https://huggingface.co/docs/transformers/installation)
-   - [Datasets documentation](https://huggingface.co/docs/datasets/installation)
-
-2. **GPT-2 XL model (~6.43 GB)** — Prefetch the weights and tokenizer from the repository root:
-
-   ```bash
-   HF_HUB_CACHE="$PWD/rome/data/hf-hub" HF_XET_CACHE="$PWD/rome/data/hf-xet" \
-     .venv/bin/hf download gpt2-xl config.json generation_config.json merges.txt \
-       model.safetensors tokenizer.json tokenizer_config.json vocab.json \
-       --revision 15ea56dee5df4983c59b2538573817e1667135e2
-   ```
-
-   Set `HF_HUB_CACHE="$PWD/data/hf-hub"` when running from `rome/`. Pass `revision="15ea56dee5df4983c59b2538573817e1667135e2"` and `local_files_only=True` when loading the pinned model and tokenizer offline. Use `gpt2-xl` as the model name to match the statistics path expected by the original ROME implementation.
-
-   - [Hugging Face model page](https://huggingface.co/openai-community/gpt2-xl)
-   - [Model files](https://huggingface.co/openai-community/gpt2-xl/tree/main)
-
-3. **CounterFact dataset (~43 MB)** — Contains factual editing requests and evaluation prompts. Downloaded automatically by ROME to `rome/data/`.
-
-   - [Official download](https://rome.baulab.info/data/dsets/counterfact.json)
-   - [Official dataset directory](https://rome.baulab.info/data/dsets/)
-   - [Alternative Hugging Face download (unofficial mirror)](https://huggingface.co/datasets/wangzn2001/counteract/resolve/main/counterfact.json)
-
-   For manual installation, save the file as `rome/data/counterfact.json`.
-
-4. **GPT-2 XL Layer 17 second-moment statistics (~156 MB)** — Required by ROME for editing layer 17.
-
-   - [Direct download](https://rome.baulab.info/data/stats/gpt2-xl/wikipedia_stats/transformer.h.17.mlp.c_proj_float32_mom2_100000.npz)
-   - [Official statistics directory](https://rome.baulab.info/data/stats/gpt2-xl/wikipedia_stats/)
-
-   Downloaded automatically by ROME, or manually placed in `rome/data/stats/gpt2-xl/wikipedia_stats/`.
-
-5. **Optional: original text-generation evaluation files** — Only required when running the original ROME evaluation with text-generation tests enabled.
-
-   - [attribute_snippets.json (883 MB)](https://rome.baulab.info/data/dsets/attribute_snippets.json)
-   - [idf.npy (11 MB)](https://rome.baulab.info/data/dsets/idf.npy)
-   - [tfidf_vocab.json (30 MB)](https://rome.baulab.info/data/dsets/tfidf_vocab.json)
-   - [Official dataset directory](https://rome.baulab.info/data/dsets/)
-
-   Place these files under `rome/data/`. Generation entropy also uses NLTK's [`punkt_tab.zip`](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/tokenizers/punkt_tab.zip). Extract it into `rome/data/nltk_data/tokenizers/` and set `NLTK_DATA="$PWD/data/nltk_data"` when running from `rome/`. The original TF-IDF loader currently needs a compatibility fix for the pinned scikit-learn version before the full generation evaluation can run.
-
-6. **Course report template** — Download the mandatory template into `references/`. The ZIP includes the LaTeX source, style file, and example PDF. [Official report template](https://bereyhi-courses.github.io/dl-utoronto/assets/Project_Materials/Project_Report_Template.zip)
-
-## Running experiments
-
-Run scripts from the repository root using `.venv/bin/python` (the scripts automatically configure local Hugging Face / NLTK caches and `rome/` working paths, and cap PyTorch CUDA memory at 72% with `expandable_segments:True` to keep host VRAM safe on a 16 GB GPU):
-
-```bash
-# 1. Prepare fixed CounterFact dataset splits under data/ (seed=42)
-.venv/bin/python experiments/evaluation.py --unfiltered_size 100 --test_size 300 --unedited_size 200 --tuning_size 50 --seed 42
-
-# 2. Run Single Editing baseline (supports incremental checkpoints via --save_every and --resume)
-.venv/bin/python experiments/single_edit.py \
-  --dataset data/unfiltered_sanity_100.json \
-  --output results/single_edit_unfiltered_100.json \
-  --save_every 10 --resume --seed 42
-
-# 3. Run Single Editing on the 18 curated custom questions (with saved generated text)
-.venv/bin/python experiments/single_edit.py \
-  --dataset data/custom_questions.json \
-  --output results/single_edit_custom_18.json \
-  --save_texts --save_every 6 --seed 42
-```
-
-## Notebooks (local Jupyter or Google Colab)
-
-`notebooks/` has one notebook per experiment stage. Each one clones this repository on Colab, installs `transformers==4.36.2` and `datasets==2.21.0`, downloads GPT-2 XL / CounterFact / the layer-17 statistics, and saves data splits, results and checkpoints to Google Drive (`MyDrive/rome_project/`) so long runs survive a disconnect: rerun all cells and they resume.
-
-| Notebook | Content |
-|---|---|
-| `01_single_fact_editing.ipynb` | Experiment A: one edit step by step, evaluation check against the original ROME code, data splits, single-editing runs (unfiltered 100 / filtered test 300 / custom 18), tables and failure analysis |
-| `02_sequential_editing.ipynb` | Experiment B: sequential ROME over several edit orders; retention, unedited-knowledge accuracy, entropy, weight-change curves, retention heatmap, independent vs sequential. Also writes every ROME baseline the improvement notebooks use (test set and tuning set) |
-| `03a_r_rome.ipynb` | Experiment C, r-ROME (Gupta et al. 2024b): the averaged key everywhere in the update; redo of the largest ROME edits; test-set comparison and single-editing cost |
-| `03b_norm_cap.ipynb` | Experiment C, cap on each edit's size: cap chosen on the tuning set, then test-set comparison and single-editing cost |
-| `03c_protect_edits.ipynb` | Experiment C, protecting earlier edits (`C + λ Σ k_j k_jᵀ`): λ chosen on the tuning set, then test-set comparison and single-editing cost |
-| `03d_r_rome_protect.ipynb` | Experiment C, r-ROME combined with protecting earlier edits: 2 × 2 comparison (key handling × protection) on the test set, paired by edit order, with the denominator check |
-| `04_similar_subjects.ipynb` | Stress test for protecting earlier edits: 400 facts with similar subjects (same relation and a shared subject word, groups ranked by the `C⁻¹`-cosine of their layer-17 keys, one held-out sibling per group), edited sequentially with ROME, r-ROME, ROME+cap3x and r-ROME+protect; paired protect vs r-ROME, interference within groups, denominators, random vs similar after 100 edits. Code in `experiments/similar_subjects.py` |
-| `05_random_400.ipynb` | Control for notebook 4: 400 random known facts (unique subjects, none from the main splits or notebook 4's set) edited sequentially with the same four methods; notebook 4's siblings as control questions; key closeness to earlier edits, paired protect vs r-ROME with a per-edit McNemar test, denominators, and random vs similar subjects at 100/200/400 edits |
-| `compare_results.ipynb` | Results only (no GPU): single editing, sequential ROME and the improvements (3a–3d) side by side; the 400-edit stress test (random vs similar subjects, notebooks 4–5): protection gain per edit set with a per-edit McNemar test, sibling leakage vs general damage; a one-row-per-method summary table. Run after the others |
-
-Run order: notebook 1 (creates the data splits), then notebook 2. Notebooks 3a–3c never run ROME themselves, so they can run in parallel Colab sessions, also while notebook 2 is still running; their result cells only need notebook 1's and notebook 2's result files to exist. Each notebook keeps the shared experiment settings (`NUM_EDITS`, `ORDER_SEEDS`, `EVAL_POINTS`, …) at the top; they must be the same in notebooks 2 and 3a–3c.
-
-The notebooks only set parameters and draw figures; the code is in `experiments/` (`editing.py` for ROME and its variants, `sequential_edit.py` for the sequential/independent runner, `analysis.py` for tables and figures, `notebook_utils.py` for downloads and data splits).
-
-## Project Progress Log
-
-### 2026-12-06
-- Completed environment setup (`.venv` with Python 3.11, PyTorch 2.11 + CUDA 12.8, `requirements.txt`), offline GPT-2 XL weights cache, CounterFact dataset, layer-17 second-moment statistics, NLTK `punkt_tab`, and course report template.
-
-### 2026-12-10
-- Implemented shared evaluation, model loader, VRAM guard, and dataset-splitting utilities in `experiments/evaluation.py` and the Single Editing ROME runner (with atomic checkpointing and `--resume`) in `experiments/single_edit.py`.
-- Verified our evaluation against original ROME `compute_rewrite_quality_counterfact` on 10 cases (max NLL diff `2.38e-05` with chunked batching; exact `0.00e+00` unchunked) and confirmed exact weight restoration (`residual = 0.0`).
-- Generated reproducible CounterFact splits in `data/` (`seed=42`; 77.57% known rate across 711 scanned records): `unfiltered_sanity_100.json`, `filtered_test_300.json`, `filtered_unedited_200.json`, and `filtered_tuning_50.json` (disjoint subjects across filtered splits).
-- Completed the 100-sample unfiltered paper alignment check (`results/single_edit_unfiltered_100.json`, 858.3s total, ~8.6s/case, peak allocated/reserved VRAM `8.76 / 9.05 GB`; summary figures saved under `results/figures/`):
-  - Unedited GPT-2 XL: Efficacy 20.00%, Paraphrase 23.00%, Neighborhood 76.90% (±5.93%), Entropy 6.278.
-  - ROME (Post): Efficacy 100.00% (±0.00%), Paraphrase 97.50% (±2.56%), Neighborhood 74.70% (±6.22%), Overall Score 89.17%, Entropy 6.168 — closely matching ROME Table 4 (Eff 100.0, Para 96.4, Neigh 75.4, Score 89.2, Entropy 6.22).
-  - Early observation: one outlier edit (`case_id=1947`, subject `'Science'`) produced `||ΔW||_F = 2938.20` (typical ~7–10), dropping Neighborhood from 0.90 to 0.10 and Entropy from 6.400 to 5.265.
-
-### 2026-12-11
-- Built and verified 18 well-known CounterFact-format custom questions in `data/custom_questions.json` (e.g., Eiffel Tower, capital of Canada, CN Tower, Statue of Liberty, iPhone, Michael Jordan; 18/18 known by unedited GPT-2 XL with 100.0% pre-edit neighborhood accuracy).
-- Ran ROME Single Editing with saved generated continuations on all 18 custom questions (`results/single_edit_custom_18.json`, 100.1s total, peak reserved VRAM `8.43 GB`): Efficacy 100.0%, Paraphrase 75.0%, Neighborhood 90.0% (pre 100.0%), Entropy `6.202 -> 6.075`.
-- **Next**: Confirm final test-set size and Sequential Editing `T` with the team before running the full filtered Single Editing baseline and Sequential Editing baseline.
-
-## References
-
-- [Official ROME GitHub repository](https://github.com/kmeng01/rome)
-- [ROME project website](https://rome.baulab.info/)
+ROME edits layer 17 (`mlp.c_proj`) with the original GPT-2 XL hyperparameters in `rome/hparams/`.
 
 ## ROME code
 
-`rome/` is the original ROME code, unmodified: https://github.com/kmeng01/rome (commit `0874014`, MIT license, see `rome/LICENSE`).
+`rome/` is the original ROME code, unmodified: <https://github.com/kmeng01/rome> (commit `0874014`, MIT license,
+see `rome/LICENSE`). To restore it, delete or rename `rome/`, then run from the repository root:
 
-To download it again or restore the original version, first delete or rename the existing `rome/` folder (`git clone` needs an empty target), then run from the project root:
-
-```
+```bash
 git clone https://github.com/kmeng01/rome.git rome
 git -C rome checkout 0874014
 rm -rf rome/.git
 ```
 
-The last command deletes the downloaded `.git` folder inside `rome/`, so the ROME files are saved in this repository. Otherwise git only records a link to the other repository and the files are not uploaded.
+The last command removes the inner `.git` folder so the files are stored in this repository instead of as a
+link to another repository.
+
+## References
+
+- Meng et al., *Locating and Editing Factual Associations in GPT* (ROME), NeurIPS 2022.
+  [Code](https://github.com/kmeng01/rome) · [Project page](https://rome.baulab.info/)
+- Gupta et al., *Rebuilding ROME: Resolving Model Collapse during Sequential Model Editing* (r-ROME), 2024.
+- Meng et al., *Mass-Editing Memory in a Transformer* (MEMIT), ICLR 2023.
